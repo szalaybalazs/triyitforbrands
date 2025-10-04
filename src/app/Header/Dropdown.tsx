@@ -364,14 +364,14 @@ const ServiceItem: FunctionComponent<{
   subtitle: string;
   description: string;
   icon: React.ReactNode;
-}> = ({ href, title, subtitle, description, icon }) => {
+}> = ({ href, subtitle, description, icon }) => {
   return (
     <Link
       href={href}
-      className="flex gap-3 items-center lg:hover:bg-slate-50 p-3 pr-12 rounded-sm relative group"
+      className="flex overflow-hidden gap-3 items-center lg:hover:bg-slate-50 p-3 pr-12 rounded-sm relative group"
     >
       {icon}
-      <div>
+      <div className="overflow-hidden">
         <strong className="text-sm text-navy font-semibold">
           {subtitle}
           {/* <span className="opacity-60 font-medium pl-1">{subtitle}</span> */}
@@ -455,36 +455,46 @@ export const getContentMap = (
 ): Record<string, React.ReactNode> => {
   return {
     services: (
-      <div className="flex flex-col gap-2 p-1 rounded bg-white">
-        <ServiceItem
-          href="/services/sample-smart"
-          title="Sample Smart"
-          subtitle="Performance Sampling"
-          description="Hyper-targeted product sampling that guarantees results"
-          icon={<SampleSmart className="size-5" />}
-        />
-        <ServiceItem
-          href="/services/home-hub"
-          title="Home Hub"
-          subtitle="In-Home Usage Testing"
-          description="Agile in-home usage testing for deeper consumer insights"
-          icon={<Ihut className="size-5" />}
-        />
-        <ServiceItem
-          href="/services/fuel-retail-ops"
-          title="Brand Tracker 360"
-          subtitle="Brand Health Reporting"
-          description="The ultimate brand tracker, at the lowest price"
-          icon={<BrandTracker className="size-5" />}
-        />
-        <ServiceItem
-          href="/services/creative-design"
-          title="Validate Now"
-          subtitle="Bespoke Research"
-          description="Fast, cost effective consumer insights on any topic"
-          icon={<ValidateNow className="size-5" />}
-        />
-      </div>
+      <>
+        <div className="flex flex-col gap-2 p-1 rounded bg-white">
+          <span className="text-xs text-navy font-semibold pl-3 pt-3">
+            Physical Sampling
+          </span>
+          <ServiceItem
+            href="/services/sample-smart"
+            title="Sample Smart"
+            subtitle="Performance Sampling"
+            description="Hyper-targeted product sampling that guarantees results"
+            icon={<SampleSmart className="size-5" />}
+          />
+          <ServiceItem
+            href="/services/home-hub"
+            title="Home Hub"
+            subtitle="In-Home Usage Testing"
+            description="Agile in-home usage testing for deeper consumer insights"
+            icon={<Ihut className="size-5" />}
+          />
+        </div>
+        <div className="flex flex-col gap-2 p-1 rounded bg-white mt-1">
+          <span className="text-xs text-navy font-semibold pl-3 pt-3">
+            Digital Insights
+          </span>
+          <ServiceItem
+            href="/services/fuel-retail-ops"
+            title="Brand Tracker 360"
+            subtitle="Brand Health Reporting"
+            description="The ultimate brand tracker, at the lowest price"
+            icon={<BrandTracker className="size-5" />}
+          />
+          <ServiceItem
+            href="/services/creative-design"
+            title="Validate Now"
+            subtitle="Bespoke Research"
+            description="Fast, cost effective consumer insights on any topic"
+            icon={<ValidateNow className="size-5" />}
+          />
+        </div>
+      </>
     ),
     solutions: (
       <div className="flex flex-col gap-2 p-1 rounded bg-white">
@@ -633,6 +643,8 @@ export const Dropdown: FunctionComponent<{
       height: 0,
     };
 
+    console.log(headerTop);
+
     // get the left offset based on centering
     const targetOffsetLeft =
       dropdown.targetLeft + dropdown.offsetLeft - dimensions.width / 2;
@@ -661,6 +673,7 @@ export const Dropdown: FunctionComponent<{
         left: offsetLeft,
         top: offsetTop,
       }}
+      key={offsetTop}
     >
       <div
         style={{

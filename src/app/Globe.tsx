@@ -21,11 +21,12 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
         <h2 className="text-2xl md:text-3xl font-black text-navy text-center">
           Connect Globally
         </h2>
-        <p className="text-navy font-medium mt-2 text-center max-w-screen-sm mx-auto">
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Labore totam
-          explicabo mollitia consequuntur ea sit architecto porro perferendis
-          non enim. Tenetur, fugit soluta. Quos alias natus enim ex consequatur
-          laudantium at dolorem!
+        <p className="text-navy font-medium mt-2 text-center max-w-96 mx-auto">
+          Connect to users all over the world via{" "}
+          <span className="font-semibold text-brand">
+            Triyit Verified Partners
+          </span>{" "}
+          and our own network of experts.
         </p>
         <DemoButton />
       </div>

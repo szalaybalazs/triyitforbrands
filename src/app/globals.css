@@ -4,6 +4,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --gradient-color-1: #facc15;
+  --gradient-color-2: #ff7700;
+  --gradient-color-3: #f43f5e;
+  --gradient-color-4: #eea562;
 }
 
 @theme inline {
@@ -13,12 +18,12 @@
   --font-mono: var(--font-poppins);
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
 body {
   background: var(--background);

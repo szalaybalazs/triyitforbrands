@@ -110,7 +110,7 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
             <div
               key={key}
               className={cn(
-                "absolute top-0 left-0 w-full flex-col p-1 rounded bg-white transition-all duration-320",
+                "absolute top-0 left-0 w-full flex-col p-1 rounded bg-white transition-all duration-320 max-h-[calc(100vh_-_64px)] overflow-x-hidden overflow-y-auto pb-24",
                 page !== key
                   ? "translate-x-12 opacity-0 invisible pointer-events-none"
                   : "opacity-100 visible"

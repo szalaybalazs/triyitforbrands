@@ -36,7 +36,7 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
     <div className="w-full overflow-hidden py-8">
       <div className="flex animate-scroll-left animate-fast md:animate-slow">
         {duplicatedBrands.map((brand, index) => (
-          <div key={`row1-${index}`} className="flex-shrink-0 mx-4">
+          <div key={`row1-${index}`} className="flex-shrink-0 mx-2 md:mx-4">
             <img
               src={brand}
               alt={`Brand ${(index % brands.length) + 1}`}
@@ -46,9 +46,9 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
         ))}
       </div>
 
-      <div className="flex animate-scroll-right mt-8 animate-fast md:animate-slow">
+      <div className="flex animate-scroll-right mt-4 md:mt-8 animate-fast md:animate-slow">
         {duplicatedBrands2.map((brand, index) => (
-          <div key={`row2-${index}`} className="flex-shrink-0 mx-4">
+          <div key={`row2-${index}`} className="flex-shrink-0 mx-2 md:mx-4">
             <img
               src={brand}
               alt={`Brand ${(index % brands.length) + 1}`}
