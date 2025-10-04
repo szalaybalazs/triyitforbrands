@@ -29,8 +29,8 @@ interface iBrandsProps {}
 
 const Brands: FunctionComponent<iBrandsProps> = () => {
   // Duplicate the brands array to create seamless infinite scroll
-  const duplicatedBrands = [...brands, ...brands];
-  const duplicatedBrands2 = [...brands2, ...brands2];
+  const duplicatedBrands = [...brands, ...brands, ...brands, ...brands];
+  const duplicatedBrands2 = [...brands2, ...brands2, ...brands2, ...brands2];
 
   return (
     <div className="w-full overflow-hidden py-8">
