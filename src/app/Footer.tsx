@@ -10,7 +10,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
       <div className="w-full flex items-center justify-center px-6 bg-navy text-white pt-12 pb-16">
         <div className="max-w-screen-lg mx-auto w-full">
           <div className="gap-4 grid grid-cols-2 lg:flex">
-            <div className="flex-1 hidden lg:block text-xl font-semibold">
+            <div className="flex-1 col-span-2 pb-8 lg:pb-0 lg:col-span-1 text-xl font-semibold">
               <Image
                 src="/assets/logo.png"
                 alt="logo"

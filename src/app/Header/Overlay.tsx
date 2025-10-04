@@ -9,6 +9,13 @@ import { iArticle } from ".";
 import { cn } from "../cn";
 import { getContentMap } from "./Dropdown";
 
+const getDocument = () => {
+  if (typeof window !== "undefined") {
+    return window.document;
+  }
+  return null;
+};
+
 interface iOverlayProps {
   latestArticle: iArticle | null;
 }
@@ -34,9 +41,9 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
 
   useEffect(() => {
     if (visible) {
-      document.body.style.overflow = "hidden";
+      getDocument()!.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "auto";
+      getDocument()!.body.style.overflow = "auto";
     }
   }, [visible]);
 

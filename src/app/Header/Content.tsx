@@ -5,7 +5,7 @@ import { useSetAtom } from "jotai";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FunctionComponent } from "react";
+import { FunctionComponent, Suspense } from "react";
 import { iArticle } from ".";
 import { Dropdown, DropDownAnchor, dropdownAtom } from "./Dropdown";
 import Overlay from "./Overlay";
@@ -35,7 +35,9 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
           >
             <Menu className="size-5 stroke-2" />
           </Link>
-          <Overlay latestArticle={latestArticle} />
+          <Suspense>
+            <Overlay latestArticle={latestArticle} />
+          </Suspense>
         </div>
       </div>
       <div

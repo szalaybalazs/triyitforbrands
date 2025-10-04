@@ -33,6 +33,13 @@ export const dropdownAtom = atom<{
   targetLeft: 0,
 });
 
+const getDocument = () => {
+  if (typeof window !== "undefined") {
+    return window.document;
+  }
+  return null;
+};
+
 const Announcement = (props: SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -617,7 +624,9 @@ export const Dropdown: FunctionComponent<{
       left: headerLeft,
       top: headerTop,
       height: headerHeight,
-    } = document.getElementById("header-content")?.getBoundingClientRect() ?? {
+    } = getDocument()
+      ?.getElementById("header-content")
+      ?.getBoundingClientRect() ?? {
       left: 0,
       width: 0,
       top: 0,
