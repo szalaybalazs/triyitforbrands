@@ -12,7 +12,9 @@ const News: FunctionComponent<iNewsProps> = ({ title, slug }) => {
       href={`/news/${slug}`}
       className="w-full flex justify-start py-3 font-bold text-white bg-brand mb-2 text-sm px-6"
     >
-      <span>{title}</span>
+      <div className="max-w-screen-lg mx-auto w-full">
+        <span>{title}</span>
+      </div>
     </Link>
   );
 };
