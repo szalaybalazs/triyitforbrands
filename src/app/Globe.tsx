@@ -6,7 +6,7 @@ interface iGlobeProps {}
 
 const Globe: FunctionComponent<iGlobeProps> = () => {
   return (
-    <div className="max-w-screen-2xl mx-auto px-6 mt-16 pb-6">
+    <div className="max-w-screen-2xl lg:max-w-unset mx-auto px-6 mt-16 pb-6">
       <div className="w-full h-full relative">
         <Image
           src="/assets/globe-placeholder.png"
@@ -17,7 +17,7 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white"></div>
       </div>
-      <div className="flex flex-col max-w-screen-lg mx-auto -mt-24 relative z-10">
+      <div className="flex flex-col max-w-screen-lg lg:max-w-screen-2xl mx-auto -mt-24 relative z-10">
         <h2 className="text-2xl md:text-3xl font-black text-navy text-center">
           Connect Globally
         </h2>

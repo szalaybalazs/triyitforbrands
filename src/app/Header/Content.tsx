@@ -24,7 +24,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
 
   return (
     <>
-      <div className="flex lg:hidden items-center justify-between w-full max-w-screen-lg gap-8 py-2">
+      <div className="flex lg:hidden items-center justify-between w-full max-w-screen-lg 2xl:max-w-screen-2xl gap-8 py-2">
         <Link href="/">
           <Image src="/assets/logo.png" alt="logo" width={64} height={60} />
         </Link>
@@ -41,7 +41,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
         </div>
       </div>
       <div
-        className="hidden lg:flex items-center-justify-center w-full max-w-screen-lg gap-8"
+        className="hidden lg:flex items-center-justify-center w-full max-w-screen-lg 2xl:max-w-screen-2xl gap-8"
         id="header-content"
       >
         <div className="py-4">
