@@ -1,0 +1,56 @@
+"use client";
+
+import { ChevronRight } from "@mynaui/icons-react";
+import { useSetAtom } from "jotai";
+import Image from "next/image";
+import Link from "next/link";
+import { FunctionComponent } from "react";
+import { iArticle } from ".";
+import { Dropdown, DropDownAnchor, dropdownAtom } from "./Dropdown";
+
+interface iContentProps {
+  latestArticle: iArticle | null;
+}
+
+const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
+  const setDropdown = useSetAtom(dropdownAtom);
+  const _handleClose = () => {
+    setDropdown((prev) => ({ ...prev, visible: false }));
+  };
+  return (
+    <div
+      className="flex items-center-justify-center w-full max-w-screen-lg gap-8"
+      id="header-content"
+    >
+      <div className="py-4">
+        <Link href="/">
+          <Image src="/assets/logo.png" alt="logo" width={64} height={60} />
+        </Link>
+      </div>
+      <div
+        className="flex-1 flex items-center justify-start text-sm gap-8 font-semibold text-navy"
+        onMouseLeave={_handleClose}
+      >
+        <DropDownAnchor contentKey="services">Services</DropDownAnchor>
+        <DropDownAnchor contentKey="solutions">Solutions</DropDownAnchor>
+        <Link onMouseEnter={_handleClose} href="/agencies">
+          Agencies
+        </Link>
+        <DropDownAnchor contentKey="company">Company</DropDownAnchor>
+        <DropDownAnchor contentKey="resources">Resources</DropDownAnchor>
+        <Dropdown latestArticle={latestArticle} />
+      </div>
+      <div className="flex items-center justify-end">
+        <Link
+          className="bg-brand group text-white text-sm font-semibold pl-4.5 pr-2.5 py-1.5 rounded-full cta flex items-center gap-1"
+          href="/demo"
+        >
+          Request a Demo
+          <ChevronRight className="size-5 stroke-2 group-hover:translate-x-0.5 transition-all duration-300" />
+        </Link>
+      </div>
+    </div>
+  );
+};
+
+export default Content;

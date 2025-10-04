@@ -1,0 +1,21 @@
+{
+  "editor.suggest.showMethods": true,
+  "editor.suggest.preview": true,
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.snippetSuggestions": "top",
+  "vscode-pets.petColor": "brown",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "sqltools.connections": [
+    {
+      "previewLimit": 50,
+      "server": "localhost",
+      "driver": "PostgreSQL",
+      "name": "triyit",
+      "connectString": "postgresql://V9F4jgF6xougJitN:4VaOTp5FQgtAqeDJihmgUWqEG91TbUntzXTx9DlSXV2PBAV9@triyit-dev.cluster-cpg77grcprls.eu-west-1.rds.amazonaws.com:5383/FIlJIFdutYWFQKxZeJN27_triyit"
+    }
+  ],
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit",
+    "source.removeUnusedImports": "explicit"
+  }
+}
