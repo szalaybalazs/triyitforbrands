@@ -640,25 +640,26 @@ export const Dropdown: FunctionComponent<{
 
     return {
       offsetLeft,
-      offsetTop: headerTop + headerHeight - 16,
+      offsetTop: Math.max(0, headerTop + headerHeight - 16),
       targetLeft: dropdown.targetLeft + dropdown.offsetLeft - offsetLeft,
     };
   }, [dropdown.offsetLeft, dimensions.width]);
+
   const activeIndex = Object.keys(contentMap).indexOf(dropdown.contentKey);
   if (!content) return null;
   return (
     <div
       className={cn(
-        "fixed top-16 transition-all duration-320 bg-slate-50 p-1 right-0 w-40 rounded-md shadow-xl",
+        "fixed transition-all duration-320 bg-slate-50 p-1 right-0 w-40 rounded-md shadow-xl",
 
         dropdown.visible
           ? "visible opacity-100 pointer-events-auto"
-          : "invisible opacity-0 -translate-y-6 pointer-events-none"
+          : "invisible opacity-0 pointer-events-none"
       )}
       style={{
+        ...dimensions,
         left: offsetLeft,
         top: offsetTop,
-        ...dimensions,
       }}
     >
       <div

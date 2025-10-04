@@ -28,4 +28,40 @@ body {
 @theme {
   --color-navy: #1f1a3d;
   --color-brand: #eea562;
+  --color-triyit: #ff7700;
+}
+
+/* Infinite scroll animations */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-25%);
+  }
+  100% {
+    transform: translateX(-75%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 30s linear infinite;
+}
+
+.animate-slow {
+  animation-duration: 30s;
+}
+
+.animate-fast {
+  animation-duration: 15s;
 }
