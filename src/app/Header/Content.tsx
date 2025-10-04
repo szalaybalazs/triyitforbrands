@@ -43,7 +43,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
         </div>
       </div>
       <div
-        className="hidden lg:flex items-center-justify-center w-full max-w-screen-lg 2xl:max-w-screen-2xl gap-8"
+        className="hidden lg:flex items-center-justify-center w-full max-w-screen-lg 2xl:max-w-screen-xl gap-8"
         id="header-content"
       >
         <div className="py-4">

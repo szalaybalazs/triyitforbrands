@@ -78,7 +78,7 @@ const Header: FunctionComponent<iHeaderProps> = async () => {
   return (
     <>
       {news && <News {...news} />}
-      <div className="w-full flex items-center justify-center px-6">
+      <div className="w-full relative z-20 flex items-center justify-center px-6">
         <Content latestArticle={latestArticle} />
       </div>
     </>

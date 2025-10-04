@@ -7,7 +7,7 @@ interface iBentoProps {}
 
 const Bento: FunctionComponent<iBentoProps> = () => {
   return (
-    <div className="flex flex-col items-center px-6 mt-16 pb-6 max-w-screen-lg 2xl:max-w-screen-2xl mx-auto">
+    <div className="flex flex-col items-center px-6 mt-16 pb-6 max-w-screen-lg 2xl:max-w-screen-xl mx-auto">
       <Image
         src="/assets/logo.png"
         alt="bento"

@@ -98,7 +98,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
   }, []);
 
   return (
-    <div className="grid md:grid-cols-2 max-w-screen-lg 2xl:max-w-screen-2xl mx-auto px-6 gap-4 mt-24">
+    <div className="grid md:grid-cols-2 max-w-screen-lg 2xl:max-w-screen-xl mx-auto px-6 gap-4 mt-24">
       <div className="flex flex-col gap-2">
         {segments.map((segment, index) => (
           <div
