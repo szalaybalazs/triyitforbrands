@@ -8,7 +8,6 @@ import {
   UsersSolid,
 } from "@mynaui/icons-react";
 import { atom, useAtom } from "jotai";
-import Image from "next/image";
 import Link from "next/link";
 import React, {
   FunctionComponent,
@@ -573,19 +572,11 @@ export const getContentMap = (
             href={`/articles/${latestArticle.slug}`}
             className="flex flex-col gap-2 p-1 rounded-sm bg-white group hover:bg-slate-100 transition-all duration-300"
           >
-            <Image
-              src={latestArticle.bannerImage.url}
-              alt={latestArticle.title}
-              width={420}
-              height={120}
-              objectFit="cover"
-              className="rounded-sm"
-            />
-            <div className="flex flex-col gap-0.5 px-4 pb-2">
+            <div className="flex flex-col gap-0.5 px-3 py-2">
               <strong className="text-sm text-navy font-semibold group-hover:underline transition-all duration-300">
                 {latestArticle.title}
               </strong>
-              <p className="text-xs text-navy/80 font-medium transition-all duration-300">
+              <p className="text-xs text-navy/80 font-medium transition-all duration-300 line-clamp-1">
                 {latestArticle.summary}
               </p>
             </div>
