@@ -2,13 +2,15 @@
 
 import { ChevronRight, Menu } from "@mynaui/icons-react";
 import { useSetAtom } from "jotai";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FunctionComponent, Suspense } from "react";
 import { iArticle } from ".";
-import { Dropdown, DropDownAnchor, dropdownAtom } from "./Dropdown";
-import Overlay from "./Overlay";
+import { DropDownAnchor, dropdownAtom } from "./Dropdown";
+const Dropdown = dynamic(() => import("./Dropdown"), { ssr: false });
+const Overlay = dynamic(() => import("./Overlay"), { ssr: false });
 
 interface iContentProps {
   latestArticle: iArticle | null;
@@ -24,7 +26,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
 
   return (
     <>
-      <div className="flex lg:hidden items-center justify-between w-full max-w-screen-lg 2xl:max-w-screen-2xl gap-8 py-2">
+      <div className="flex lg:hidden items-center justify-between w-full max-w-screen-lg lg:max-w-screen-2xl gap-8 py-2">
         <Link href="/">
           <Image src="/assets/logo.png" alt="logo" width={64} height={60} />
         </Link>

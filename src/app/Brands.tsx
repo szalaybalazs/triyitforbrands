@@ -1,4 +1,6 @@
-import { FunctionComponent } from "react";
+"use client";
+
+import { FunctionComponent, useLayoutEffect, useMemo, useState } from "react";
 
 const brands = [
   "https://placehold.co/200x120/4F46E5/FFFFFF?text=Brand+1",
@@ -28,15 +30,41 @@ const brands2 = [
 interface iBrandsProps {}
 
 const Brands: FunctionComponent<iBrandsProps> = () => {
+  const [width, setWidth] = useState(0);
   // Duplicate the brands array to create seamless infinite scroll
   const duplicatedBrands = [...brands, ...brands, ...brands, ...brands];
   const duplicatedBrands2 = [...brands2, ...brands2, ...brands2, ...brands2];
 
+  useLayoutEffect(() => {
+    setWidth(window.innerWidth);
+    const _handleResize = () => {
+      setWidth(window.innerWidth);
+    };
+
+    window.addEventListener("resize", _handleResize);
+
+    return () => {
+      window.removeEventListener("resize", _handleResize);
+    };
+  }, []);
+
+  const duration = useMemo(() => {
+    return width * 20;
+  }, [width]);
+
   return (
-    <div className="w-full overflow-hidden py-8">
-      <div className="flex animate-scroll-left animate-fast md:animate-slow">
+    <div
+      className="w-full overflow-hidden py-16"
+      // style={{ transform: "rotate(2deg)" }}
+    >
+      <div
+        style={{
+          animationDuration: `${duration}ms`,
+        }}
+        className="flex animate-scroll-left"
+      >
         {duplicatedBrands.map((brand, index) => (
-          <div key={`row1-${index}`} className="flex-shrink-0 mx-2 md:mx-4">
+          <div key={`row1-${index}`} className="flex-shrink-0 mx-2 md:mx-3">
             <img
               src={brand}
               alt={`Brand ${(index % brands.length) + 1}`}
@@ -46,9 +74,14 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
         ))}
       </div>
 
-      <div className="flex animate-scroll-right mt-4 md:mt-8 animate-fast md:animate-slow">
+      <div
+        style={{
+          animationDuration: `${duration}ms`,
+        }}
+        className="flex pl-5 animate-scroll-right mt-4 md:mt-6"
+      >
         {duplicatedBrands2.map((brand, index) => (
-          <div key={`row2-${index}`} className="flex-shrink-0 mx-2 md:mx-4">
+          <div key={`row2-${index}`} className="flex-shrink-0 mx-2 md:mx-3">
             <img
               src={brand}
               alt={`Brand ${(index % brands.length) + 1}`}

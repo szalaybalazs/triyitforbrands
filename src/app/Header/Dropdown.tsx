@@ -29,8 +29,8 @@ export const dropdownAtom = atom<{
 }>({
   visible: false,
   contentKey: "services",
-  offsetLeft: 0,
-  targetLeft: 0,
+  offsetLeft: 120,
+  targetLeft: 120,
 });
 
 const getDocument = () => {
@@ -630,6 +630,13 @@ export const Dropdown: FunctionComponent<{
     offsetTop: number;
     targetLeft: number;
   } => {
+    if (typeof window === "undefined") {
+      return {
+        offsetLeft: 0,
+        offsetTop: 0,
+        targetLeft: 0,
+      };
+    }
     const {
       left: headerLeft,
       top: headerTop,
@@ -643,8 +650,6 @@ export const Dropdown: FunctionComponent<{
       height: 0,
     };
 
-    console.log(headerTop);
-
     // get the left offset based on centering
     const targetOffsetLeft =
       dropdown.targetLeft + dropdown.offsetLeft - dimensions.width / 2;
@@ -655,25 +660,25 @@ export const Dropdown: FunctionComponent<{
       offsetTop: Math.max(0, headerTop + headerHeight - 16),
       targetLeft: dropdown.targetLeft + dropdown.offsetLeft - offsetLeft,
     };
-  }, [dropdown.offsetLeft, dimensions.width]);
+  }, [dropdown.offsetLeft, dimensions.width, dropdown.contentKey]);
 
   const activeIndex = Object.keys(contentMap).indexOf(dropdown.contentKey);
   if (!content) return null;
   return (
     <div
+      key={offsetTop}
       className={cn(
-        "fixed transition-all duration-320 bg-slate-50 p-1 right-0 w-40 rounded-md shadow-xl",
-
+        "fixed transition-all duration-320 bg-slate-50 overflow-hidden p-1 right-0 w-40 rounded-md shadow-xl",
         dropdown.visible
           ? "visible opacity-100 pointer-events-auto"
           : "invisible opacity-0 pointer-events-none"
       )}
       style={{
-        ...dimensions,
-        left: offsetLeft,
-        top: offsetTop,
+        width: Math.round(dimensions.width),
+        height: Math.round(dimensions.height),
+        left: Math.round(offsetLeft),
+        top: Math.round(offsetTop),
       }}
-      key={offsetTop}
     >
       <div
         style={{
@@ -705,3 +710,5 @@ export const Dropdown: FunctionComponent<{
     </div>
   );
 };
+
+export default Dropdown;

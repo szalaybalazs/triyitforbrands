@@ -16,7 +16,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="flex flex-col gap-2 text-center px-6 flex-shrink-0 pt-12 pb-8">
+      <div className="flex flex-col items-center gap-2 text-center px-6 flex-shrink-0 pt-12 pb-8">
         <h1 className="text-3xl lg:text-4xl font-black text-navy">
           The all-in-one
           <br />

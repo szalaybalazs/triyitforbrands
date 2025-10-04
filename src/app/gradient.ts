@@ -873,6 +873,21 @@ class Gradient {
       .filter(Boolean)
       .map(normalizeColor);
   }
+
+  /**
+   * Starts the gradient animation
+   */
+  play() {
+    this.conf.playing = true;
+    requestAnimationFrame(this.animate);
+  }
+
+  /**
+   * Stops the gradient animation
+   */
+  pause() {
+    this.conf.playing = false;
+  }
 }
 
 /*
