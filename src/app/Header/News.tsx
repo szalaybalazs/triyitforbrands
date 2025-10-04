@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FunctionComponent, useEffect, useRef } from "react";
-import { Gradient } from "./gradient";
+import { Gradient } from "../gradient";
 
 interface iNewsProps {
   title: string;
@@ -15,7 +15,12 @@ const News: FunctionComponent<iNewsProps> = ({ title, slug }) => {
     if (canvasRef.current) {
       const gradient = new Gradient();
       // @ts-ignore
-      gradient.initGradient(canvasRef.current);
+      gradient.initGradient(canvasRef.current, [
+        "#facc15",
+        "#ff7700",
+        "#f43f5e",
+        "#eea562",
+      ]);
     }
   }, []);
   return (
@@ -31,7 +36,7 @@ const News: FunctionComponent<iNewsProps> = ({ title, slug }) => {
         width={3200}
         height={240}
         className="absolute w-full h-full scale-125 left-0 top-0 blur-md"
-      ></canvas>
+      />
     </Link>
   );
 };

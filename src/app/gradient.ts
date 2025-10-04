@@ -601,13 +601,13 @@ class Gradient {
       e(this, "play", () => {
         requestAnimationFrame(this.animate), (this.conf.playing = true);
       }),
-      e(this, "initGradient", (el) => {
+      e(this, "initGradient", (el, colors) => {
         this.el = el;
-        this.connect();
+        this.connect(colors);
         return this;
       });
   }
-  async connect() {
+  async connect(colors) {
     (this.shaderFiles = {
       vertex:
         "varying vec3 v_color;\n\nvoid main() {\n  float time = u_time * u_global.noiseSpeed;\n\n  vec2 noiseCoord = resolution * uvNorm * u_global.noiseFreq;\n\n  vec2 st = 1. - uvNorm.xy;\n\n  //\n  // Tilting the plane\n  //\n\n  // Front-to-back tilt\n  float tilt = resolution.y / 2.0 * uvNorm.y;\n\n  // Left-to-right angle\n  float incline = resolution.x * uvNorm.x / 2.0 * u_vertDeform.incline;\n\n  // Up-down shift to offset incline\n  float offset = resolution.x / 2.0 * u_vertDeform.incline * mix(u_vertDeform.offsetBottom, u_vertDeform.offsetTop, uv.y);\n\n  //\n  // Vertex noise\n  //\n\n  float noise = snoise(vec3(\n    noiseCoord.x * u_vertDeform.noiseFreq.x + time * u_vertDeform.noiseFlow,\n    noiseCoord.y * u_vertDeform.noiseFreq.y,\n    time * u_vertDeform.noiseSpeed + u_vertDeform.noiseSeed\n  )) * u_vertDeform.noiseAmp;\n\n  // Fade noise to zero at edges\n  noise *= 1.0 - pow(abs(uvNorm.y), 2.0);\n\n  // Clamp to 0\n  noise = max(0.0, noise);\n\n  vec3 pos = vec3(\n    position.x,\n    position.y + tilt + incline + noise - offset,\n    position.z\n  );\n\n  //\n  // Vertex color, to be passed to fragment shader\n  //\n\n  if (u_active_colors[0] == 1.) {\n    v_color = u_baseColor;\n  }\n\n  for (int i = 0; i < u_waveLayers_length; i++) {\n    if (u_active_colors[i + 1] == 1.) {\n      WaveLayers layer = u_waveLayers[i];\n\n      float noise = smoothstep(\n        layer.noiseFloor,\n        layer.noiseCeil,\n        snoise(vec3(\n          noiseCoord.x * layer.noiseFreq.x + time * layer.noiseFlow,\n          noiseCoord.y * layer.noiseFreq.y,\n          time * layer.noiseSpeed + layer.noiseSeed\n        )) / 2.0 + 0.5\n      );\n\n      v_color = blendNormal(v_color, layer.color, pow(noise, 4.));\n    }\n  }\n\n  //\n  // Finish\n  //\n\n  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);\n}",
@@ -631,8 +631,7 @@ class Gradient {
         : ((this.minigl = new MiniGl(this.el, null, null, !0)),
           requestAnimationFrame(() => {
             this.el &&
-              ((this.computedCanvasStyle = getComputedStyle(this.el)),
-              this.waitForCssVars());
+              (colors ? this.initWithColors(colors) : this.waitForCssVars());
           }));
     /*
         this.scrollObserver = await s.create(.1, !1),
@@ -830,9 +829,26 @@ class Gradient {
     }
   }
   /*
+   * Initializes the gradient with provided colors instead of CSS variables.
+   */
+  initWithColors(colors) {
+    // Convert colors to normalized format if they're hex strings
+    this.sectionColors = colors.map((color) => {
+      if (typeof color === "string") {
+        // Remove # if present and convert to number
+        const hex = color.replace("#", "");
+        return normalizeColor(parseInt(hex, 16));
+      }
+      return color;
+    });
+    this.init();
+    this.addIsLoadedClass();
+  }
+  /*
    * Initializes the four section colors by retrieving them from css variables.
    */
   initGradientColors() {
+    if (this.sectionColors?.length) return;
     this.sectionColors = [
       "--gradient-color-1",
       "--gradient-color-2",
@@ -862,6 +878,10 @@ class Gradient {
 /*
  *Finally initializing the Gradient class, assigning a canvas to it and calling Gradient.connect() which initializes everything,
  * Use Gradient.pause() and Gradient.play() for controls.
+ *
+ * Usage:
+ * - With CSS variables: new Gradient().initGradient(canvasElement)
+ * - With custom colors: new Gradient().initGradient(canvasElement, ['#ff0000', '#00ff00', '#0000ff', '#ffff00'])
  *
  * Here are some default property values you can change anytime:
  * Amplitude:    Gradient.amp = 0

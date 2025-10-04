@@ -1,14 +1,35 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { FunctionComponent } from "react";
+import { FunctionComponent, useEffect, useRef } from "react";
+import { Gradient } from "./gradient";
 
 interface iFooterProps {}
 
 const Footer: FunctionComponent<iFooterProps> = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (canvasRef.current) {
+      const gradient = new Gradient();
+      gradient.initGradient(canvasRef.current, [
+        "#1f1a3d",
+        "#2e1065",
+        "#172554",
+        "#1e1b4b",
+      ]);
+    }
+  }, []);
   return (
     <>
-      <div className="w-full flex items-center justify-center px-6 bg-navy text-white pt-12 pb-16">
-        <div className="max-w-screen-lg 2xl:max-w-screen-2xl mx-auto w-full">
+      <div className="w-full overflow-hidden relative flex items-center justify-center px-6 bg-navy text-white pt-12 pb-16">
+        <canvas
+          ref={canvasRef}
+          width={3200}
+          height={240}
+          className="absolute w-full h-full scale-125 left-0 top-0 blur-xl"
+        />
+        <div className="max-w-screen-lg 2xl:max-w-screen-2xl mx-auto w-full relative z-10">
           <div className="gap-4 grid grid-cols-2 lg:flex">
             <div className="flex-1 col-span-2 pb-8 lg:pb-0 lg:col-span-1 text-xl font-semibold">
               <Image
@@ -172,10 +193,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
           </h2> */}
         </div>
       </div>
-      <div
-        className="w-full flex items-center justify-center px-6 bg-navy text-white py-4 text-sm font-semibold"
-        style={{ filter: "brightness(0.72)" }}
-      >
+      <div className="w-full flex items-center justify-center px-6 bg-navy text-white py-4 text-sm font-semibold">
         <div className="max-w-screen-lg 2xl:max-w-screen-2xl mx-auto w-full text-center opacity-70">
           Triyit ® All Rights Reserved.
         </div>
