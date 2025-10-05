@@ -1,8 +1,7 @@
 "use client";
 
-import { X } from "@mynaui/icons-react";
 import Image from "next/image";
-import { SVGProps, useEffect, useState } from "react";
+import { SVGProps, useEffect, useRef, useState } from "react";
 
 interface AdTrafficDialogProps {
   isOpen: boolean;
@@ -51,11 +50,11 @@ const Store = (props: SVGProps<SVGSVGElement>) => (
 
 export default function AdTrafficDialog({
   isOpen,
-  onClose,
   onSelectB2C,
   onSelectB2B,
 }: AdTrafficDialogProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -75,22 +74,9 @@ export default function AdTrafficDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        onClick={onClose}
-      />
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
 
-      <button
-        onClick={onClose}
-        className="fixed size-8 top-4 cursor-pointer right-4 flex items-center justify-center bg-white/40 md:hover:bg-white/60 rounded-full transition-colors"
-        aria-label="Close dialog"
-      >
-        <X className="size-5 text-white stroke-2" />
-        <span className="sr-only">Close dialog</span>
-      </button>
-
-      <div className="relative bg-white rounded-xl shadow-2xl/10 max-w-screen-sm w-full mx-1 md:mx-4 p-4 md:p-6 transform transition-all duration-300 ease-out">
+      <div className="relative bg-white/95 rounded-2xl shadow-2xl max-w-screen-sm w-full mx-1 md:mx-4 p-4 md:p-6 transform transition-all duration-300 ease-out">
         <div className="text-center">
           <div className="mb-8 flex flex-col items-center justify-center pt-4">
             <Image
