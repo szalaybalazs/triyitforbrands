@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FunctionComponent, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { iArticle } from ".";
 import { cn } from "../cn";
 import { getContentMap } from "./Dropdown";
@@ -51,10 +52,10 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
     setPage(key);
   };
 
-  return (
+  return createPortal(
     <div
       className={cn(
-        "fixed left-0 top-0 right-0 bottom-0 w-full h-full bg-white z-50 lg:hidden transition-all duration-320",
+        "fixed left-0 top-0 right-0 bottom-0 w-full h-full bg-white z-30 lg:hidden transition-all duration-320",
         visible
           ? "visible opacity-100 pointer-events-auto"
           : "invisible opacity-0 pointer-events-none"
@@ -128,7 +129,8 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
         <span className="font-semibold">Request a Demo</span>
         <ChevronRight className="size-6 stroke-2" />
       </Link>
-    </div>
+    </div>,
+    getDocument()!.getElementById("overlay")!
   );
 };
 

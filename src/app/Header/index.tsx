@@ -73,13 +73,25 @@ const Header: FunctionComponent<iHeaderProps> = async () => {
     getNews(),
     getLatestArticle(),
   ]);
-  console.log(news);
-  console.log(latestArticle);
+
   return (
     <>
       {news && <News {...news} />}
-      <div className="w-full relative z-20 flex items-center justify-center px-6">
+      <div className="w-full backdrop-blur-sm sticky top-0 z-30 flex items-center justify-center px-6">
         <Content latestArticle={latestArticle} />
+        <div
+          style={{
+            maskImage: `linear-gradient(to bottom, black 0%, transparent 70%)`,
+            background: `linear-gradient(
+              to bottom,
+              white 0%,
+              transparent 70%
+            )`,
+            backdropFilter: "blur(8px)",
+            // background: "linear-gradient(black 30%, transparent)",
+          }}
+          className="left-0 right-0 top-0 h-40 absolute -z-10"
+        />
       </div>
     </>
   );
