@@ -1,3 +1,4 @@
+import AdTrafficProvider from "@/app/components/AdTrafficProvider";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import Footer from "./Footer";
@@ -30,10 +31,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={` ${poppins.variable} antialiased`}>
-        <Header />
-        {children}
-        <Footer />
-        <div id="overlay" />
+        <AdTrafficProvider>
+          <Header />
+          {children}
+          <Footer />
+          <div id="overlay" />
+        </AdTrafficProvider>
       </body>
     </html>
   );

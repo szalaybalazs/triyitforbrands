@@ -77,21 +77,8 @@ const Header: FunctionComponent<iHeaderProps> = async () => {
   return (
     <>
       {news && <News {...news} />}
-      <div className="w-full backdrop-blur-sm sticky top-0 z-30 flex items-center justify-center px-6">
+      <div className="w-full backdrop-blur-md bg-white/20 border-b border-white/40 sticky top-0 z-30 flex items-center justify-center px-6">
         <Content latestArticle={latestArticle} />
-        <div
-          style={{
-            maskImage: `linear-gradient(to bottom, black 0%, transparent 70%)`,
-            background: `linear-gradient(
-              to bottom,
-              white 0%,
-              transparent 70%
-            )`,
-            backdropFilter: "blur(8px)",
-            // background: "linear-gradient(black 30%, transparent)",
-          }}
-          className="left-0 right-0 top-0 h-20 absolute -z-10"
-        />
       </div>
     </>
   );

@@ -113,8 +113,10 @@ body {
   }
 }
 
-.animate-move-background {
-  animation: moveBackground 10s linear infinite;
+@layer components {
+  .animate-move-background {
+    animation: moveBackground 10s linear infinite;
+  }
 }
 
 .cta-button {

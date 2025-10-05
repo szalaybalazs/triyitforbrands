@@ -183,7 +183,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
     setIsPaused(false);
   };
   return (
-    <div className="max-w-screen-lg 2xl:max-w-screen-xl mt-6 md:mt-0 mx-auto px-6 pb-6">
+    <div className="max-w-screen-lg 2xl:max-w-screen-xl mt-6 md:mt-0 mx-auto px-6 pb-6 z-10">
       <h2 className="text-2xl md:text-3xl font-black text-navy text-center">
         Testimonials
       </h2>
@@ -216,7 +216,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
                   transform: `scale(${1 - Math.abs(offset) * 0.2}) translateX(${
                     offset * 20
                   }%) `,
-                  zIndex: 50 - Math.abs(index - computedCurrentIndex),
+                  zIndex: 20 - Math.abs(index - computedCurrentIndex),
                   opacity:
                     Math.abs(offset) < 1 ? 1 : Math.abs(offset) < 2 ? 0.8 : 0,
                   display: Math.abs(offset) > 4 ? "none" : undefined,

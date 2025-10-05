@@ -12,7 +12,7 @@ const DemoButton: FunctionComponent<iDemoButtonProps> = ({ className }) => {
     <Link
       href="/demo"
       className={cn(
-        "bg-brand transition-all  group text-white font-bold text-sm pl-5.5 pr-3.5 py-2.5 rounded-full w-fit flex items-center gap-2 bg-mesh cta-button animate-move-background",
+        "bg-brand transition-all  group text-white font-bold text-sm pl-5.5 pr-3.5 py-2.5 rounded-full w-fit flex items-center gap-2 bg-mesh cta-button md:animate-move-background",
         className
       )}
     >
