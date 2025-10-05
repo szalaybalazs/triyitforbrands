@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Menu } from "@mynaui/icons-react";
+import { Menu } from "@mynaui/icons-react";
 import { useSetAtom } from "jotai";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -8,6 +8,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FunctionComponent, Suspense } from "react";
 import { iArticle } from ".";
+import DemoButton from "../DemoButton";
 import { DropDownAnchor, dropdownAtom } from "./Dropdown";
 const Dropdown = dynamic(() => import("./Dropdown"), { ssr: false });
 const Overlay = dynamic(() => import("./Overlay"), { ssr: false });
@@ -65,13 +66,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
           <Dropdown latestArticle={latestArticle} />
         </div>
         <div className="flex items-center justify-end">
-          <Link
-            className="bg-brand group text-white text-sm font-semibold pl-4.5 pr-2.5 py-1.5 rounded-full cta flex items-center gap-1"
-            href="/demo"
-          >
-            Request a Demo
-            <ChevronRight className="size-5 stroke-2 group-hover:translate-x-0.5 transition-all duration-300" />
-          </Link>
+          <DemoButton className="text-xs pl-3 pr-2.5 py-1.5" />
         </div>
       </div>
     </>

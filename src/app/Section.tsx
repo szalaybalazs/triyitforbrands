@@ -36,7 +36,7 @@ const Section: FunctionComponent<iSectionProps> = ({
             <p className="text-navy font-medium mt-2 text-center md:text-left">
               {description}
             </p>
-            <DemoButton />
+            <DemoButton className="mt-8" />
           </div>
           <div className={cn(reverse && "md:order-first", "col-span-3")}>
             <Image
@@ -44,7 +44,7 @@ const Section: FunctionComponent<iSectionProps> = ({
               alt="section"
               width={1000}
               height={1000}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain max-w-96 md:max-w-none mx-auto"
             />
           </div>
         </div>

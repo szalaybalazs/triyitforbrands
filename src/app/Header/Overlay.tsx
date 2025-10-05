@@ -126,7 +126,7 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
         href="/demo"
         className="flex absolute bottom-4 left-4 right-4 rounded-full items-center bg-brand justify-between py-2.5 px-6 text-white font-semibold pr-3.5"
       >
-        <span className="font-semibold">Request a Demo</span>
+        <span className="font-semibold">Schedule a Demo</span>
         <ChevronRight className="size-6 stroke-2" />
       </Link>
     </div>,

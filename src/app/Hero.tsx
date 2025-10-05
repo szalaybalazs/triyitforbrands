@@ -26,7 +26,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
           quos.
         </p>
-        <DemoButton />
+        <DemoButton className="mt-8" />
       </div>
     </div>
   );

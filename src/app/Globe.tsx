@@ -28,7 +28,7 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
           </span>{" "}
           and our own network of experts.
         </p>
-        <DemoButton />
+        <DemoButton className="mt-8" />
       </div>
     </div>
   );

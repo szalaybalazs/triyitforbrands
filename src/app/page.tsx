@@ -3,6 +3,7 @@ import Bento from "./Bento";
 import Brands from "./Brands";
 import Globe from "./Globe";
 import Hero from "./Hero";
+import Resources from "./Resources";
 import Section from "./Section";
 import Segments from "./Segments";
 import Testimonials from "./Testimonials";
@@ -24,8 +25,8 @@ export default function Home() {
       <Hero />
       <Brands />
       <Bento />
-      <Globe />
       <Segments />
+      <Globe />
       <Section
         title="Powered by Triyit Portal"
         subtitle="Bespoke Engine"
@@ -41,6 +42,8 @@ export default function Home() {
       />
       <div className="h-16"></div>
       <Testimonials />
+      <div className="h-12"></div>
+      <Resources />
     </>
   );
 }
