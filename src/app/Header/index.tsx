@@ -90,7 +90,7 @@ const Header: FunctionComponent<iHeaderProps> = async () => {
             backdropFilter: "blur(8px)",
             // background: "linear-gradient(black 30%, transparent)",
           }}
-          className="left-0 right-0 top-0 h-40 absolute -z-10"
+          className="left-0 right-0 top-0 h-20 absolute -z-10"
         />
       </div>
     </>
