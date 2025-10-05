@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, ChevronRight } from "@mynaui/icons-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FunctionComponent, useRef, useState } from "react";
+import { FunctionComponent, useEffect, useRef, useState } from "react";
 
 const testimonials = [
   {
@@ -97,15 +97,53 @@ const testimonials = [
 
 const longList = [...testimonials, ...testimonials, ...testimonials];
 
+// TODO: Add logos on the bottom
+// TODO: test auto slide and pause/resume logic
+
 interface iTestimonialsProps {}
 
+const DURATION = 10_000;
 const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
   const [currentIndex, setCurrentIndex] = useState(3);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const computedCurrentIndex = testimonials.length + currentIndex;
+
+  // Auto-rotation effect
+  useEffect(() => {
+    if (isPaused) return;
+
+    // Clear any existing timeout
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+
+    timeoutRef.current = setTimeout(() => {
+      setCurrentIndex(
+        (prevIndex) =>
+          (testimonials.length + (prevIndex + 1)) % testimonials.length
+      );
+    }, DURATION);
+
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, [isPaused]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   const _handleSelect = (index: number) => {
     setCurrentIndex((testimonials.length + index) % testimonials.length);
@@ -117,36 +155,40 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
   };
 
   // Touch event handlers for swipe functionality
-  const handleTouchStart = (e: React.TouchEvent) => {
+  const _handleTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
   };
 
-  const handleTouchMove = (e: React.TouchEvent) => {
+  const _handleTouchMove = (e: React.TouchEvent) => {
     setTouchEnd(e.targetTouches[0].clientX);
   };
 
-  const handleTouchEnd = () => {
+  const _handleTouchEnd = () => {
     if (!touchStart || !touchEnd) return;
 
     const distance = touchStart - touchEnd;
     const isLeftSwipe = distance > 50;
     const isRightSwipe = distance < -50;
 
-    if (isLeftSwipe) {
-      _handleClick(1); // Move to next testimonial
-    }
-    if (isRightSwipe) {
-      _handleClick(-1); // Move to previous testimonial
-    }
+    if (isLeftSwipe) _handleClick(1);
+    if (isRightSwipe) _handleClick(-1);
+  };
+
+  const _handleMouseEnter = () => {
+    setIsPaused(true);
+  };
+
+  const _handleMouseLeave = () => {
+    setIsPaused(false);
   };
   return (
     <div className="max-w-screen-lg 2xl:max-w-screen-xl mt-6 md:mt-0 mx-auto px-6 pb-6">
-      <h2 className="text-2xl md:text-3xl font-semibold text-navy text-center">
+      <h2 className="text-2xl md:text-3xl font-black text-navy text-center">
         Testimonials
       </h2>
-      <p className="text-sm text-navy/70 text-center font-semibold">
-        What our customers say about us
+      <p className="text-navy font-medium mt-2 text-center">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quos.
       </p>
       <div className="flex items-center mt-8">
         <button
@@ -158,16 +200,18 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
         <div
           ref={containerRef}
           className="flex gap-4 items-center relative justify-center h-128 max-w-140 mx-auto w-full"
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
+          onTouchStart={_handleTouchStart}
+          onTouchMove={_handleTouchMove}
+          onTouchEnd={_handleTouchEnd}
+          onMouseEnter={_handleMouseEnter}
+          onMouseLeave={_handleMouseLeave}
         >
           {longList.map((testimonial, index) => {
             const offset = index - computedCurrentIndex;
             return (
               <div
                 key={`${testimonial.brand}-${testimonial.link}-${index}`}
-                className="absolute w-full h-full rounded-lg overflow-hidden bg-white shadow-xl transition-all duration-320"
+                className="absolute flex flex-col w-full h-full rounded-lg overflow-hidden bg-white shadow-xl transition-all duration-320"
                 style={{
                   transform: `scale(${1 - Math.abs(offset) * 0.2}) translateX(${
                     offset * 20
@@ -185,7 +229,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
                     backgroundColor: testimonial.color,
                   }}
                 />
-                <div className="flex flex-col h-full p-8 md:pt-12">
+                <div className="flex flex-col flex-1 p-8 md:pt-12">
                   <Image
                     src={testimonial.logo}
                     alt={testimonial.brand || ""}
@@ -226,6 +270,15 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
                     )}
                   </div>
                 </div>
+                {offset === 0 && (
+                  <div
+                    style={{
+                      animationDuration: `${DURATION}ms`,
+                      animationPlayState: isPaused ? "paused" : "running",
+                    }}
+                    className="w-full forwards h-1 bg-navy/10 flex-shrink-0 animate-progress-bar"
+                  />
+                )}
               </div>
             );
           })}
@@ -237,7 +290,8 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
           <ArrowRight />
         </button>
       </div>
-      {/* <div
+      {/* 
+      <div
         className="flex items-center justify-center mt-8 transition-all"
         style={{
           transform: `translateX(calc(50% - ${currentIndex * 128}px))`, // 128px accounts for logo width (80px) + gap (48px)

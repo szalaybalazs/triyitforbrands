@@ -104,6 +104,15 @@ body {
   }
 }
 
+@keyframes progress-bar {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
 .animate-move-background {
   animation: moveBackground 10s linear infinite;
 }
@@ -115,4 +124,8 @@ body {
     0px 1px 8px -2px #ffac3022, 0px 1px 4px -2px #16110533;
 
   text-shadow: 0px 1px 8px -2px #ffac3072, 0px 1px 4px -2px #16110533;
+}
+
+.animate-progress-bar {
+  animation: progress-bar 5s linear forwards;
 }
