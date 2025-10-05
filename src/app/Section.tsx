@@ -1,0 +1,56 @@
+import Image from "next/image";
+import { FunctionComponent } from "react";
+import DemoButton from "./DemoButton";
+import { cn } from "./cn";
+
+interface iSectionProps {
+  subtitle: string;
+  title: string;
+  description: string;
+  image: string;
+  reverse?: boolean;
+}
+
+const Section: FunctionComponent<iSectionProps> = ({
+  title,
+  description,
+  subtitle,
+  image,
+  reverse,
+}) => {
+  return (
+    <div className="relative w-full">
+      <div className="max-w-screen-lg 2xl:max-w-screen-xl mx-auto px-6 mt-16 mb-8">
+        <div
+          className={cn(
+            "w-full h-full flex flex-col-reverse md:grid md:grid-cols-5 min-h-[50vh] gap-8"
+          )}
+        >
+          <div className="flex flex-col col-span-2 items-center md:items-start justify-center">
+            <span className="text-sm md:text-md font-bold text-brand text-center">
+              {subtitle}
+            </span>
+            <h2 className="text-2xl md:text-3xl font-black text-navy mt-2 text-center">
+              {title}
+            </h2>
+            <p className="text-navy font-medium mt-2 text-center md:text-left">
+              {description}
+            </p>
+            <DemoButton />
+          </div>
+          <div className={cn(reverse && "md:order-first", "col-span-3")}>
+            <Image
+              src={image}
+              alt="section"
+              width={1000}
+              height={1000}
+              className="w-full h-full object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Section;

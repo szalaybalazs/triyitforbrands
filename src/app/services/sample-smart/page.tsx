@@ -1,4 +1,5 @@
 import { SampleSmart } from "@/app/components/icons";
+import Section from "@/app/Section";
 import {
   Cart,
   ChartLineSolid,
@@ -47,6 +48,21 @@ const page: FunctionComponent<ipageProps> = () => {
           },
         ]}
       />
+      <div className="bg-slate-50 py-16">
+        <Section
+          title="Powered by Triyit Portal"
+          subtitle="Bespoke Engine"
+          description="Custom name! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Esse ea incidunt adipisci alias amet dolorum explicabo excepturi ipsam commodi aliquam tenetur autem iusto hic debitis dolores expedita accusamus optio, architecto similique veritatis."
+          image="/assets/platform-placeholder.png"
+        />
+        <Section
+          title="Powered by Triyit Portal"
+          subtitle="Bespoke Engine"
+          description="Custom name! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Esse ea incidunt adipisci alias amet dolorum explicabo excepturi ipsam commodi aliquam tenetur autem iusto hic debitis dolores expedita accusamus optio, architecto similique veritatis."
+          image="/assets/platform-placeholder.png"
+          reverse
+        />
+      </div>
       <Features
         features={[
           {
@@ -75,6 +91,7 @@ const page: FunctionComponent<ipageProps> = () => {
           },
         ]}
       />
+      {/* <Pricing /> */}
     </>
   );
 };

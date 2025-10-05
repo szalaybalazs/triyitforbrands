@@ -3,6 +3,7 @@ import Bento from "./Bento";
 import Brands from "./Brands";
 import Globe from "./Globe";
 import Hero from "./Hero";
+import Section from "./Section";
 import Segments from "./Segments";
 import Testimonials from "./Testimonials";
 
@@ -25,6 +26,20 @@ export default function Home() {
       <Bento />
       <Globe />
       <Segments />
+      <Section
+        title="Powered by Triyit Portal"
+        subtitle="Bespoke Engine"
+        description="Custom name! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Esse ea incidunt adipisci alias amet dolorum explicabo excepturi ipsam commodi aliquam tenetur autem iusto hic debitis dolores expedita accusamus optio, architecto similique veritatis."
+        image="/assets/platform-placeholder.png"
+      />
+      <Section
+        title="Powered by Triyit Portal"
+        subtitle="Bespoke Engine"
+        description="Custom name! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Esse ea incidunt adipisci alias amet dolorum explicabo excepturi ipsam commodi aliquam tenetur autem iusto hic debitis dolores expedita accusamus optio, architecto similique veritatis."
+        image="/assets/platform-placeholder.png"
+        reverse
+      />
+      <div className="h-16"></div>
       <Testimonials />
     </>
   );

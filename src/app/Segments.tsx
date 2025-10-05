@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { FunctionComponent, useEffect, useRef, useState } from "react";
 import { cn } from "./cn";
-import DemoButton from "./DemoButton";
 
 interface iSegmentsProps {}
 
@@ -25,11 +24,13 @@ const Segment: FunctionComponent<{
       <span className="text-xs md:text-sm text-amber-500 font-semibold">
         {subtitle}
       </span>
-      <span className="text-2xl md:text-6xl text-navy font-bold">{title}</span>
-      <span className="text-sm md:text-md mt-2 md:mt-4 max-w-96 mx-auto md:mx-0 text-navy font-medium">
+      <span className="text-2xl md:text-6xl md:mt-4 text-navy font-bold">
+        {title}
+      </span>
+      <span className="text-md md:text-lg mt-2 md:mt-6 max-w-120 mx-auto md:mx-0 text-navy font-medium">
         {description}
       </span>
-      <DemoButton />
+      {/* <DemoButton /> */}
     </div>
   );
 };
