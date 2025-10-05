@@ -14,7 +14,7 @@ const Segment: FunctionComponent<{
   image: string;
 }> = ({ title, subtitle, description, image }) => {
   return (
-    <div className="flex flex-col gap-1 py-16 text-center md:text-left md:h-[85vh] justify-center">
+    <div className="flex flex-col gap-1 py-16 text-center items-center md:items-start md:text-left md:h-[85vh] justify-center">
       <Image
         src={image}
         alt={title}

@@ -8,9 +8,9 @@ const DemoButton: FunctionComponent<iDemoButtonProps> = () => {
   return (
     <Link
       href="/demo"
-      className="bg-brand uppercase group text-white font-semibold px-5.5 py-2.5 rounded-full w-fit mt-6 flex items-center gap-2"
+      className="bg-brand transition-all  group text-white font-bold text-sm pl-5.5 pr-3.5 py-2.5 rounded-full w-fit mt-6 flex items-center gap-2 bg-mesh cta-button animate-move-background"
     >
-      Request a Demo
+      Schedule a Demo
       <ArrowRight className="size-5 stroke-2 md:group-hover:translate-x-1 transition-all duration-300" />
     </Link>
   );

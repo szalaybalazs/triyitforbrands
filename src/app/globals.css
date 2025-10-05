@@ -4,11 +4,6 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-
-  --gradient-color-1: #facc15;
-  --gradient-color-2: #ff7700;
-  --gradient-color-3: #f43f5e;
-  --gradient-color-4: #eea562;
 }
 
 @theme inline {
@@ -69,4 +64,55 @@ body {
 
 .animate-fast {
   animation-duration: 15s;
+}
+
+.bg-mesh {
+  background-color: hsla(0, 100%, 50%, 1);
+  background-image: radial-gradient(
+      at 40% 20%,
+      hsla(34, 100%, 74%, 1) 0px,
+      transparent 50%
+    ),
+    radial-gradient(at 79% 0%, hsla(34, 80%, 65%, 1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(15, 80%, 65%, 1) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, hsla(346, 100%, 76%, 1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(28, 100%, 77%, 1) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, hsla(48, 80%, 65%, 1) 0px, transparent 50%),
+    radial-gradient(at 0% 0%, hsla(349, 100%, 76%, 1) 0px, transparent 50%);
+}
+
+@keyframes moveBackground {
+  0% {
+    background-size: 200% 200%;
+    background-position: bottom left;
+  }
+  25% {
+    background-position: bottom right;
+  }
+  50% {
+    background-size: 150% 150%;
+
+    background-position: top right;
+  }
+  75% {
+    background-position: top left;
+  }
+  100% {
+    background-size: 200% 200%;
+
+    background-position: bottom left;
+  }
+}
+
+.animate-move-background {
+  animation: moveBackground 10s linear infinite;
+}
+
+.cta-button {
+  border: 1px solid #f5c9a1;
+  box-shadow: inset 1px 4px 4px 0 #e3b78f33, inset 1px 3px 4px 0 #ffc99666,
+    inset 1px 2px 4px 0 #ffc83c33, inset 1px -3px 4px 0 #ff923f77,
+    0px 1px 8px -2px #ffac3022, 0px 1px 4px -2px #16110533;
+
+  text-shadow: 0px 1px 8px -2px #ffac3072, 0px 1px 4px -2px #16110533;
 }

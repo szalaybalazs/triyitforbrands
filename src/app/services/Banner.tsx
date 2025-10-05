@@ -1,6 +1,7 @@
 "use client";
 
 import { FunctionComponent } from "react";
+import DemoButton from "../DemoButton";
 
 interface iBannerProps {
   name: string;
@@ -38,6 +39,7 @@ const Banner: FunctionComponent<iBannerProps> = ({
           <span className="text-md md:text-lg mt-4 md:mt-8 max-w-96 md:max-w-screen-sm mx-auto md:mx-0 text-navy font-medium">
             {description}
           </span>
+          <DemoButton />
         </div>
       </div>
     </div>
