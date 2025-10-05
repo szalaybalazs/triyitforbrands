@@ -4,6 +4,7 @@ import Brands from "./Brands";
 import Globe from "./Globe";
 import Hero from "./Hero";
 import Segments from "./Segments";
+import Testimonials from "./Testimonials";
 
 export const metadata: Metadata = {
   title: "Data Driven In-home Sampling - Triyit for Brands",
@@ -24,6 +25,7 @@ export default function Home() {
       <Bento />
       <Globe />
       <Segments />
+      <Testimonials />
     </>
   );
 }
