@@ -1,6 +1,6 @@
 import AdTrafficProvider from "@/app/components/AdTrafficProvider";
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Bebas_Neue, Poppins } from "next/font/google";
 import Footer from "./Footer";
 import "./globals.css";
 import Header from "./Header";
@@ -10,6 +10,13 @@ const poppins = Poppins({
   subsets: ["latin"],
   display: "swap",
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+});
+
+const bebasNeue = Bebas_Neue({
+  variable: "--font-bebas-neue",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {
@@ -30,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={` ${poppins.variable} antialiased`}>
+      <body className={`${poppins.variable} ${bebasNeue.variable} antialiased`}>
         <AdTrafficProvider>
           <Header />
           {children}

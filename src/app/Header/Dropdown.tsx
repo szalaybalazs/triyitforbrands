@@ -17,6 +17,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { iArticle } from ".";
 import { cn } from "../cn";
 import {
@@ -70,7 +71,7 @@ export const DropDownAnchor: FunctionComponent<
           targetLeft: (labelRef.current?.clientWidth ?? 0) / 2,
         }));
       }}
-      className="flex items-center gap-2 group cursor-pointer hover:opacity-60 text-navy-500"
+      className="flex items-center gap-2 group cursor-pointer hover:opacity-60 text-white font-semibold"
     >
       <span ref={labelRef}>{children}</span>
       <ChevronDown className="size-4 stroke-[2.5px] group-hover:-scale-y-100 transition-all duration-300" />
@@ -384,11 +385,11 @@ export const Dropdown: FunctionComponent<{
 
   const activeIndex = Object.keys(contentMap).indexOf(dropdown.contentKey);
   if (!content) return null;
-  return (
+  return createPortal(
     <div
       key={offsetTop}
       className={cn(
-        "fixed transition-all duration-320 bg-slate-50 overflow-hidden p-1 right-0 w-40 rounded-md shadow-xl",
+        "fixed transition-all z-50 duration-320 bg-slate-50 overflow-hidden p-1 right-0 w-40 rounded-md shadow-xl",
         dropdown.visible
           ? "visible opacity-100 pointer-events-auto"
           : "invisible opacity-0 pointer-events-none"
@@ -427,7 +428,8 @@ export const Dropdown: FunctionComponent<{
           </div>
         );
       })}
-    </div>
+    </div>,
+    getDocument()!.getElementById("overlay")!
   );
 };
 

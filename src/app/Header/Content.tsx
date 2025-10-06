@@ -1,14 +1,14 @@
 "use client";
 
-import { Menu } from "@mynaui/icons-react";
+import { ChevronRight, Menu } from "@mynaui/icons-react";
 import { useSetAtom } from "jotai";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FunctionComponent, Suspense } from "react";
+import { FunctionComponent, Suspense, useEffect, useRef } from "react";
 import { iArticle } from ".";
-import DemoButton from "../DemoButton";
+import { Gradient } from "../gradient";
 import { DropDownAnchor, dropdownAtom } from "./Dropdown";
 const Dropdown = dynamic(() => import("./Dropdown"), { ssr: false });
 const Overlay = dynamic(() => import("./Overlay"), { ssr: false });
@@ -19,15 +19,24 @@ interface iContentProps {
 
 const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
   const setDropdown = useSetAtom(dropdownAtom);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const pathname = usePathname();
   const _handleClose = () => {
     setDropdown((prev) => ({ ...prev, visible: false }));
   };
 
+  useEffect(() => {
+    if (canvasRef.current) {
+      const gradient = new Gradient();
+      // @ts-ignore
+      gradient.initGradient(canvasRef.current, ["#EEA562", "#E26587"]);
+    }
+  }, []);
+
   return (
-    <>
-      <div className="flex lg:hidden items-center justify-between w-full max-w-screen-lg lg:max-w-screen-2xl gap-8 py-2">
+    <div className="w-full overflow-hidden backdrop-blur-md bg-white/20 sticky top-0 z-30 flex items-center justify-center px-6">
+      <div className="flex lg:hidden z-10 items-center justify-between w-full max-w-screen-lg lg:max-w-screen-2xl gap-8 py-2">
         <Link href="/">
           <Image src="/assets/logo.png" alt="logo" width={64} height={60} />
         </Link>
@@ -44,7 +53,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
         </div>
       </div>
       <div
-        className="hidden lg:flex items-center-justify-center w-full max-w-screen-lg 2xl:max-w-screen-xl gap-8"
+        className="hidden z-10 lg:flex items-center-justify-center w-full max-w-screen-lg 2xl:max-w-screen-xl gap-8"
         id="header-content"
       >
         <div className="py-4">
@@ -53,7 +62,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
           </Link>
         </div>
         <div
-          className="flex-1 flex items-center justify-start text-sm gap-8 font-semibold text-navy"
+          className="flex-1 flex items-center justify-start text-sm gap-8 font-semibold text-white"
           onMouseLeave={_handleClose}
         >
           <DropDownAnchor contentKey="services">Services</DropDownAnchor>
@@ -66,10 +75,22 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
           <Dropdown latestArticle={latestArticle} />
         </div>
         <div className="flex items-center justify-end">
-          <DemoButton className="text-xs pl-3 pr-2.5 py-1.5" />
+          <Link
+            href="/demo"
+            className="transition-all group text-navy md:hover:bg-white/90 mix-blend-difference font-semibold rounded-full w-fit flex items-center gap-1.5 text-sm pl-4 pr-2 py-2 bg-white"
+          >
+            Schedule a Demo
+            <ChevronRight className="size-4.5 stroke-[2.5px] group-hover:scale-x-105 group-hover:translate-x-0.5 transition-all duration-300" />
+          </Link>
         </div>
       </div>
-    </>
+      <canvas
+        ref={canvasRef}
+        width={1200}
+        height={100}
+        className="inset-0 absolute w-full h-full scale-150 blur-sm opacity-95"
+      />
+    </div>
   );
 };
 
