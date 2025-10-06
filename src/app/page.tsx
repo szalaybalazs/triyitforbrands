@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Bento from "./Bento";
 import Brands from "./Brands";
-import Globe from "./Globe";
+import Globe from './Globe';
 import Hero from "./Hero";
 import Resources from "./Resources";
 import Section from "./Section";
