@@ -1,6 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fira+Code:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700;900&display=swap");
 @import "tailwindcss";
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -108,6 +112,17 @@ body {
 @layer components {
   .animate-move-background {
     animation: moveBackground 10s linear infinite;
+  }
+}
+@layer utilities {
+  .trapezoid-md {
+    clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 60%);
+  }
+  .trapezoid-lg {
+    clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 40%);
+  }
+  .trapezoid-sm {
+    clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 80%);
   }
 }
 
