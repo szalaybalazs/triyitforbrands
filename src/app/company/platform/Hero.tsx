@@ -31,6 +31,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
 
   useEffect(() => {
     const gradient = new Gradient();
+    // @ts-ignore
     gradient.initGradient(canvasRef.current, [
       "#000000",
       "#333333",
