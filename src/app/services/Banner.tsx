@@ -20,9 +20,9 @@ const Banner: FunctionComponent<iBannerProps> = ({
         <div className="flex flex-col gap-2 mx-auto">
           <div className="flex items-center gap-2">
             {icon}
-            <span className="text-navy/70 font-bold">{name}</span>
+            <span className="text-navy/70 font-semibold">{name}</span>
           </div>
-          <span className="text-2xl opacity-90 md:text-6xl mt-4 md:mt-8 font-black">
+          <span className="text-2xl opacity-90 md:text-6xl mt-4 md:mt-8 font-bold">
             {title}
           </span>
           <span className="text-md md:text-lg mt-4 md:mt-8 max-w-96 md:max-w-screen-sm mx-auto md:mx-0 text-navy font-medium">

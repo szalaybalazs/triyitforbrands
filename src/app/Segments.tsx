@@ -24,7 +24,7 @@ const Segment: FunctionComponent<{
       <span className="text-xs md:text-sm text-amber-500 font-semibold">
         {subtitle}
       </span>
-      <span className="text-2xl md:text-6xl md:mt-4 text-navy font-bold">
+      <span className="text-2xl md:text-6xl md:mt-4 text-navy font-semibold">
         {title}
       </span>
       <span className="text-md md:text-lg mt-2 md:mt-6 max-w-120 mx-auto md:mx-0 text-navy font-medium">

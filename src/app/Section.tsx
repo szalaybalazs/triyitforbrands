@@ -27,10 +27,10 @@ const Section: FunctionComponent<iSectionProps> = ({
           )}
         >
           <div className="flex flex-col col-span-2 items-center md:items-start justify-center">
-            <span className="text-sm md:text-md font-bold text-brand text-center">
+            <span className="text-sm md:text-md font-semibold text-brand text-center">
               {subtitle}
             </span>
-            <h2 className="text-2xl md:text-3xl font-black text-navy mt-2 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-navy mt-2 text-center">
               {title}
             </h2>
             <p className="text-navy font-medium mt-2 text-center md:text-left">

@@ -35,7 +35,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
   }, []);
 
   return (
-    <div className="w-full overflow-hidden backdrop-blur-md bg-white/20 sticky top-0 z-30 flex items-center justify-center px-6">
+    <div className="w-full overflow-hidden backdrop-blur-md bg-white/20 z-30 flex items-center justify-center px-6">
       <div className="flex lg:hidden z-10 items-center justify-between w-full max-w-screen-lg lg:max-w-screen-2xl gap-8 py-2">
         <Link href="/">
           <Image src="/assets/logo.png" alt="logo" width={64} height={60} />

@@ -14,7 +14,7 @@ export default function TestAdTraffic() {
 
   return (
     <div className="p-8">
-      <h1 className="text-2xl font-bold mb-4">Ad Traffic Test</h1>
+      <h1 className="text-2xl font-semibold mb-4">Ad Traffic Test</h1>
       <p>Is paid ad traffic: {isPaidAdTraffic ? "Yes" : "No"}</p>
       <p>Show dialog: {showDialog ? "Yes" : "No"}</p>
 

@@ -18,7 +18,7 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white"></div>
       </div>
       <div className="flex flex-col items-center max-w-screen-lg lg:max-w-screen-2xl mx-auto -mt-24 relative z-10">
-        <h2 className="text-2xl md:text-3xl font-black text-navy text-center">
+        <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
           Connect Globally
         </h2>
         <p className="text-navy font-medium mt-2 text-center max-w-96 mx-auto">

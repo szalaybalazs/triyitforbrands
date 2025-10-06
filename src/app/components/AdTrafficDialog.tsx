@@ -85,7 +85,7 @@ export default function AdTrafficDialog({
               width={100}
               height={100}
             />
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-1 mt-4">
+            <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-1 mt-4">
               Welcome to Triyit!
             </h2>
             <p className="text-slate-500 max-w-96 font-medium text-sm md:text-md">
@@ -99,7 +99,7 @@ export default function AdTrafficDialog({
               <div className="flex flex-col items-center justify-center gap-2 p-6 pt-8 rounded-lg bg-sky-50 md:hover:bg-sky-100 cursor-pointer">
                 <UserGroup className="size-16 text-sky-500" />
                 <div>
-                  <h3 className="font-bold text-navy mt-4 md:text-lg text-sm">
+                  <h3 className="font-semibold text-navy mt-4 md:text-lg text-sm">
                     I&apos;m a Consumer
                   </h3>
                   <p className="text-xs md:text-sm text-slate-500 mt-1">
@@ -113,7 +113,7 @@ export default function AdTrafficDialog({
               <div className="flex flex-col items-center justify-center gap-2 p-6 pt-8 rounded-lg bg-rose-50/40 md:hover:bg-rose-50 cursor-pointer">
                 <Store className="size-16 text-rose-500" />
                 <div>
-                  <h3 className="font-bold text-navy mt-4 md:text-lg text-sm">
+                  <h3 className="font-semibold text-navy mt-4 md:text-lg text-sm">
                     I&apos;m a Business
                   </h3>
                   <p className="text-xs md:text-sm text-slate-500 mt-1">

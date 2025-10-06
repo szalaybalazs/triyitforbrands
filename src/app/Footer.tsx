@@ -223,7 +223,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
               </ul>
             </div>
           </div>
-          {/* <h2 className="text-[160px] hidden md:block mt-8 font-bold opacity-20 mask-add">
+          {/* <h2 className="text-[160px] hidden md:block mt-8 font-semibold opacity-20 mask-add">
             TRIYIT
           </h2> */}
         </div>

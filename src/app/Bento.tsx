@@ -15,7 +15,7 @@ const Bento: FunctionComponent<iBentoProps> = () => {
         height={120}
         className="w-32 mb-8 object-cover"
       />
-      <h2 className="text-2xl md:text-3xl font-black text-navy text-center">
+      <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
         What makes Triyit different?
       </h2>
       <p className="text-navy font-medium mt-2 text-center">

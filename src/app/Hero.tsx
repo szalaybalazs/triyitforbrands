@@ -6,8 +6,8 @@ interface iHeroProps {}
 
 const Hero: FunctionComponent<iHeroProps> = () => {
   return (
-    <div className="w-full flex-col flex items-center justify-center h-[80vh] overflow-hidden">
-      <div className="flex-2 bg-red-500 w-full overflow-hidden">
+    <div className="w-full overflow-hidden z-0 relative">
+      <div className="absolute left-0 top-0 bottom-0 right-0 w-full mask-l-from-40% mask-l-to-100%">
         <Image
           src="/assets/hero-placeholder.jpeg"
           alt="hero"
@@ -16,19 +16,26 @@ const Hero: FunctionComponent<iHeroProps> = () => {
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="flex flex-col items-center gap-2 text-center px-6 flex-shrink-0 pt-12 pb-8">
-        <h1 className="text-3xl lg:text-4xl font-black text-navy">
-          The all-in-one
-          <br />
-          Market Research Platform
-        </h1>
-        <p className="text-navy font-medium">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
-          quos.
-        </p>
-        <DemoButton className="mt-8" />
+      <div className="w-full max-w-screen-lg 2xl:max-w-screen-xl mx-auto relative">
+        <div className="w-full h-[80vh] flex items-center">
+          <div className="flex flex-col gap-2 text-left px-6 flex-shrink-0 pt-12 pb-8">
+            <h1 className="text-3xl lg:text-4xl font-bold text-navy">
+              The all-in-one
+              <br />
+              Market Research Platform
+            </h1>
+            <p className="text-navy font-medium">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
+              quos.
+            </p>
+            <DemoButton className="mt-8" />
+          </div>
+        </div>
       </div>
     </div>
+  );
+  return (
+    <div className="w-full flex-col flex items-center justify-center h-[80vh] overflow-hidden"></div>
   );
 };
 

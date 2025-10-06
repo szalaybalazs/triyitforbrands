@@ -41,7 +41,7 @@ const Pricing: FunctionComponent<iPricingProps> = () => {
   const [sampleSize, setSampleSize] = useState(10_000);
   return (
     <div className="relative max-w-screen-lg 2xl:max-w-screen-xl mx-auto px-6">
-      <h2 className="text-2xl md:text-3xl font-black text-navy text-center">
+      <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
         Pricing
       </h2>
       <p className="text-navy font-medium mt-2 text-center">
@@ -51,11 +51,11 @@ const Pricing: FunctionComponent<iPricingProps> = () => {
         <div className="mb-8 flex items-end justify-between">
           <div className="flex flex-col">
             <span className="text-navy/70 font-semibold">Sample Size</span>
-            <span className="text-navy font-bold text-4xl">
+            <span className="text-navy font-semibold text-4xl">
               {getClosestMark(sampleSize).toLocaleString()}
             </span>
           </div>
-          <span className="text-navy font-bold text-6xl">
+          <span className="text-navy font-semibold text-6xl">
             ${getPrice(sampleSize).toLocaleString()}
           </span>
         </div>
@@ -183,7 +183,7 @@ const Slider: FC<iSliderProps> = ({ min, max, value, onChange }) => {
             )}
           >
             <div className="size-4 -z-10 bg-slate-800 rounded-xs absolute bottom-0 translate-y-1 rotate-45"></div>
-            <strong className="font-bold">
+            <strong className="font-semibold">
               {getClosestMark(state.valueNow).toLocaleString()}
             </strong>
             <span className="text-xs font-semibold opacity-70">samples</span>
