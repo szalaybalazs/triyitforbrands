@@ -1,36 +1,12 @@
 "use client";
 
-import { FunctionComponent, useEffect, useMemo, useRef, useState } from "react";
-import { default as GlobeGL, GlobeMethods } from "react-globe.gl";
-import * as THREE from "three";
+import dynamic from "next/dynamic";
+import { FunctionComponent, useEffect, useState } from "react";
 import DemoButton from "./DemoButton";
-
-const POINT_COLOR = "#eea562";
-const GLOBE_COLOR = "#1f1a3d";
-
-interface Airport {
-  iata: string;
-  name: string;
-  city: string;
-  country: string;
-  lat: number;
-  lng: number;
-}
-
-interface Route {
-  airline: string;
-  srcIata: string;
-  dstIata: string;
-  srcAirport: Airport;
-  dstAirport: Airport;
-}
-
-interface Point {
-  lat: number;
-  lng: number;
-  _kind: "land" | "airport";
-  iata?: string;
-}
+import type { Point, Route } from "./GlobeComponent";
+const GlobeComponent = dynamic(() => import("./GlobeComponent"), {
+  ssr: false,
+});
 
 const AIRPORT_COLORS: Record<string, string> = {
   JFK: "#ff6b6b",
@@ -129,35 +105,12 @@ const ROUTES = Array.from({ length: 30 }).map(() => {
   };
 });
 
-const globeMaterial = new THREE.MeshPhongMaterial();
-globeMaterial.color = new THREE.Color(hexToRgba(GLOBE_COLOR, 1));
-globeMaterial.transparent = true;
-globeMaterial.opacity = 0.8;
-globeMaterial.depthTest = true;
-globeMaterial.depthWrite = true;
-
 interface iGlobeProps {}
 
 const Globe: FunctionComponent<iGlobeProps> = () => {
-  const globeEl = useRef<GlobeMethods | null>(null);
   const [airports, _setAirports] = useState<typeof AIRPORTS>(AIRPORTS);
   const [routes, _setRoutes] = useState<Route[]>(ROUTES);
   const [points, setPoints] = useState<Point[]>([]);
-
-  useEffect(() => {
-    if (!globeEl.current) return;
-    globeEl.current.pointOfView({ lat: 39.6, lng: -98.5, altitude: 2 });
-    console.log(globeEl.current);
-    // Auto-rotate
-    // globeEl.current.controls().autoRotate = true;
-    // globeEl.current.controls().autoRotateSpeed = 1;
-    globeEl.current.controls().enableZoom = false;
-    // globeEl.current.pointOfView({
-    //   lat: 23.5,
-    //   lng: 0,
-    //   altitude: 2.5,
-    // })
-  }, []);
 
   useEffect(() => {
     const img = new Image();
@@ -209,61 +162,11 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
     };
   }, []);
 
-  const pointsCombined = useMemo(
-    () => [
-      ...points.map((p) => ({ ...p, _kind: "land" })),
-      ...airports.map((a) => ({ ...a, _kind: "airport" })),
-    ],
-    [points, airports]
-  );
-
   return (
     <div className="max-w-screen-2xl lg:max-w-unset mx-auto px-6 mt-16 pb-6">
       <div className="w-full h-full relative overflow-hidden">
         <div className="relative [&>div]:w-full [&>div]:h-full [&>div>div]:w-full [&>div>div]:h-full">
-          <GlobeGL
-            radius={1}
-            // @ts-ignore
-            ref={globeEl}
-            // width={1000}
-            // height={1000}
-            // style={{ width: "100vw", height: "100vw" }}
-            // globeImageUrl="//cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg"
-            // globeImageUrl="//cdn.jsdelivr.net/npm/three-globe/example/img/earth-dark.jpg"
-            // bumpImageUrl="//cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png"
-            // backgroundImageUrl="//cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png"
-            backgroundColor="rgba(0, 0, 0, 0)"
-            globeMaterial={globeMaterial}
-            showAtmosphere={true}
-            animateIn={false}
-            arcsData={routes}
-            arcLabel={(d: any) => `${d.airline}: ${d.srcIata} → ${d.dstIata}`}
-            arcStartLat={(d: any) => +d.srcAirport.lat}
-            arcStartLng={(d: any) => +d.srcAirport.lng}
-            arcEndLat={(d: any) => +d.dstAirport.lat}
-            arcEndLng={(d: any) => +d.dstAirport.lng}
-            arcStroke={1}
-            arcDashLength={0.25}
-            arcDashGap={1}
-            arcDashInitialGap={() => Math.random()}
-            arcDashAnimateTime={1000}
-            arcColor={(d: any) => {
-              const c = colorForAirport(d.dstIata);
-              // faint at origin → strong at destination
-              return [hexToRgba(c, 0.15), hexToRgba(c, 1)];
-            }}
-            arcsTransitionDuration={0}
-            pointsData={pointsCombined}
-            pointLat={(d: any) => d.lat}
-            pointLng={(d: any) => d.lng}
-            // styling per point
-            pointColor={(d: any) => POINT_COLOR}
-            pointRadius={() => 0.225}
-            pointAltitude={() => 0}
-            // perf/behavior
-            pointsMerge={true}
-            pointsTransitionDuration={0}
-          />
+          <GlobeComponent airports={airports} routes={routes} points={points} />
         </div>
         {/* <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white pointer-events-none"></div> */}
       </div>
