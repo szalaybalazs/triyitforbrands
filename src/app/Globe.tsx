@@ -1,34 +1,75 @@
-'use client';
+"use client";
 
 import { FunctionComponent, useEffect, useRef, useState } from "react";
-import { default as GlobeGL, GlobeMethods } from 'react-globe.gl';
+import { default as GlobeGL, GlobeMethods } from "react-globe.gl";
 import DemoButton from "./DemoButton";
 
 const OPACITY = 0.5;
 
 const AIRPORTS = [
-  { iata: 'JFK', name: 'John F. Kennedy Intl', city: 'New York', country: 'United States', lat: 40.6413, lng: -73.7781 },
-  { iata: 'LAX', name: 'Los Angeles Intl', city: 'Los Angeles', country: 'United States', lat: 33.9416, lng: -118.4085 },
-  { iata: 'LHR', name: 'Heathrow', city: 'London', country: 'United Kingdom', lat: 51.4700, lng: -0.4543 },
-  { iata: 'CDG', name: 'Charles de Gaulle', city: 'Paris', country: 'France', lat: 49.0097, lng: 2.5479 },
-  { iata: 'NRT', name: 'Narita', city: 'Tokyo', country: 'Japan', lat: 35.7719, lng: 140.3929 },
-  { iata: 'GRU', name: 'Guarulhos', city: 'São Paulo', country: 'Brazil', lat: -23.4356, lng: -46.4731 }
+  {
+    iata: "JFK",
+    name: "John F. Kennedy Intl",
+    city: "New York",
+    country: "United States",
+    lat: 40.6413,
+    lng: -73.7781,
+  },
+  {
+    iata: "LAX",
+    name: "Los Angeles Intl",
+    city: "Los Angeles",
+    country: "United States",
+    lat: 33.9416,
+    lng: -118.4085,
+  },
+  {
+    iata: "LHR",
+    name: "Heathrow",
+    city: "London",
+    country: "United Kingdom",
+    lat: 51.47,
+    lng: -0.4543,
+  },
+  {
+    iata: "CDG",
+    name: "Charles de Gaulle",
+    city: "Paris",
+    country: "France",
+    lat: 49.0097,
+    lng: 2.5479,
+  },
+  {
+    iata: "NRT",
+    name: "Narita",
+    city: "Tokyo",
+    country: "Japan",
+    lat: 35.7719,
+    lng: 140.3929,
+  },
+  {
+    iata: "GRU",
+    name: "Guarulhos",
+    city: "São Paulo",
+    country: "Brazil",
+    lat: -23.4356,
+    lng: -46.4731,
+  },
 ];
 
-const byIata = Object.fromEntries(AIRPORTS.map(a => [a.iata, a]));
+const byIata = Object.fromEntries(AIRPORTS.map((a) => [a.iata, a]));
 
 const ROUTES = [
-  { airline: 'AA', srcIata: 'JFK', dstIata: 'LHR' },
-  { airline: 'DL', srcIata: 'JFK', dstIata: 'CDG' },
-  { airline: 'UA', srcIata: 'LAX', dstIata: 'NRT' },
-  { airline: 'LA', srcIata: 'LAX', dstIata: 'GRU' },
-  { airline: 'BA', srcIata: 'LHR', dstIata: 'JFK' }
-].map(d => ({
+  { airline: "AA", srcIata: "JFK", dstIata: "LHR" },
+  { airline: "DL", srcIata: "JFK", dstIata: "CDG" },
+  { airline: "UA", srcIata: "LAX", dstIata: "NRT" },
+  { airline: "LA", srcIata: "LAX", dstIata: "GRU" },
+  { airline: "BA", srcIata: "LHR", dstIata: "JFK" },
+].map((d) => ({
   ...d,
   srcAirport: byIata[d.srcIata],
-  dstAirport: byIata[d.dstIata]
+  dstAirport: byIata[d.dstIata],
 }));
-
 
 interface iGlobeProps {}
 
@@ -43,7 +84,7 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
     // Auto-rotate
     // globeEl.current.controls().autoRotate = true;
     // globeEl.current.controls().autoRotateSpeed = 1;
-    globeEl.current.controls().enableZoom = false;
+    globeEl.current!.controls().enableZoom = false;
     // globeEl.current.pointOfView({
     //   lat: 23.5,
     //   lng: 0,
@@ -66,28 +107,29 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
           ref={globeEl}
           // width={1000}
           // height={1000}
-          className='w-full h-full object-cover'
-          globeImageUrl="//cdn.jsdelivr.net/npm/three-globe/example/img/earth-dark.jpg" 
-          bumpImageUrl="//cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png" 
+          className="w-full h-full object-cover"
+          globeImageUrl="//cdn.jsdelivr.net/npm/three-globe/example/img/earth-dark.jpg"
+          bumpImageUrl="//cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png"
           // backgroundImageUrl="//cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png"
           backgroundColor="rgba(0, 0, 0, 0)"
           showAtmosphere={false}
-
           arcsData={routes}
-          arcLabel={d => `${d.airline}: ${d.srcIata} → ${d.dstIata}`}
-          arcStartLat={d => +d.srcAirport.lat}
-          arcStartLng={d => +d.srcAirport.lng}
-          arcEndLat={d => +d.dstAirport.lat}
-          arcEndLng={d => +d.dstAirport.lng}
+          arcLabel={(d: any) => `${d.airline}: ${d.srcIata} → ${d.dstIata}`}
+          arcStartLat={(d: any) => +d.srcAirport.lat}
+          arcStartLng={(d: any) => +d.srcAirport.lng}
+          arcEndLat={(d: any) => +d.dstAirport.lat}
+          arcEndLng={(d: any) => +d.dstAirport.lng}
           arcDashLength={0.25}
           arcDashGap={1}
           arcDashInitialGap={() => Math.random()}
           arcDashAnimateTime={1000}
-          arcColor={() => [`rgba(0, 255, 0, ${OPACITY})`, `rgba(255, 0, 0, ${OPACITY})`]}
+          arcColor={() => [
+            `rgba(0, 255, 0, ${OPACITY})`,
+            `rgba(255, 0, 0, ${OPACITY})`,
+          ]}
           arcsTransitionDuration={0}
-
           pointsData={airports}
-          pointColor={() => 'orange'}
+          pointColor={() => "orange"}
           pointAltitude={0}
           pointRadius={0.02}
           pointsMerge={true}
