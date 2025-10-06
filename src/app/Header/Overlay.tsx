@@ -52,6 +52,9 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
     setPage(key);
   };
 
+  const el = getDocument()!.getElementById("overlay");
+  if (!el) return null;
+
   return createPortal(
     <div
       className={cn(
@@ -130,7 +133,7 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
         <ChevronRight className="size-6 stroke-2" />
       </Link>
     </div>,
-    getDocument()!.getElementById("overlay")!
+    el,
   );
 };
 

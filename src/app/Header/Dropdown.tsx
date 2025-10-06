@@ -385,6 +385,10 @@ export const Dropdown: FunctionComponent<{
 
   const activeIndex = Object.keys(contentMap).indexOf(dropdown.contentKey);
   if (!content) return null;
+
+ const el = getDocument()!.getElementById("overlay");
+  if (!el) return null;
+
   return createPortal(
     <div
       key={offsetTop}
@@ -429,7 +433,7 @@ export const Dropdown: FunctionComponent<{
         );
       })}
     </div>,
-    getDocument()!.getElementById("overlay")!
+    el
   );
 };
 

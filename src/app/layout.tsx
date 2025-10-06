@@ -39,10 +39,10 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${poppins.variable} ${bebasNeue.variable} antialiased`}>
         <AdTrafficProvider>
+          <div id="overlay" />
           <Header />
           {children}
           <Footer />
-          <div id="overlay" />
         </AdTrafficProvider>
       </body>
     </html>
