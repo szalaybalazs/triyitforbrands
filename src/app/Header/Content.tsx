@@ -6,8 +6,9 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FunctionComponent, Suspense, useEffect, useRef } from "react";
+import { FunctionComponent, Suspense, useEffect, useMemo, useRef } from "react";
 import { iArticle } from ".";
+import { cn } from "../cn";
 import { Gradient } from "../gradient";
 import { DropDownAnchor, dropdownAtom } from "./Dropdown";
 const Dropdown = dynamic(() => import("./Dropdown"), { ssr: false });
@@ -26,6 +27,10 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
     setDropdown((prev) => ({ ...prev, visible: false }));
   };
 
+  const isPlatform = useMemo(() => {
+    return pathname.includes("/company/platform");
+  }, [pathname]);
+
   useEffect(() => {
     if (canvasRef.current) {
       const gradient = new Gradient();
@@ -35,7 +40,12 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
   }, []);
 
   return (
-    <div className="w-full overflow-hidden backdrop-blur-md bg-white/20 z-30 flex items-center justify-center px-6">
+    <div
+      className={cn(
+        "w-full overflow-hidden transition-all backdrop-blur-md bg-white/20 z-30 flex items-center justify-center px-6",
+        isPlatform && "bg-black"
+      )}
+    >
       <div className="flex lg:hidden z-10 items-center justify-between w-full max-w-screen-lg lg:max-w-screen-2xl gap-8 py-2">
         <Link href="/">
           <Image src="/assets/logo.png" alt="logo" width={64} height={60} />
@@ -88,7 +98,10 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
         ref={canvasRef}
         width={1200}
         height={100}
-        className="inset-0 absolute w-full h-full scale-150 blur-sm opacity-95"
+        className={cn(
+          "inset-0 absolute w-full h-full scale-150 blur-sm opacity-95 transition-all",
+          isPlatform && "opacity-0"
+        )}
       />
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { FunctionComponent, useEffect, useMemo, useRef } from "react";
+import { FunctionComponent, memo, useEffect, useMemo, useRef } from "react";
 import { default as GlobeGL, GlobeMethods } from "react-globe.gl";
 import * as THREE from "three";
 
@@ -62,11 +62,39 @@ const GlobeComponent: FunctionComponent<GlobeComponentProps> = ({
   points,
 }) => {
   const globeEl = useRef<GlobeMethods | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!globeEl.current) return;
     globeEl.current.pointOfView({ lat: 39.6, lng: -98.5, altitude: 2 });
     globeEl.current.controls().enableZoom = false;
+  }, []);
+
+  // Viewport detection using Intersection Observer
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          console.log("resuming animation");
+          globeEl.current?.resumeAnimation();
+        } else {
+          console.log("pausing animation");
+          globeEl.current?.pauseAnimation();
+        }
+      },
+      {
+        threshold: 0.1, // Trigger when 10% of the component is visible
+        rootMargin: "50px", // Start animating slightly before fully in view
+      }
+    );
+
+    observer.observe(containerRef.current!);
+
+    return () => {
+      if (containerRef.current) {
+        observer.unobserve(containerRef.current);
+      }
+    };
   }, []);
 
   const pointsCombined = useMemo(
@@ -85,39 +113,46 @@ const GlobeComponent: FunctionComponent<GlobeComponentProps> = ({
   globeMaterial.depthWrite = true;
 
   return (
-    <GlobeGL
-      // @ts-ignore
-      ref={globeEl}
-      backgroundColor="rgba(0, 0, 0, 0)"
-      globeMaterial={globeMaterial}
-      showAtmosphere={true}
-      animateIn={false}
-      arcsData={routes}
-      arcLabel={(d: any) => `${d.airline}: ${d.srcIata} → ${d.dstIata}`}
-      arcStartLat={(d: any) => +d.srcAirport.lat}
-      arcStartLng={(d: any) => +d.srcAirport.lng}
-      arcEndLat={(d: any) => +d.dstAirport.lat}
-      arcEndLng={(d: any) => +d.dstAirport.lng}
-      arcStroke={1}
-      arcDashLength={0.25}
-      arcDashGap={1}
-      arcDashInitialGap={() => Math.random()}
-      arcDashAnimateTime={1000}
-      arcColor={(d: any) => {
-        const c = colorForAirport(d.dstIata);
-        return [hexToRgba(c, 0.15), hexToRgba(c, 1)];
-      }}
-      arcsTransitionDuration={0}
-      pointsData={pointsCombined}
-      pointLat={(d: any) => d.lat}
-      pointLng={(d: any) => d.lng}
-      pointColor={(d: any) => POINT_COLOR}
-      pointRadius={() => 0.225}
-      pointAltitude={() => 0}
-      pointsMerge={true}
-      pointsTransitionDuration={0}
-    />
+    <div
+      ref={containerRef}
+      className="w-full h-[66vw] overflow-hidden flex justify-center"
+    >
+      <GlobeGL
+        // @ts-ignore
+        ref={globeEl}
+        backgroundColor="rgba(0, 0, 0, 0)"
+        globeMaterial={globeMaterial}
+        showAtmosphere={true}
+        animateIn={false}
+        arcsData={routes}
+        arcLabel={(d: any) => `${d.airline}: ${d.srcIata} → ${d.dstIata}`}
+        arcStartLat={(d: any) => +d.srcAirport.lat}
+        arcStartLng={(d: any) => +d.srcAirport.lng}
+        arcEndLat={(d: any) => +d.dstAirport.lat}
+        arcEndLng={(d: any) => +d.dstAirport.lng}
+        arcStroke={0.5}
+        arcDashLength={0.25}
+        arcDashGap={1}
+        arcDashInitialGap={() => Math.random()}
+        arcDashAnimateTime={2000}
+        width={window.innerWidth}
+        height={window.innerWidth}
+        arcColor={(d: any) => {
+          const c = colorForAirport(d.dstIata);
+          return [hexToRgba(c, 0.15), hexToRgba(c, 1)];
+        }}
+        arcsTransitionDuration={0}
+        pointsData={pointsCombined}
+        pointLat={(d: any) => d.lat}
+        pointLng={(d: any) => d.lng}
+        pointColor={(d: any) => POINT_COLOR}
+        pointRadius={() => 0.225}
+        pointAltitude={() => 0}
+        pointsMerge={true}
+        pointsTransitionDuration={0}
+      />
+    </div>
   );
 };
 
-export default GlobeComponent;
+export default memo(GlobeComponent);

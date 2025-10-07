@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { FunctionComponent, useEffect, useState } from "react";
 import DemoButton from "./DemoButton";
-import type { Point, Route } from "./GlobeComponent";
+import type { Point } from "./GlobeComponent";
 const GlobeComponent = dynamic(() => import("./GlobeComponent"), {
   ssr: false,
 });
@@ -70,25 +70,14 @@ const AIRPORTS = [
   },
 ];
 
-function hexToRgba(hex: string, a: number) {
-  const m = hex.replace("#", "");
-  const r = parseInt(m.slice(0, 2), 16);
-  const g = parseInt(m.slice(2, 4), 16);
-  const b = parseInt(m.slice(4, 6), 16);
-  return `rgba(${r}, ${g}, ${b}, ${a})`;
-}
-
 const LAND_IMG_URL = "/earth.png";
 // Create many candidate points on a sphere using Fibonacci spiral
 const DOT_COUNT = 80000;
 // Land detection threshold; higher -> fewer points (only bright/land pixels)
 const THRESHOLD = 200; // 0..255; >THRESHOLD counts as land
 // Small angular jitter (in degrees) to avoid rigid banding at boundaries
-const JITTER_DEG = 0.25;
 
-const byIata = Object.fromEntries(AIRPORTS.map((a) => [a.iata, a]));
-
-const ROUTES = Array.from({ length: 30 }).map(() => {
+const ROUTES = Array.from({ length: 10 }).map(() => {
   const src = AIRPORTS[Math.floor(Math.random() * AIRPORTS.length)];
   let dst = AIRPORTS[Math.floor(Math.random() * AIRPORTS.length)];
   while (dst.iata === src.iata)
@@ -108,8 +97,6 @@ const ROUTES = Array.from({ length: 30 }).map(() => {
 interface iGlobeProps {}
 
 const Globe: FunctionComponent<iGlobeProps> = () => {
-  const [airports, _setAirports] = useState<typeof AIRPORTS>(AIRPORTS);
-  const [routes, _setRoutes] = useState<Route[]>(ROUTES);
   const [points, setPoints] = useState<Point[]>([]);
 
   useEffect(() => {
@@ -140,9 +127,9 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
         const baseLng = (theta * 180) / Math.PI;
 
         // Normalize and add slight jitter
-        let lat = baseLat; //+ (Math.random() - 0.5) * 2 * JITTER_DEG;
-        let lng = baseLng; //+ (Math.random() - 0.5) * 2 * JITTER_DEG;
-        lng = ((lng + 180) % 360) - 180; // [-180,180]
+        let lat = baseLat;
+        let lng = baseLng;
+        lng = ((lng + 180) % 360) - 180;
         lat = clamp(lat, -90, 90);
 
         // Map to image coordinates
@@ -165,12 +152,12 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
   return (
     <div className="max-w-screen-2xl lg:max-w-unset mx-auto px-6 mt-16 pb-6">
       <div className="w-full h-full relative overflow-hidden">
-        <div className="relative [&>div]:w-full [&>div]:h-full [&>div>div]:w-full [&>div>div]:h-full">
-          <GlobeComponent airports={airports} routes={routes} points={points} />
+        <div className="relative">
+          <GlobeComponent airports={AIRPORTS} routes={ROUTES} points={points} />
         </div>
-        {/* <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white pointer-events-none"></div> */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,white,transparent_80%),radial-gradient(circle_at_bottom_center,white,transparent_80%)] pointer-events-none"></div>
       </div>
-      <div className="flex flex-col items-center max-w-screen-lg lg:max-w-screen-2xl mx-auto -mt-24 relative z-10">
+      <div className="flex flex-col items-center max-w-screen-lg lg:max-w-screen-2xl mx-auto -mt-48 relative z-10">
         <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
           Connect Globally
         </h2>

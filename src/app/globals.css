@@ -124,6 +124,12 @@ body {
   .trapezoid-sm {
     clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 80%);
   }
+  .-trapezoid-sm {
+    clip-path: polygon(0 0, 100% 0%, 100% 85%, 0 100%);
+  }
+  .parallelogram {
+    clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  }
 }
 
 .cta-button {

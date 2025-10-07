@@ -284,7 +284,7 @@ export const getContentMap = (
           icon={<EarthSolid className="size-5" />}
         />
         <CompanyItem
-          href="/company/culture"
+          href="/company/team"
           title="Our Team"
           description="Meet our wonderful team"
           icon={<UsersSolid className="size-5" />}
@@ -386,7 +386,7 @@ export const Dropdown: FunctionComponent<{
   const activeIndex = Object.keys(contentMap).indexOf(dropdown.contentKey);
   if (!content) return null;
 
- const el = getDocument()!.getElementById("overlay");
+  const el = getDocument()!.getElementById("overlay");
   if (!el) return null;
 
   return createPortal(

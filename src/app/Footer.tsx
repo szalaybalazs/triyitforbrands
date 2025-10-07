@@ -174,7 +174,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 <li>
                   <Link
                     className="hover:underline opacity-70 hover:opacity-100"
-                    href="/company/our-platform"
+                    href="/company/platform"
                   >
                     Our Platform
                   </Link>
@@ -182,7 +182,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 <li>
                   <Link
                     className="hover:underline opacity-70 hover:opacity-100"
-                    href="/company/our-community"
+                    href="/company/community"
                   >
                     Our Community
                   </Link>
@@ -190,7 +190,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 <li>
                   <Link
                     className="hover:underline opacity-70 hover:opacity-100"
-                    href="/company/our-team"
+                    href="/company/team"
                   >
                     Our Team
                   </Link>
