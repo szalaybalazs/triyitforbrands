@@ -4,7 +4,14 @@ import { FunctionComponent } from "react";
 
 interface ipageProps {}
 
-const teamMembers = [
+interface iTeamMember {
+  name: string;
+  title: string;
+  email: string;
+  image?: string;
+}
+
+const teamMembers: iTeamMember[] = [
   {
     name: "Alex Barron",
     title: "Founder & CEO",
@@ -104,7 +111,7 @@ const teamMembers = [
   },
 ];
 
-const data = [
+const data: iTeamMember[] = [
   {
     name: "Adam Morris",
     title: "Lead Data Analyst",
@@ -127,7 +134,7 @@ const data = [
   },
 ];
 
-const developers = [
+const developers: iTeamMember[] = [
   {
     name: "Markus Ivancsics",
     title: "Lead Engineer",
