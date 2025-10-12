@@ -51,26 +51,7 @@ const teamMembers = [
     title: "Campaign Manager",
     email: "lina@triyit.co.uk",
   },
-  {
-    name: "Adam Morris",
-    title: "Lead Data Scientist",
-    email: "adam@triyit.co.uk",
-  },
-  {
-    name: "Taylor Healy",
-    title: "Data Scientist",
-    email: "taylor@triyit.co.uk",
-  },
-  {
-    name: "Alice Chen",
-    title: "Data Scientist",
-    email: "alice@triyit.co.uk",
-  },
-  {
-    name: "Peter Damyanov",
-    title: "Data Scientist",
-    email: "peter@triyit.co.uk",
-  },
+
   {
     name: "Graham Looney",
     title: "Lead Sales",
@@ -121,33 +102,59 @@ const teamMembers = [
     title: "Marketing",
     email: "assean@triyit.co.uk",
   },
+];
+
+const data = [
+  {
+    name: "Adam Morris",
+    title: "Lead Data Analyst",
+    email: "adam@triyit.co.uk",
+  },
+  {
+    name: "Taylor Healy",
+    title: "Data Analyst",
+    email: "taylor@triyit.co.uk",
+  },
+  {
+    name: "Alice Chen",
+    title: "Data Analyst",
+    email: "alice@triyit.co.uk",
+  },
+  {
+    name: "Peter Damyanov",
+    title: "Data Analyst",
+    email: "peter@triyit.co.uk",
+  },
+];
+
+const developers = [
   {
     name: "Markus Ivancsics",
-    title: "Engineer",
+    title: "Lead Engineer",
     email: "markus@triyit.co.uk",
     image: "/assets/team/markus.png",
   },
   {
     name: "Ákos Ludvig",
-    title: "Engineer",
+    title: "Data Scientist",
     email: "akos@triyit.co.uk",
     image: "/assets/team/akos.jpeg",
   },
   {
     name: "Oliver Raisz",
-    title: "Engineer",
+    title: "Frontend Developer",
     email: "oliver@triyit.co.uk",
     image: "/assets/team/oliver.jpeg",
   },
   {
     name: "Balint Kostyál",
-    title: "Engineer",
+    title: "Full Stack Developer",
     email: "balint@triyit.co.uk",
     image: "/assets/team/balint.png",
   },
   {
     name: "Péter Herman",
-    title: "Engineer",
+    title: "Intern",
     email: "peter@triyit.co.uk",
     image: "/assets/team/peter-herman.jpeg",
   },
@@ -301,9 +308,35 @@ const page: FunctionComponent<ipageProps> = () => {
           </p>
         </div>
       </div>
-      <div className="px-6 w-full mt-16 pb-32">
+      <div className="px-6 w-full mt-16 pb-12">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 gap-y-8 max-w-screen-lg 2xl:max-w-screen-xl mx-auto">
           {teamMembers.map((member, index) => (
+            <TeamMember
+              key={index}
+              name={member.name}
+              title={member.title}
+              email={member.email}
+              image={member.image}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="px-6 w-full mt-12 pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 gap-y-8 max-w-screen-lg 2xl:max-w-screen-xl mx-auto">
+          {data.map((member, index) => (
+            <TeamMember
+              key={index}
+              name={member.name}
+              title={member.title}
+              email={member.email}
+              image={member.image}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="px-6 w-full mt-12 pb-32">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 gap-y-8 max-w-screen-lg 2xl:max-w-screen-xl mx-auto">
+          {developers.map((member, index) => (
             <TeamMember
               key={index}
               name={member.name}

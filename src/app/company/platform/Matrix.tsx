@@ -15,6 +15,9 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
   const allCellsRef = useRef<Array<{ x: number; y: number }>>([]);
   const animationFrameRef = useRef<number | null>(null);
   const isVisibleRef = useRef(true);
+  const cellDataRef = useRef<Map<string, { value: string; opacity: number }>>(
+    new Map()
+  );
 
   // Load mask image
   useEffect(() => {
@@ -111,6 +114,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
     }
     allCellsRef.current = cells;
     paintedCellsRef.current.clear();
+    cellDataRef.current.clear();
 
     // Create temporary canvas for mask operations
     const maskCanvas = document.createElement("canvas");
@@ -209,6 +213,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
       value: string,
       randomOpacity: number
     ) => {
+      const cellKey = `${x},${y}`;
       const centerX = WIDTH / 2 + x * GRID_WIDTH;
       const centerY = HEIGHT / 2 + y * GRID_HEIGHT - 9;
 
@@ -236,11 +241,35 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
       // Get mask-based opacity
       const maskOpacity = getMaskOpacity(x, y);
 
-      // Combine mask opacity with random opacity
-      const finalOpacity = Math.min(
-        1,
-        maskOpacity + randomOpacity * 0.3 * distanceFromTop * distanceMultiplier
-      );
+      // Get stored cell data
+      const storedData = cellDataRef.current.get(cellKey);
+      let finalOpacity: number;
+
+      if (storedData) {
+        // Use stored opacity as base, constrain new opacity within 0.3 range
+        const baseOpacity = storedData.opacity;
+        const minOpacity = Math.max(0, baseOpacity - 0.1);
+        const maxOpacity = Math.min(1, baseOpacity + 0.1);
+        finalOpacity = Math.min(
+          maxOpacity,
+          Math.max(
+            minOpacity,
+            maskOpacity +
+              randomOpacity * 0.3 * distanceFromTop * distanceMultiplier
+          )
+        );
+      } else {
+        // First time drawing this cell, use original calculation
+        finalOpacity = Math.min(
+          1,
+          maskOpacity +
+            randomOpacity * 0.3 * distanceFromTop * distanceMultiplier
+        );
+      }
+
+      // Store the cell data
+      cellDataRef.current.set(cellKey, { value, opacity: finalOpacity });
+
       ctx.fillStyle = "black";
       ctx.fillRect(
         centerX - FONT_SIZE / 2 - 2,
@@ -275,9 +304,20 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
           y: Math.floor(Math.random() * ROWS - ROWS / 2),
         };
 
-        const value =
-          CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)] +
-          CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+        const cellKey = `${cell.x},${cell.y}`;
+        const storedData = cellDataRef.current.get(cellKey);
+
+        let value: string;
+        if (storedData) {
+          // Use stored value
+          value = storedData.value;
+        } else {
+          // Generate new value
+          value =
+            CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)] +
+            CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+        }
+
         const opacity = Math.random();
         drawGridItem(cell.x, cell.y, value, opacity);
         return;
@@ -297,12 +337,23 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
       // Mark cell as painted
       paintedCellsRef.current.add(cellKey);
 
-      const leftValue =
-        CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
-      const rightValue =
-        CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+      const storedData = cellDataRef.current.get(cellKey);
+      let value: string;
+
+      if (storedData) {
+        // Use stored value
+        value = storedData.value;
+      } else {
+        // Generate new value
+        const leftValue =
+          CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+        const rightValue =
+          CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+        value = leftValue + rightValue;
+      }
+
       const opacity = Math.random();
-      drawGridItem(cell.x, cell.y, leftValue + rightValue, opacity);
+      drawGridItem(cell.x, cell.y, value, opacity);
     };
 
     const renderFrame = () => {
