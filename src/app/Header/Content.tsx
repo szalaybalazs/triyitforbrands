@@ -27,8 +27,11 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
     setDropdown((prev) => ({ ...prev, visible: false }));
   };
 
-  const isPlatform = useMemo(() => {
-    return pathname.includes("/company/platform");
+  const special = useMemo(() => {
+    return {
+      platform: pathname.includes("/company/platform"),
+      community: pathname.includes("/company/community"),
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -42,8 +45,9 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
   return (
     <div
       className={cn(
-        "w-full bg-gradient-to-r from-brand to-pink overflow-hidden transition-all backdrop-blur-md z-30 flex items-center justify-center px-6",
-        isPlatform && "bg-black"
+        "w-full bg-gradient-to-r from-brand to-pink overflow-hidden transition-all z-30 flex items-center justify-center px-6 relative",
+        special.platform && "bg-black",
+        special.community && "bg-transparent"
       )}
     >
       <div className="flex lg:hidden z-10 items-center justify-between w-full max-w-screen-lg lg:max-w-screen-2xl gap-8 py-2">
@@ -100,7 +104,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
         height={100}
         className={cn(
           "inset-0 absolute w-full h-full scale-150 blur-sm opacity-95 transition-all",
-          isPlatform && "opacity-0"
+          (special.platform || special.community) && "opacity-0"
         )}
       />
     </div>
