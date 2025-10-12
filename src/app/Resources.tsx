@@ -7,30 +7,35 @@ import { iArticle } from "./Header";
 interface iResourcesProps {}
 
 const getLatestArticles = async (): Promise<iArticle[]> => {
-  const response = await fetch(process.env.HYGRAPH_ENDPOINT!, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      query: `
-        query News {
-          articles(first: 10, orderBy: publishedAt_DESC) {
-            id
-            publishedAt
-            title 
-            slug
-            summary
-            bannerImage {
-              url
+  try {
+    const response = await fetch(process.env.HYGRAPH_ENDPOINT!, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        query: `
+          query News {
+            articles(first: 10, orderBy: publishedAt_DESC) {
+              id
+              publishedAt
+              title 
+              slug
+              summary
+              bannerImage {
+                url
+              }
             }
           }
-        }
-      `,
-    }),
-  });
-  const json = await response.json();
-  return json.data?.articles ?? [];
+        `,
+      }),
+    });
+    const json = await response.json();
+    return json.data?.articles ?? [];
+  } catch (error: any) {
+    console.error("Failed to load articles: ", error.message);
+    return [];
+  }
 };
 
 interface iResourceItemProps extends iArticle {}
