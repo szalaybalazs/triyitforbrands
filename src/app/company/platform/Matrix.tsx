@@ -13,6 +13,8 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
   const [maskImage, setMaskImage] = useState<HTMLImageElement | null>(null);
   const paintedCellsRef = useRef<Set<string>>(new Set());
   const allCellsRef = useRef<Array<{ x: number; y: number }>>([]);
+  const animationFrameRef = useRef<number | null>(null);
+  const isVisibleRef = useRef(true);
 
   // Load mask image
   useEffect(() => {
@@ -43,6 +45,29 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
     updateDimensions();
     window.addEventListener("resize", updateDimensions);
     return () => window.removeEventListener("resize", updateDimensions);
+  }, []);
+
+  // Intersection Observer to pause animation when out of view
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisibleRef.current = entry.isIntersecting;
+        });
+      },
+      {
+        threshold: 0.1, // Trigger when 10% of the element is visible
+        rootMargin: "50px", // Add some margin to start animation slightly before fully visible
+      }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -185,7 +210,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
       randomOpacity: number
     ) => {
       const centerX = WIDTH / 2 + x * GRID_WIDTH;
-      const centerY = HEIGHT / 2 + y * GRID_HEIGHT;
+      const centerY = HEIGHT / 2 + y * GRID_HEIGHT - 9;
 
       const distanceFromTop = (1 - (y / ROWS + 0.5)) * 2;
 
@@ -281,16 +306,21 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
     };
 
     const renderFrame = () => {
-      for (let i = 0; i < 40; i++) {
-        drawRandomGridItem();
+      if (isVisibleRef.current) {
+        for (let i = 0; i < 40; i++) {
+          drawRandomGridItem();
+        }
       }
-      _frame = requestAnimationFrame(renderFrame);
+      animationFrameRef.current = requestAnimationFrame(renderFrame);
     };
 
-    let _frame = requestAnimationFrame(renderFrame);
+    // Start animation
+    animationFrameRef.current = requestAnimationFrame(renderFrame);
 
     return () => {
-      cancelAnimationFrame(_frame);
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
     };
   }, [dimensions, maskImage]);
 
