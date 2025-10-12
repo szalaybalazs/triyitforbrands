@@ -75,7 +75,6 @@ class MiniGl {
                 );
               }
               function getUniformVariableDeclarations(uniforms, type) {
-                console.log(uniforms, type);
                 return Object.entries(uniforms)
                   .map(([uniform, value]) =>
                     value.getDeclaration(uniform, type)
