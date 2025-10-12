@@ -66,21 +66,6 @@ const page: FunctionComponent<ipageProps> = () => {
         /> */}
         <Segments />
       </div>
-      <Comparison
-        others={[
-          "Lorem ipsum dolor sit amet.",
-          "Lorem ipsum dolor sit amet.",
-          "Lorem ipsum dolor sit amet.",
-          "Lorem ipsum dolor sit amet.",
-        ]}
-        triyit={[
-          "Lorem ipsum dolor sit amet.",
-          "Lorem ipsum dolor sit amet.",
-          "Lorem ipsum dolor sit amet.",
-          "Lorem ipsum dolor sit amet.",
-        ]}
-      />
-
       <Features
         features={[
           {
@@ -109,6 +94,21 @@ const page: FunctionComponent<ipageProps> = () => {
           },
         ]}
       />
+      <Comparison
+        others={[
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+        ]}
+        triyit={[
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+        ]}
+      />
+
       <Faq
         title="FAQ"
         subtitle="Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit quis, fugiat ullam, dolores repudiandae saepe amet ducimus inventore in at dolor perferendis, enim voluptatem?"

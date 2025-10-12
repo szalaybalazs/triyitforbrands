@@ -1,4 +1,8 @@
-import { CheckCircleSolid, XCircleSolid } from "@mynaui/icons-react";
+import {
+  CheckCircleSolid,
+  CheckWavesSolid,
+  XCircleSolid,
+} from "@mynaui/icons-react";
 import Image from "next/image";
 import { FunctionComponent } from "react";
 
@@ -13,7 +17,8 @@ const Comparison: FunctionComponent<iComparisonProps> = ({
 }) => {
   return (
     <div className="px-6">
-      <div className="flex flex-col items-center mt-16 pb-6 max-w-screen-lg 2xl:max-w-screen-xl mx-auto">
+      <div className="flex flex-col items-center mt-24 pb-6 max-w-screen-lg 2xl:max-w-screen-xl mx-auto">
+        <CheckWavesSolid className="size-12 md:size-24 mb-6 text-navy" />
         <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
           Why Choose Us?
         </h2>
@@ -22,7 +27,7 @@ const Comparison: FunctionComponent<iComparisonProps> = ({
           quos.
         </p>
         <div className="grid md:grid-cols-2 gap-x-8 gap-y-6 w-full mt-8 md:mt-12">
-          <div className="bg-slate-50 text-slate-500 rounded-lg p-4 gap-2">
+          <div className="bg-slate-50 text-slate-500 rounded-lg px-5 py-4 gap-2">
             <h3 className="text-slate-700 font-semibold mb-1 md:text-2xl">
               Others Providers
             </h3>
@@ -40,9 +45,9 @@ const Comparison: FunctionComponent<iComparisonProps> = ({
               </p>
             ))}
           </div>
-          <div className="bg-brand/5 rounded-lg p-4 gap-2 relative overflow-hidden">
-            <h3 className="text-navy font-bold mb-1 md:text-2xl">Triyit</h3>
-            <p className="text-sm font-medium text-navy/80 mb-4 ">
+          <div className="bg-brand text-white rounded-lg px-5 py-4 gap-2 relative overflow-hidden">
+            <h3 className="text-white font-bold mb-1 md:text-2xl">Triyit</h3>
+            <p className="text-sm font-medium text-white/95 mb-4 ">
               Lorem ipsum dolor sit, amet consectetur adipisicing elit. Iure
               voluptatum earum vel?
             </p>
@@ -50,14 +55,14 @@ const Comparison: FunctionComponent<iComparisonProps> = ({
               width={280}
               height={280}
               src={"/assets/logo.png"}
-              className="absolute -right-6 -bottom-6 opacity-30 mix-blend-color-burn"
+              className="absolute -right-6 -bottom-6 opacity-30 mix-blend-color-dodge"
             />
             {triyit.map((l, i) => (
               <p
                 key={`triyit-${i}`}
                 className="items-center flex gap-1.5 font-[450] z-10 relative mt-auto"
               >
-                <CheckCircleSolid className="size-5 text-brand flex-shrink-0" />
+                <CheckCircleSolid className="size-5 text-white flex-shrink-0" />
                 {l}
               </p>
             ))}
