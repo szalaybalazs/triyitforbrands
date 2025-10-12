@@ -61,7 +61,7 @@ const News: FunctionComponent<iNewsProps> = ({ title, slug }) => {
   return (
     <Link
       href={`/news/${slug}`}
-      className="w-full group relative overflow-hidden flex justify-start py-3 font-semibold text-white bg-navy text-sm px-6"
+      className="w-full group relative overflow-hidden flex justify-start py-3 z-10 font-semibold text-white bg-navy text-sm px-6"
     >
       <div className="max-w-screen-lg z-10 relative 2xl:max-w-screen-xl mx-auto w-full flex items-center justify-between">
         <span>{title}</span>

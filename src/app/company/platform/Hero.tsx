@@ -1,80 +1,25 @@
 "use client";
 
-import { Gradient } from "@/app/gradient";
-import { AsciiRenderer } from "@react-three/drei";
-import { Canvas, ThreeElements, useFrame } from "@react-three/fiber";
-import type { FunctionComponent } from "react";
-import { useEffect, useRef } from "react";
-import * as THREE from "three";
-
-function Box(props: ThreeElements["mesh"]) {
-  const meshRef = useRef<THREE.Mesh>(null!);
-
-  useFrame(
-    (state, delta) => (
-      (meshRef.current.rotation.x += delta / 4),
-      (meshRef.current.rotation.y += delta / 4)
-    )
-  );
-  return (
-    <mesh {...props} ref={meshRef}>
-      <boxGeometry args={[1, 1, 1]} />
-      <meshStandardMaterial color={"#fff"} />
-    </mesh>
-  );
-}
+import { FunctionComponent } from "react";
+import Matrix from "./Matrix";
 
 interface iHeroProps {}
 
 const Hero: FunctionComponent<iHeroProps> = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const gradient = new Gradient();
-    // @ts-ignore
-    gradient.initGradient(canvasRef.current, [
-      "#000000",
-      "#333333",
-      "#000000",
-      "#111111",
-    ]);
-    gradient.play();
-  }, []);
-
   return (
-    <div className="w-full h-[90vh]">
-      <div className="w-full h-full overflow-hidden relative bg-black md:trapezoid-lg trapezoid-sm">
-        <canvas
-          className="w-full h-full absolute inset-0 z-10"
-          ref={canvasRef}
-        />
-        <Canvas
-          gl={{ alpha: false }}
-          className="w-full h-full absolute inset-0 z-10"
-        >
-          <scene background={new THREE.Color("black")} />
-          <color attach="background" args={[0, 0, 0]} />
-
-          <AsciiRenderer
-            bgColor="transparent"
-            resolution={0.1}
-            fgColor="#fff"
-          />
-          <ambientLight intensity={Math.PI / 40} />
-          <spotLight
-            position={[20, 20, 20]}
-            angle={0.15}
-            penumbra={1}
-            decay={0}
-            intensity={Math.PI / 4}
-          />
-          <pointLight
-            position={[-20, -20, -20]}
-            decay={0}
-            intensity={Math.PI / 10}
-          />
-          <Box scale={3} position={[0, 0, -2]} />
-        </Canvas>
+    <div className="w-full h-screen -mt-20 bg-cover bg-black">
+      <Matrix />
+      <div className="w-full bg-black/40 h-full px-6 pt-20">
+        <div className="max-w-screen-lg 2xl:max-w-screen-xl w-full mx-auto flex flex-col items-center justify-center text-center h-full">
+          <h1 className="text-4xl md:text-6xl max-w-screen-sm font-bold text-white text-shadow-xl/20">
+            Bespoke Surveying Platform
+          </h1>
+          <p className="text-white font-medium max-w-screen-sm mx-auto opacity-80">
+            Advanced surveying tools with built-in fraud detection. Flexible
+            pricing that scales with your needs. Real-time analytics and
+            reporting. Custom survey design and more.
+          </p>
+        </div>
       </div>
     </div>
   );
