@@ -46,7 +46,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
     <div
       className={cn(
         "w-full bg-gradient-to-r from-brand to-pink overflow-hidden transition-all z-30 flex items-center justify-center px-6 relative",
-        special.platform && "bg-black",
+        special.platform && "bg-black border-b border-white/10",
         special.community && "bg-transparent"
       )}
     >

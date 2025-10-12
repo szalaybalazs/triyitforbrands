@@ -7,9 +7,9 @@ interface iHeroProps {}
 
 const Hero: FunctionComponent<iHeroProps> = () => {
   return (
-    <div className="w-full h-screen -mt-20 bg-cover bg-black">
+    <div className="w-full h-screen bg-cover bg-black">
       <Matrix />
-      <div className="w-full bg-black/40 h-full px-6 pt-20">
+      <div className="w-full bg-black/40 h-full px-6">
         <div className="max-w-screen-lg 2xl:max-w-screen-xl w-full mx-auto flex flex-col items-center justify-center text-center h-full">
           <h1 className="text-4xl md:text-6xl max-w-screen-sm font-bold text-white text-shadow-xl/20">
             Bespoke Surveying Platform
