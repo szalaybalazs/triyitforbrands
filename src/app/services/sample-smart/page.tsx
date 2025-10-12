@@ -1,6 +1,6 @@
 import { SampleSmart } from "@/app/components/icons";
 import Faq from "@/app/Faq";
-import Section from "@/app/Section";
+import Segments from "@/app/Segments";
 import {
   Cart,
   ChartLineSolid,
@@ -9,6 +9,7 @@ import {
 } from "@mynaui/icons-react";
 import { FunctionComponent } from "react";
 import Banner from "../Banner";
+import Comparison from "../Comparison";
 import Features from "../Features";
 
 interface ipageProps {}
@@ -50,7 +51,7 @@ const page: FunctionComponent<ipageProps> = () => {
         ]}
       />
       <div className="bg-slate-50 py-16">
-        <Section
+        {/* <Section
           title="Powered by Triyit Portal"
           subtitle="Bespoke Engine"
           description="Custom name! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Esse ea incidunt adipisci alias amet dolorum explicabo excepturi ipsam commodi aliquam tenetur autem iusto hic debitis dolores expedita accusamus optio, architecto similique veritatis."
@@ -62,8 +63,23 @@ const page: FunctionComponent<ipageProps> = () => {
           description="Custom name! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Esse ea incidunt adipisci alias amet dolorum explicabo excepturi ipsam commodi aliquam tenetur autem iusto hic debitis dolores expedita accusamus optio, architecto similique veritatis."
           image="/assets/platform-placeholder.png"
           reverse
-        />
+        /> */}
+        <Segments />
       </div>
+      <Comparison
+        others={[
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+        ]}
+        triyit={[
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+          "Lorem ipsum dolor sit amet.",
+        ]}
+      />
 
       <Features
         features={[

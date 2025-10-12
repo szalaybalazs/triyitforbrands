@@ -21,13 +21,13 @@ const Segment: FunctionComponent<{
         height={1000}
         className="max-w-[calc(100vw_-_4rem)] sm:max-w-96 mx-auto md:hidden mb-12"
       />
-      <span className="text-xs md:text-sm text-amber-500 font-semibold">
+      <span className="text-sm md:text-base text-amber-500 font-semibold">
         {subtitle}
       </span>
-      <span className="text-2xl md:text-6xl md:mt-4 text-navy font-semibold">
+      <span className="text-2xl md:text-5xl 2xl:text-6xl md:mt-4 text-navy font-bold">
         {title}
       </span>
-      <span className="text-md md:text-lg mt-2 md:mt-6 max-w-120 mx-auto md:mx-0 text-navy font-medium">
+      <span className="text-md md:text-lg mt-2 lg:mt-6 max-w-120 mx-auto md:mx-0 text-navy font-medium">
         {description}
       </span>
       {/* <DemoButton /> */}
@@ -99,32 +99,34 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
   }, []);
 
   return (
-    <div className="grid md:grid-cols-2 max-w-screen-lg 2xl:max-w-screen-xl mx-auto px-6 gap-4 mt-24">
-      <div className="flex flex-col gap-2">
-        {segments.map((segment, index) => (
-          <div
-            key={segment.title}
-            // @ts-ignore
-            ref={(el) => (segmentRefs.current[index] = el)}
-          >
-            <Segment {...segment} />
-          </div>
-        ))}
-      </div>
-      <div className="sticky top-12 h-fit hidden md:flex md:h-[85vh] items-center justify-center">
-        {segments.map((segment, index) => (
-          <Image
-            key={segment.title}
-            src={segment.image}
-            alt="segments"
-            className={cn(
-              "absolute pointer-events-none transition-all",
-              index <= currentSegment ? "opacity-100" : "opacity-0"
-            )}
-            width={1000}
-            height={1000}
-          />
-        ))}
+    <div className="">
+      <div className="grid md:grid-cols-5 mx-auto gap-4 mt-24 pl-6 2xl:pl-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:pl-[calc((100vw_-_var(--breakpoint-lg))_/_2)]">
+        <div className="flex flex-col gap-2 col-span-2">
+          {segments.map((segment, index) => (
+            <div
+              key={segment.title}
+              // @ts-ignore
+              ref={(el) => (segmentRefs.current[index] = el)}
+            >
+              <Segment {...segment} />
+            </div>
+          ))}
+        </div>
+        <div className="sticky col-span-3 top-12 h-fit hidden md:flex md:h-[85vh] items-center justify-center">
+          {segments.map((segment, index) => (
+            <Image
+              key={segment.title}
+              src={segment.image}
+              alt="segments"
+              className={cn(
+                "absolute pointer-events-none transition-all h-full w-full",
+                index <= currentSegment ? "opacity-100" : "opacity-0"
+              )}
+              width={1000}
+              height={1000}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

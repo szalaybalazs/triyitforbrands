@@ -11,7 +11,7 @@ const DemoBanner: FunctionComponent<iDemoBannerProps> = () => {
   const canvasRef = useGradient();
   return (
     <div className="px-6 mb-12 mt-12 relative">
-      <div className="max-w-screen-lg 2xl:max-w-screen-xl w-full mx-auto bg-navy rounded-2xl text-white relative overflow-hidden">
+      <div className="max-w-screen-lg 2xl:max-w-screen-xl w-full mx-auto bg-navy rounded-[15px] text-white relative overflow-hidden">
         <canvas
           ref={canvasRef}
           width={3200}
