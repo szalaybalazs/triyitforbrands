@@ -78,7 +78,7 @@ const ResourceItem: FunctionComponent<iResourceItemProps> = ({
 const Resources: FunctionComponent<iResourcesProps> = async () => {
   const latestArticles = await getLatestArticles();
   return (
-    <div className="bg-gradient-to-b to-slate-50 pb-16 overflow-hidden">
+    <div className="pb-16 overflow-hidden">
       <div className="max-w-screen-lg 2xl:max-w-screen-xl mt-6 md:mt-0 mx-auto px-6">
         <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
           Resources

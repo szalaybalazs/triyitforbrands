@@ -52,6 +52,7 @@ const Comparison: FunctionComponent<iComparisonProps> = ({
               voluptatum earum vel?
             </p>
             <Image
+              alt="Triyit"
               width={280}
               height={280}
               src={"/assets/logo.png"}

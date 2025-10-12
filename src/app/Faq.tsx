@@ -25,7 +25,7 @@ const Faq: FunctionComponent<iFaqProps> = ({ entries, title, subtitle }) => {
                 key={`faq-${index}`}
                 className="px-4 py-2 cursor-pointer bg-slate-50 rounded-lg"
               >
-                <summary className="font-medium text-md text-navy">
+                <summary className="font-[500] font-sans text-md text-navy">
                   {entry.summary}
                 </summary>
                 <div className="text-sm font-medium text-navy/80 pt-2">

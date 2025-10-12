@@ -1,5 +1,6 @@
 import { SampleSmart } from "@/app/components/icons";
 import Faq from "@/app/Faq";
+import Resources from "@/app/Resources";
 import Segments from "@/app/Segments";
 import {
   Cart,
@@ -8,6 +9,7 @@ import {
   TargetSolid,
 } from "@mynaui/icons-react";
 import { FunctionComponent } from "react";
+import About from "../About";
 import Banner from "../Banner";
 import Comparison from "../Comparison";
 import Features from "../Features";
@@ -23,6 +25,7 @@ const page: FunctionComponent<ipageProps> = () => {
         title="Performance Sampling"
         description="Strategic product sampling that delivers measurable outcomes through data-driven targeting and consumer engagement"
       />
+      <About />
       <Features
         features={[
           {
@@ -108,7 +111,7 @@ const page: FunctionComponent<ipageProps> = () => {
           "Lorem ipsum dolor sit amet.",
         ]}
       />
-
+      <div className="h-24" />
       <Faq
         title="FAQ"
         subtitle="Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit quis, fugiat ullam, dolores repudiandae saepe amet ducimus inventore in at dolor perferendis, enim voluptatem?"
@@ -135,6 +138,8 @@ const page: FunctionComponent<ipageProps> = () => {
           },
         ]}
       />
+      <div className="h-24" />
+      <Resources />
 
       {/* <Pricing /> */}
     </>

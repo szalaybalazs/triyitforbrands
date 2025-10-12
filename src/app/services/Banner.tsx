@@ -22,12 +22,12 @@ const Banner: FunctionComponent<iBannerProps> = ({
             {icon}
             <span className="text-navy/70 font-semibold">{name}</span>
           </div>
-          <span className="text-3xl sm:text-4xl opacity-90 md:text-6xl sm:mt-4 mt-2 md:mt-8 font-bold">
+          <h1 className="text-3xl sm:text-4xl opacity-90 md:text-6xl sm:mt-4 mt-2 md:mt-8 font-bold">
             {title}
-          </span>
-          <span className="text-md md:text-lg mt-2 sm:mt-4 mb-8 md:mb-12 md:mt-8 max-w-96 md:max-w-screen-sm md:mx-0 text-navy font-medium">
+          </h1>
+          <p className="text-md md:text-lg mt-2 sm:mt-4 mb-8 md:mb-12 md:mt-8 max-w-96 md:max-w-screen-sm md:mx-0 text-navy font-medium">
             {description}
-          </span>
+          </p>
           <DemoButton />
         </div>
       </div>
