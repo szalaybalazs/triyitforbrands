@@ -123,6 +123,7 @@ const GlobeComponent: FunctionComponent<GlobeComponentProps> = ({
         backgroundColor="rgba(0, 0, 0, 0)"
         globeMaterial={globeMaterial}
         showAtmosphere={true}
+        atmosphereAltitude={0.2}
         animateIn={false}
         arcsData={routes}
         arcLabel={(d: any) => `${d.airline}: ${d.srcIata} → ${d.dstIata}`}
@@ -150,6 +151,7 @@ const GlobeComponent: FunctionComponent<GlobeComponentProps> = ({
         pointAltitude={() => 0}
         pointsMerge={true}
         pointsTransitionDuration={0}
+        pointResolution={5}
       />
     </div>
   );
