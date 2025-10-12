@@ -1,4 +1,4 @@
-import { SVGProps } from "react";
+import { SVGProps, useId } from "react";
 
 export const Announcement = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -176,35 +176,38 @@ export const Dashboard = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-export const SampleSmart = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={26}
-    height={26}
-    viewBox="0 0 26 26"
-    fill="none"
-    {...props}
-  >
-    <mask
-      id="a"
-      width={28}
-      height={28}
-      x={-1}
-      y={-1}
-      maskUnits="userSpaceOnUse"
-      style={{
-        maskType: "alpha",
-      }}
+export const SampleSmart = (props: SVGProps<SVGSVGElement>) => {
+  const id = useId();
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={26}
+      height={26}
+      viewBox="0 0 26 26"
+      fill="none"
+      {...props}
     >
-      <path fill="#D9D9D9" stroke="#000" d="M13 13v13h12.5L26 0H0v13h13Z" />
-    </mask>
-    <g stroke="#1A1F3D" strokeWidth={2} mask="url(#a)">
-      <rect width={24} height={24} x={1} y={1} rx={12} />
-      <rect width={15} height={15} x={5.5} y={5.5} rx={7.5} />
-    </g>
-    <rect width={7} height={7} x={9.5} y={9.5} fill="#F3931E" rx={3.5} />
-  </svg>
-);
+      <mask
+        id={id}
+        width={28}
+        height={28}
+        x={-1}
+        y={-1}
+        maskUnits="userSpaceOnUse"
+        style={{
+          maskType: "alpha",
+        }}
+      >
+        <path fill="#D9D9D9" stroke="#000" d="M13 13v13h12.5L26 0H0v13h13Z" />
+      </mask>
+      <g stroke="#1A1F3D" strokeWidth={2} mask={`url(#${id})`}>
+        <rect width={24} height={24} x={1} y={1} rx={12} />
+        <rect width={15} height={15} x={5.5} y={5.5} rx={7.5} />
+      </g>
+      <rect width={7} height={7} x={9.5} y={9.5} fill="#F3931E" rx={3.5} />
+    </svg>
+  );
+};
 
 export const ValidateNow = (props: SVGProps<SVGSVGElement>) => (
   <svg

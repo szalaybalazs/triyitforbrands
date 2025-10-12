@@ -1,4 +1,5 @@
 import { SampleSmart } from "@/app/components/icons";
+import Faq from "@/app/Faq";
 import Section from "@/app/Section";
 import {
   Cart,
@@ -63,6 +64,7 @@ const page: FunctionComponent<ipageProps> = () => {
           reverse
         />
       </div>
+
       <Features
         features={[
           {
@@ -91,6 +93,33 @@ const page: FunctionComponent<ipageProps> = () => {
           },
         ]}
       />
+      <Faq
+        title="FAQ"
+        subtitle="Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit quis, fugiat ullam, dolores repudiandae saepe amet ducimus inventore in at dolor perferendis, enim voluptatem?"
+        entries={[
+          {
+            summary: "Lorem ipsum dolor sit amet.",
+            content:
+              "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit quis, fugiat ullam, dolores repudiandae saepe amet ducimus inventore in at dolor perferendis, enim voluptatem?",
+          },
+          {
+            summary: "Lorem ipsum dolor sit amet.",
+            content:
+              "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit quis, fugiat ullam, dolores repudiandae saepe amet ducimus inventore in at dolor perferendis, enim voluptatem?",
+          },
+          {
+            summary: "Lorem ipsum dolor sit amet.",
+            content:
+              "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit quis, fugiat ullam, dolores repudiandae saepe amet ducimus inventore in at dolor perferendis, enim voluptatem?",
+          },
+          {
+            summary: "Lorem ipsum dolor sit amet.",
+            content:
+              "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit quis, fugiat ullam, dolores repudiandae saepe amet ducimus inventore in at dolor perferendis, enim voluptatem?",
+          },
+        ]}
+      />
+
       {/* <Pricing /> */}
     </>
   );

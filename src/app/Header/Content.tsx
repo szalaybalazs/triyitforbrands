@@ -52,10 +52,10 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
         </Link>
         <div className="flex items-center justify-end">
           <Link
-            className="bg-brand group text-white text-sm font-semibold px-3.5 py-1.5 rounded-full cta flex items-center gap-1"
+            className="bg-white group text-navy text-sm font-semibold px-4 py-1.5 rounded-full cta flex items-center gap-1"
             href={`${pathname}?menu`}
           >
-            <Menu className="size-5 stroke-2" />
+            <Menu className="size-5.5 stroke-2" />
           </Link>
           <Suspense>
             <Overlay latestArticle={latestArticle} />

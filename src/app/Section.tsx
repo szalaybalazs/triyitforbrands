@@ -26,7 +26,7 @@ const Section: FunctionComponent<iSectionProps> = ({
             "w-full h-full flex flex-col-reverse md:grid md:grid-cols-5 min-h-[50vh] gap-8"
           )}
         >
-          <div className="flex flex-col col-span-2 items-center md:items-start justify-center">
+          <div className="flex flex-col col-span-3 items-center md:items-start justify-center">
             <span className="text-sm md:text-md font-semibold text-brand text-center">
               {subtitle}
             </span>
@@ -38,7 +38,7 @@ const Section: FunctionComponent<iSectionProps> = ({
             </p>
             <DemoButton className="mt-8" />
           </div>
-          <div className={cn(reverse && "md:order-first", "col-span-3")}>
+          <div className={cn(reverse && "md:order-first", "col-span-2")}>
             <Image
               src={image}
               alt="section"

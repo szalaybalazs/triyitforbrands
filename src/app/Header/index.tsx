@@ -29,7 +29,7 @@ const getNews = async (): Promise<iArticle | null> => {
     });
     const json = await response.json();
     return json.data.articles[0];
-  } catch (error: null) {
+  } catch (error: any) {
     console.error(`Failed to get news: `, error.message);
     return null;
   }

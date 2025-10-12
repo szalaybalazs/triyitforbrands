@@ -18,8 +18,8 @@ const Features: FunctionComponent<iFeaturesProps> = ({ features }) => {
               <div className="[&>svg]:size-6 [&>svg]:text-brand">
                 {feature.icon}
               </div>
-              <h3 className="font-semibold mt-3">{feature.title}</h3>
-              <p className="text-sm text-navy/70 font-medium mt-2">
+              <h3 className="font-semibold text-lg mt-3">{feature.title}</h3>
+              <p className="text-sm text-navy/70 font-medium mt-1 md:mt-2">
                 {feature.description}
               </p>
             </div>

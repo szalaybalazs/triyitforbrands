@@ -18,9 +18,9 @@ const DemoBanner: FunctionComponent<iDemoBannerProps> = () => {
           height={240}
           className="absolute w-full h-full scale-125 left-0 top-0 blur-xl"
         />
-        <div className="grid md:grid-cols-5 p-10 gap-x-8 z-10 relative items-center">
+        <div className="grid md:grid-cols-5 p-6 md:p-10 gap-x-8 z-10 relative items-center">
           <div className="flex-1 col-span-3">
-            <h3 className="text-2xl font-[550]">Request a demo!</h3>
+            <h3 className="text-lg md:text-2xl font-[550]">Request a demo!</h3>
             <p className="text-sm opacity-80 font-medium mt-2">
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis
               quos ullam cumque pariatur iure nisi consequuntur et, nostrum
