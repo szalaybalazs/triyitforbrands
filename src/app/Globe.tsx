@@ -17,8 +17,6 @@ const AIRPORT_COLORS: Record<string, string> = {
   GRU: "#6a4c93",
 };
 
-const colorForAirport = (iata: string) => AIRPORT_COLORS[iata];
-
 const AIRPORTS = [
   {
     iata: "JFK",
@@ -155,20 +153,38 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
         <div className="relative">
           <GlobeComponent airports={AIRPORTS} routes={ROUTES} points={points} />
         </div>
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,white,transparent_80%),radial-gradient(circle_at_bottom_center,white,transparent_80%)] pointer-events-none"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,white_10%,transparent_60%),radial-gradient(circle_at_bottom_center,white_10%,transparent_60%)] pointer-events-none"></div>
       </div>
       <div className="flex flex-col items-center max-w-screen-lg lg:max-w-screen-2xl mx-auto -mt-48 relative z-10">
         <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
-          Connect Globally
+          Engage on a global scale
         </h2>
-        <p className="text-navy font-medium mt-2 text-center max-w-96 mx-auto">
-          Connect to users all over the world via{" "}
-          <span className="font-semibold text-brand">
-            Triyit Verified Partners
-          </span>{" "}
-          and our own network of experts.
-        </p>
-        <DemoButton className="mt-8" />
+
+        <div className="grid md:grid-cols-2 max-w-screen-md gap-4 mt-8">
+          <div className="flex flex-col items-center">
+            <h3 className="text-3xl md:text-4xl font-bold text-navy">
+              1,000,000+
+            </h3>
+            <p className="text-navy font-medium mt-2 text-center max-w-96 mx-auto">
+              Over a million UK consumers have used Triyit to boost their
+              brand's
+            </p>
+          </div>
+          <div className="flex flex-col items-center">
+            <h3 className="text-3xl md:text-4xl font-bold text-navy">
+              250,000,000
+            </h3>
+            <p className="text-navy font-medium mt-2 text-center max-w-96 mx-auto">
+              Connect to users all over the world via{" "}
+              <span className="font-semibold text-brand">
+                Triyit Verified Partners
+              </span>{" "}
+              and our own network of experts.
+            </p>
+          </div>
+        </div>
+
+        <DemoButton className="mt-8" label="Our Community" />
       </div>
     </div>
   );

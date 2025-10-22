@@ -5,9 +5,13 @@ import { cn } from "./cn";
 
 interface iDemoButtonProps {
   className?: string;
+  label?: string;
 }
 
-const DemoButton: FunctionComponent<iDemoButtonProps> = ({ className }) => {
+const DemoButton: FunctionComponent<iDemoButtonProps> = ({
+  className,
+  label,
+}) => {
   return (
     <Link
       href="/demo"
@@ -16,7 +20,7 @@ const DemoButton: FunctionComponent<iDemoButtonProps> = ({ className }) => {
         className
       )}
     >
-      Schedule a Demo
+      {label || "Schedule a Demo"}
       <ArrowRight className="size-5 stroke-2 md:group-hover:translate-x-1 transition-all duration-300" />
     </Link>
   );

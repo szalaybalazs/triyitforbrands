@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Bento from "./Bento";
 import Brands from "./Brands";
-import Globe from './Globe';
+import Globe from "./Globe";
 import Hero from "./Hero";
 import Resources from "./Resources";
 import Section from "./Section";
@@ -24,9 +24,9 @@ export default function Home() {
     <>
       <Hero />
       <Brands />
-      <Bento />
-      <Segments />
       <Globe />
+      <Bento />
+
       <Section
         title="Powered by Triyit Portal"
         subtitle="Bespoke Engine"
@@ -42,6 +42,7 @@ export default function Home() {
       />
       <div className="h-16"></div>
       <Testimonials />
+      <Segments />
       <div className="h-12"></div>
       <Resources />
     </>

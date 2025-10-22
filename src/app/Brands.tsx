@@ -90,6 +90,10 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
           </div>
         ))}
       </div>
+      <span className="text-sm text-navy/40 text-center mt-4 block">
+        - Logos and product packaging designs featured are owned by the
+        respective brands -
+      </span>
     </div>
   );
 };

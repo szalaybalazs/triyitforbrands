@@ -1,0 +1,50 @@
+"use client";
+
+import { X } from "@mynaui/icons-react";
+import { FunctionComponent, useEffect, useState } from "react";
+import DemoButton from "./DemoButton";
+import { cn } from "./cn";
+
+interface iDemoPopupProps {}
+
+const DemoPopup: FunctionComponent<iDemoPopupProps> = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const _handleScroll = () => {
+    if (sessionStorage.getItem("demoPopupClosed")) return;
+    if (window.scrollY > window.innerHeight * 0.8) setIsVisible(true);
+  };
+
+  const _handleClose = () => {
+    setIsVisible(false);
+    sessionStorage.setItem("demoPopupClosed", "true");
+  };
+
+  useEffect(() => {
+    _handleScroll();
+    window.addEventListener("scroll", _handleScroll);
+    return () => window.removeEventListener("scroll", _handleScroll);
+  }, []);
+  return (
+    <div
+      className={cn(
+        "fixed bottom-4 right-4 left-4 flex justify-center z-20 transition-all duration-500",
+        isVisible ? "opacity-100 visible" : "opacity-0 invisible translate-y-32"
+      )}
+    >
+      <div className="bg-white rounded-full p-5 pl-8 gap-4 shadow-2xl/15 flex items-center relative">
+        <h2 className="text-lg font-bold text-navy">
+          Ready to get started with Triyit?
+        </h2>
+        <DemoButton className="text-sm px-4 py-2" label="Schedule a Demo" />
+        <button
+          onClick={_handleClose}
+          className="cursor-pointer text-navy font-semibold text-sm absolute -right-1.5 -top-1.5 size-8 bg-white rounded-full transition-all duration-300 flex items-center justify-center"
+        >
+          <X className="size-4.5 stroke-[2.5px] text-navy transition-all duration-300" />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default DemoPopup;
