@@ -10,7 +10,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
       <div className="w-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative grid grid-cols-12">
         <div className="w-full md:h-[80vh] flex items-center text-center md:text-left col-span-6">
           <div className="flex flex-col items-center md:items-start gap-2 md:text-left px-4 md:px-6 flex-shrink-0 pt-12 pb-8 max-w-full">
-            <h2 className="text-sm lg:text-base xl:text-lg font-semibold text-white bg-brand px-4.5 py-1.5 rounded-lg mt-4">
+            <h2 className="text-sm lg:text-base xl:text-lg font-semibold text-white bg-brand px-4 py-1.5 rounded-full mt-4">
               The all-in-one consumer engagement platform
             </h2>
             <h1 className="text-3xl lg:text-6xl xl:text-7xl font-bold text-navy mt-2">

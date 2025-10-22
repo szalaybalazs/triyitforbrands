@@ -14,7 +14,7 @@ const EmailButton: FunctionComponent<iDemoButtonProps> = ({ className }) => {
   return (
     <div
       className={cn(
-        "p-0.5 rounded-full bg-white border border-brand flex items-center gap-2",
+        "p-0.5 rounded-full bg-white border border-brand flex items-center gap-2 text-navy",
         className
       )}
     >
@@ -23,7 +23,7 @@ const EmailButton: FunctionComponent<iDemoButtonProps> = ({ className }) => {
         placeholder="Enter your email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="outline-none bg-transparent text-sm font-medium w-48 pl-4 pr-4 text-navy"
+        className="outline-none bg-transparent text-sm font-medium w-48 pl-4 pr-4 text-inherit"
       />
       <Link
         href="/demo"
