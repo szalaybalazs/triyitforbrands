@@ -310,7 +310,9 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
         let value: string;
         if (storedData) {
           // Use stored value
-          value = storedData.value;
+          value =
+            CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)] +
+            CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
         } else {
           // Generate new value
           value =
@@ -357,8 +359,10 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
     };
 
     const renderFrame = () => {
+      const numberToRender =
+        allCellsRef.current.length === paintedCellsRef.current.size ? 50 : 100;
       if (isVisibleRef.current) {
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < numberToRender; i++) {
           drawRandomGridItem();
         }
       }
@@ -378,7 +382,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
   return (
     <div
       ref={containerRef}
-      className="absolute left-0 top-0 w-full h-[90%] bg-black flex items-center justify-center overflow-hidden"
+      className="absolute left-0 top-0 w-full h-[70%] md:h-[90%] bg-black flex items-center justify-center overflow-hidden"
     >
       <canvas
         ref={canvasRef}

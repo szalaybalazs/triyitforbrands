@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { FunctionComponent } from "react";
-import DemoButton from "./DemoButton";
+import EmailButton from "./EmailButton";
 
 interface iHeroProps {}
 
@@ -19,23 +19,23 @@ const Hero: FunctionComponent<iHeroProps> = () => {
       <div className="w-full max-w-screen-lg 2xl:max-w-screen-xl mx-auto relative">
         <div className="w-full md:h-[80vh] flex items-center text-center md:text-left">
           <div className="flex flex-col items-center md:items-start gap-2 md:text-left px-4 md:px-6 flex-shrink-0 pt-12 pb-8 max-w-full">
-            <h1 className="text-3xl lg:text-4xl font-bold text-navy">
-              The all-in-one
-              <br />
-              Market Research Platform
+            <h2 className="text-sm lg:text-base xl:text-lg font-semibold text-white bg-brand px-4.5 py-1.5 rounded-lg mt-4">
+              The all-in-one consumer engagement platform
+            </h2>
+            <h1 className="text-3xl lg:text-6xl xl:text-8xl font-bold text-navy mt-2">
+              A faster way to 
+              <br /> fuel brand growth
             </h1>
-            <p className="text-navy font-medium">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
-              quos.
+            <p className="text-navy font-medium mt-4 max-w-screen-sm mx-auto md:mx-0">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              Dignissimos hic magni alias cumque, recusandae dolore autem odit
+              laudantium vel magnam?
             </p>
-            <DemoButton className="mt-8" />
+            <EmailButton className="mt-8" />
           </div>
         </div>
       </div>
     </div>
-  );
-  return (
-    <div className="w-full flex-col flex items-center justify-center h-[80vh] overflow-hidden"></div>
   );
 };
 

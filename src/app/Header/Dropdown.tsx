@@ -22,16 +22,16 @@ import { iArticle } from ".";
 import { cn } from "../cn";
 import {
   Announcement,
-  Book,
   BrandTracker,
   Cart,
   ChatGroup,
-  ClickTarget,
   Dashboard,
   Deliver,
   Ihut,
   Mail,
   SampleSmart,
+  Star,
+  Trophy,
   ValidateNow,
 } from "../components/icons";
 
@@ -174,12 +174,13 @@ const ResourceItem: FunctionComponent<{
 export const getContentMap = (
   latestArticle: iArticle | null
 ): Record<string, React.ReactNode> => {
+  latestArticle;
   return {
     services: (
       <>
         <div className="flex flex-col gap-2 p-1 rounded bg-white">
           <span className="text-xs text-navy font-semibold pl-3 pt-3">
-            Physical Sampling
+            Physical Engagement
           </span>
           <ServiceItem
             href="/services/sample-smart"
@@ -192,13 +193,13 @@ export const getContentMap = (
             href="/services/home-hub"
             title="Home Hub"
             subtitle="In-Home Usage Testing"
-            description="Agile in-home usage testing for deeper consumer insights"
+            description="Agile IHUT / Product Testing for deeper consumer insights"
             icon={<Ihut className="size-5" />}
           />
         </div>
         <div className="flex flex-col gap-2 p-1 rounded bg-white mt-1">
           <span className="text-xs text-navy font-semibold pl-3 pt-3">
-            Digital Insights
+            Digital Engagement
           </span>
           <ServiceItem
             href="/services/fuel-retail-ops"
@@ -223,49 +224,49 @@ export const getContentMap = (
           href="/solutions/win-new-shoppers"
           title="Win New Shoppers"
           description="Improve rate-of-sale and acquire new shoppers"
-          icon={<Cart className="size-5 text-amber-500" />}
+          icon={<Cart className="size-5 text-brand" />}
         />
         <SolutionItem
           href="/solutions/grow-awareness"
           title="Grow Awareness"
           description="Generate word-of-mouth and authentic social sharing"
-          icon={<Announcement className="size-5 text-sky-500" />}
+          icon={<Announcement className="size-5 text-pink" />}
         />
         <SolutionItem
           href="/solutions/track-brand-health"
           title="Track Brand Health"
           description="Analyse the health of your brand and its competitors"
-          icon={<Dashboard className="size-5 text-fuchsia-600" />}
+          icon={<Dashboard className="size-5 text-brand" />}
         />
         <SolutionItem
           href="/solutions/consumer-insights"
           title="Gather Consumer Insights"
           description="Enable data-driven decision making with deep insights on any topic"
-          icon={<ChatGroup className="size-5 text-emerald-500" />}
+          icon={<ChatGroup className="size-5 text-pink" />}
         />
         <SolutionItem
           href="/solutions/retail-listings"
           title="Secure Retail Listings"
           description="Build the ultimate sell-in story and grow retail distribution"
-          icon={<Book className="size-5 text-rose-500" />}
+          icon={<Trophy className="size-5 text-brand" />}
         />
         <SolutionItem
           href="/solutions/ratings-reviews"
           title="Collect Ratings & Reviews"
           description="Stack genuine ratings & reviews for conversion optimisation"
-          icon={<ClickTarget className="size-5 text-indigo-500" />}
+          icon={<Star className="size-5 text-pink" />}
         />
         <SolutionItem
           href="/solutions/test-products"
           title="Test Products & Concepts"
           description="Test NPD and validate assumptions around innovation"
-          icon={<Deliver className="size-5 text-green-500" />}
+          icon={<Deliver className="size-5 text-brand" />}
         />
         <SolutionItem
           href="/solutions/mailing-list"
           title="Expand Mailing List & CRM"
           description="Drive GDPR mailing list opt-ins and expand your CRM"
-          icon={<Mail className="size-5 text-cyan-500" />}
+          icon={<Mail className="size-5 text-pink" />}
         />
       </div>
     ),
@@ -273,7 +274,7 @@ export const getContentMap = (
       <div className="flex flex-col gap-2 p-1 rounded bg-white">
         <CompanyItem
           href="/company/platform"
-          title="Our Platform"
+          title="Our Tech"
           description="Explore the tech behind our platform"
           icon={<DesktopSolid className="size-5" />}
         />
@@ -305,7 +306,7 @@ export const getContentMap = (
             description="Keep up to date with company news and blog articles"
           />
         </div>
-        {latestArticle && (
+        {/* {latestArticle && (
           <Link
             href={`/articles/${latestArticle.slug}`}
             className="flex flex-col gap-2 p-1 rounded-sm bg-white group hover:bg-slate-100 transition-all duration-300"
@@ -319,7 +320,7 @@ export const getContentMap = (
               </p>
             </div>
           </Link>
-        )}
+        )} */}
       </>
     ),
   };

@@ -95,6 +95,20 @@ export const ClickTarget = (props: SVGProps<SVGSVGElement>) => (
     />
   </svg>
 );
+export const Star = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className="icon-star"
+    viewBox="0 0 24 24"
+    {...props}
+  >
+    <circle cx={12} cy={12} r={10} className="fill-current" opacity={0.5} />
+    <path
+      d="M9.53 16.93a1 1 0 0 1-1.45-1.05l.47-2.76-2-1.95a1 1 0 0 1 .55-1.7l2.77-.4 1.23-2.51a1 1 0 0 1 1.8 0l1.23 2.5 2.77.4a1 1 0 0 1 .55 1.71l-2 1.95.47 2.76a1 1 0 0 1-1.45 1.05L12 15.63l-2.47 1.3z"
+      className="fill-current"
+    />
+  </svg>
+);
 
 export const Deliver = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -148,6 +162,24 @@ export const Book = (props: SVGProps<SVGSVGElement>) => (
     />
     <path
       d="M7 3h10v11a1 1 0 0 1-1.45.9L12 13.11l-3.55 1.77A1 1 0 0 1 7 14V3z"
+      className="fill-current"
+    />
+  </svg>
+);
+export const Trophy = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className="icon-trophy"
+    viewBox="0 0 24 24"
+    {...props}
+  >
+    <path
+      d="M7 4v2H4v4c0 1.1.9 2 2 2h1v2H6a4 4 0 0 1-4-4V6c0-1.1.9-2 2-2h3zm10 2V4h3a2 2 0 0 1 2 2v4a4 4 0 0 1-4 4h-1v-2h1a2 2 0 0 0 2-2V6h-3zm-3 14h2a1 1 0 0 1 0 2H8a1 1 0 0 1 0-2h2a1 1 0 0 0 1-1v-3h2v3a1 1 0 0 0 1 1z"
+      className="fill-current"
+      opacity={0.5}
+    />
+    <path
+      d="M8 2h8a2 2 0 0 1 2 2v7a6 6 0 1 1-12 0V4c0-1.1.9-2 2-2z"
       className="fill-current"
     />
   </svg>

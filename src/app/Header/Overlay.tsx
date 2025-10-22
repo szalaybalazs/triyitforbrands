@@ -58,7 +58,7 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
   return createPortal(
     <div
       className={cn(
-        "fixed left-0 top-0 right-0 bottom-0 w-full h-full bg-white z-30 lg:hidden transition-all duration-320",
+        "fixed left-0 top-0 right-0 bottom-0 w-full h-full bg-white z-50 lg:hidden transition-all duration-320",
         visible
           ? "visible opacity-100 pointer-events-auto"
           : "invisible opacity-0 pointer-events-none"
@@ -133,7 +133,7 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
         <ChevronRight className="size-6 stroke-2" />
       </Link>
     </div>,
-    el,
+    el
   );
 };
 
