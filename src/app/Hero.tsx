@@ -10,17 +10,17 @@ const Hero: FunctionComponent<iHeroProps> = () => {
       <div className="w-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative grid grid-cols-12">
         <div className="w-full md:h-[80vh] flex items-center text-center md:text-left col-span-6">
           <div className="flex flex-col items-center md:items-start gap-2 md:text-left px-4 md:px-6 flex-shrink-0 pt-12 pb-8 max-w-full">
-            <h2 className="text-sm lg:text-base xl:text-lg font-semibold text-white bg-brand px-4 py-1.5 rounded-full mt-4">
+            <h2 className="text-sm xl:text-base 2xl:text-lg font-semibold text-white bg-brand px-4 py-1.5 rounded-full mt-4">
               The all-in-one consumer engagement platform
             </h2>
-            <h1 className="text-3xl lg:text-6xl xl:text-7xl font-bold text-navy mt-2">
+            <h1 className="text-3xl xl:text-5xl 2xl:text-7xl font-bold text-navy mt-2">
               A faster way to
-              <br className="block xl:hidden" /> fuel brand growth
+              <br className="block lg:hidden" /> fuel brand growth
             </h1>
             <p className="text-navy font-medium mt-4 max-w-screen-sm mx-auto md:mx-0">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit.
-              Dignissimos hic magni alias cumque, recusandae dolore autem odit
-              laudantium vel magnam?
+              Our platform helps you effortlessly engage your target audience on
+              a deeper level to win new shoppers, grow awareness, secure retail
+              listings, gather data & insights and collect content.
             </p>
             <EmailButton className="mt-8" />
           </div>

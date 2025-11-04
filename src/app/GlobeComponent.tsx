@@ -115,7 +115,7 @@ const GlobeComponent: FunctionComponent<GlobeComponentProps> = ({
   return (
     <div
       ref={containerRef}
-      className="w-full h-[66vw] overflow-hidden flex justify-center"
+      className="w-full h-[66vw] overflow-hidden flex justify-center max-w-screen overflow-hidden"
     >
       <GlobeGL
         // @ts-ignore

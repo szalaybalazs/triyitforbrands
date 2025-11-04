@@ -37,32 +37,25 @@ const Segment: FunctionComponent<{
 
 const segments = [
   {
-    title: "Segment 1",
-    subtitle: "Segment 1",
+    title: "Define and reach your perfect audience",
+    subtitle: "Step 1",
     description:
-      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolorem, provident officia blanditiis deleniti ratione a nulla aspernatur? Ad repudiandae repellendus libero ipsam, delectus magni?",
+      "Tap into our community of 1,000,000+ verified UK consumers, each with rich personal profiles. Target with precision, discover who truly matters to your brand, and unlock deep actionable insights.",
     image: "https://placehold.co/420x360/9333EA/FFFFFF?text=Segment+1",
   },
   {
-    title: "Segment 2",
-    subtitle: "Segment 2",
+    title: "Select how you want to engage your audience ",
+    subtitle: "Step 2",
     description:
-      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolorem, provident officia blanditiis deleniti ratione a nulla aspernatur? Ad repudiandae repellendus libero ipsam, delectus magni?",
+      "With Triyit’s Consumer Engagement Platform, you decide how to connect. Whether you’re delivering real product experiences that place your samples directly into thousands of homes, or starting digital conversations that uncover what your consumers truly think, Triyit makes it effortless. Every interaction is powered by our in house technology, built to help brands create authentic, measurable engagement at scale.",
     image: "https://placehold.co/420x360/9333EA/FFFFFF?text=Segment+2",
   },
   {
-    title: "Segment 3",
-    subtitle: "Segment 3",
+    title: "Turn insights into action with the Triyit Portal",
+    subtitle: "Step 3",
     description:
-      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolorem, provident officia blanditiis deleniti ratione a nulla aspernatur? Ad repudiandae repellendus libero ipsam, delectus magni?",
+      "Your real time data hub is designed for one thing, results. The Triyit Portal transforms complex data into clear, actionable insights, helping you make faster, smarter decisions. ",
     image: "https://placehold.co/420x360/9333EA/FFFFFF?text=Segment+3",
-  },
-  {
-    title: "Segment 4",
-    subtitle: "Segment 4",
-    description:
-      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolorem, provident officia blanditiis deleniti ratione a nulla aspernatur? Ad repudiandae repellendus libero ipsam, delectus magni?",
-    image: "https://placehold.co/420x360/9333EA/FFFFFF?text=Segment+4",
   },
 ];
 

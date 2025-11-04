@@ -1,12 +1,13 @@
 import { Metadata } from "next";
-import Bento from "./Bento";
 import Brands from "./Brands";
 import Globe from "./Globe";
 import Hero from "./Hero";
 import Resources from "./Resources";
 import Section from "./Section";
 import Segments from "./Segments";
+import { Services } from "./Services";
 import Snapshot from "./Snapshot";
+import Solutions from "./Solutions";
 import Testimonials from "./Testimonials";
 
 export const metadata: Metadata = {
@@ -26,26 +27,24 @@ export default function Home() {
       <Hero />
       <Brands />
       <Section
-        title="Powered by Triyit Portal"
-        subtitle="Bespoke Engine"
-        description="Custom name! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Esse ea incidunt adipisci alias amet dolorum explicabo excepturi ipsam commodi aliquam tenetur autem iusto hic debitis dolores expedita accusamus optio, architecto similique veritatis."
-        image="/assets/platform-placeholder.png"
+        title="Connect with consumers like never before"
+        subtitle="Engage"
+        description="Brands need consumer engagement to fuel growth, whether it's about driving sales, spreading word of mouth awareness, gathering data insights or collecting user generated content. Triyit for brands is the all-in-one platform for physical and digital consumer engagement."
+        image="/assets/circle.png"
         reverse
       />
       <Globe />
-      <Section
-        title="Powered by Triyit Portal"
-        subtitle="Bespoke Engine"
-        description="Custom name! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Esse ea incidunt adipisci alias amet dolorum explicabo excepturi ipsam commodi aliquam tenetur autem iusto hic debitis dolores expedita accusamus optio, architecto similique veritatis."
-        image="/assets/platform-placeholder.png"
-      />
+      <div className="h-16"></div>
+      <Services />
       <div className="h-16"></div>
       <Testimonials />
 
       <Segments />
       <div className="h-12"></div>
-      <Bento />
+      <Solutions />
       <div className="h-16"></div>
+      {/* <Bento />
+      <div className="h-16"></div> */}
       <Snapshot />
       <div className="h-16"></div>
       <Resources />

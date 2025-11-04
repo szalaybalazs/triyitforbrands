@@ -8,25 +8,25 @@ interface iHeroImageProps {}
 const floaters = [
   {
     asset: "/assets/hero/float-1.png",
-    offset: "200px",
+    offset: "160px",
     duration: 87,
     delay: 0.1,
   },
   {
     asset: "/assets/hero/float-2.png",
-    offset: "280px",
+    offset: "230px",
     duration: 78,
     delay: 0.32,
   },
   {
     asset: "/assets/hero/float-3.png",
-    offset: "280px",
+    offset: "220px",
     duration: 92,
     delay: 0.8,
   },
   {
     asset: "/assets/hero/float-4.png",
-    offset: "300px",
+    offset: "210px",
     duration: 84,
     delay: 0.6,
   },

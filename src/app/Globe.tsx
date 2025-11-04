@@ -166,8 +166,7 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
               1,000,000+
             </h3>
             <p className="text-navy font-medium mt-2 text-center max-w-96 mx-auto">
-              Over a million UK consumers have used Triyit to boost their
-              brand's
+              Triyit consumers power the UK's highest rated digital community.
             </p>
           </div>
           <div className="flex flex-col items-center">
@@ -175,11 +174,11 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
               250,000,000
             </h3>
             <p className="text-navy font-medium mt-2 text-center max-w-96 mx-auto">
-              Connect to users all over the world via{" "}
+              Global consumer reach using{" "}
               <span className="font-semibold text-brand">
                 Triyit Verified Partners
-              </span>{" "}
-              and our own network of experts.
+              </span>
+              , connecting your brand with humans all over the world
             </p>
           </div>
         </div>
