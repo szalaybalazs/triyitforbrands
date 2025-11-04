@@ -94,7 +94,7 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
       <div className="max-w-screen-lg 2xl:max-w-screen-xl mx-auto flex flex-col h-full flex-1">
         <header className="flex flex-col text-center md:text-left md:flex-row gap-8 items-center py-16">
           <Image
-            src={snapshot.brandLogo}
+            src={snapshot.brandLogo + "?q"}
             alt={snapshot.brand}
             width={500}
             height={500}

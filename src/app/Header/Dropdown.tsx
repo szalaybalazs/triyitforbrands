@@ -5,6 +5,7 @@ import {
   ChevronRight,
   DesktopSolid,
   EarthSolid,
+  FlaskSolid,
   UsersSolid,
 } from "@mynaui/icons-react";
 import { atom, useAtom } from "jotai";
@@ -26,7 +27,6 @@ import {
   Cart,
   ChatGroup,
   Dashboard,
-  Deliver,
   Ihut,
   Mail,
   SampleSmart,
@@ -260,7 +260,7 @@ export const getContentMap = (
           href="/solutions/test-products"
           title="Test Products & Concepts"
           description="Test NPD and validate assumptions around innovation"
-          icon={<Deliver className="size-5 text-brand" />}
+          icon={<FlaskSolid className="size-5 text-brand" />}
         />
         <SolutionItem
           href="/solutions/mailing-list"
@@ -275,7 +275,7 @@ export const getContentMap = (
         <CompanyItem
           href="/company/platform"
           title="Our Tech"
-          description="Explore the tech behind our platform"
+          description="Explore the tech behind our success"
           icon={<DesktopSolid className="size-5" />}
         />
         <CompanyItem

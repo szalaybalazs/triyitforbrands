@@ -48,19 +48,19 @@ body {
 }
 
 .animate-scroll-left {
-  animation: scroll-left 30s linear infinite;
+  animation: scroll-left 90s linear infinite;
 }
 
 .animate-scroll-right {
-  animation: scroll-right 30s linear infinite;
+  animation: scroll-right 90s linear infinite;
 }
 
 .animate-slow {
-  animation-duration: 30s;
+  animation-duration: 1200s;
 }
 
 .animate-fast {
-  animation-duration: 15s;
+  animation-duration: 30s;
 }
 
 .bg-mesh {

@@ -3,28 +3,70 @@
 import { FunctionComponent, useLayoutEffect, useMemo, useState } from "react";
 
 const brands = [
-  "https://placehold.co/200x120/4F46E5/FFFFFF?text=Brand+1",
-  "https://placehold.co/200x120/7C3AED/FFFFFF?text=Brand+2",
-  "https://placehold.co/200x120/DC2626/FFFFFF?text=Brand+3",
-  "https://placehold.co/200x120/059669/FFFFFF?text=Brand+4",
-  "https://placehold.co/200x120/EA580C/FFFFFF?text=Brand+5",
-  "https://placehold.co/200x120/DB2777/FFFFFF?text=Brand+6",
-  "https://placehold.co/200x120/0891B2/FFFFFF?text=Brand+7",
-  "https://placehold.co/200x120/65A30D/FFFFFF?text=Brand+8",
-  "https://placehold.co/200x120/CA8A04/FFFFFF?text=Brand+9",
-  "https://placehold.co/200x120/9333EA/FFFFFF?text=Brand+10",
+  "/assets/logos/logo1.png",
+  "/assets/logos/logo2.png",
+  "/assets/logos/logo3.png",
+  "/assets/logos/logo4.png",
+  "/assets/logos/logo5.png",
+  "/assets/logos/logo6.png",
+  "/assets/logos/logo7.png",
+  "/assets/logos/logo8.png",
+  "/assets/logos/logo9.png",
+  "/assets/logos/logo10.png",
+  "/assets/logos/logo11.png",
+  "/assets/logos/logo12.png",
+  "/assets/logos/logo13.png",
+  "/assets/logos/logo14.png",
+  "/assets/logos/logo15.png",
+  "/assets/logos/logo16.png",
+  "/assets/logos/logo17.png",
+  "/assets/logos/logo18.png",
+  "/assets/logos/logo19.png",
+  "/assets/logos/logo20.png",
+  "/assets/logos/logo21.png",
+  "/assets/logos/logo22.png",
+  "/assets/logos/logo23.png",
+  "/assets/logos/logo24.png",
+  "/assets/logos/logo25.png",
+  "/assets/logos/logo26.png",
+  "/assets/logos/logo27.png",
+  "/assets/logos/logo28.png",
+  "/assets/logos/logo29.png",
+  "/assets/logos/logo30.png",
 ];
 const brands2 = [
-  "https://placehold.co/200x120/4F46E5/FFFFFF?text=Brand+11",
-  "https://placehold.co/200x120/7C3AED/FFFFFF?text=Brand+12",
-  "https://placehold.co/200x120/DC2626/FFFFFF?text=Brand+13",
-  "https://placehold.co/200x120/059669/FFFFFF?text=Brand+14",
-  "https://placehold.co/200x120/EA580C/FFFFFF?text=Brand+15",
-  "https://placehold.co/200x120/DB2777/FFFFFF?text=Brand+16",
-  "https://placehold.co/200x120/0891B2/FFFFFF?text=Brand+17",
-  "https://placehold.co/200x120/65A30D/FFFFFF?text=Brand+18",
-  "https://placehold.co/200x120/CA8A04/FFFFFF?text=Brand+19",
-  "https://placehold.co/200x120/9333EA/FFFFFF?text=Brand+20",
+  "/assets/logos/logo31.png",
+  "/assets/logos/logo32.png",
+  "/assets/logos/logo33.png",
+  "/assets/logos/logo34.png",
+  "/assets/logos/logo35.png",
+  "/assets/logos/logo36.png",
+  "/assets/logos/logo37.png",
+  "/assets/logos/logo38.png",
+  "/assets/logos/logo39.png",
+  "/assets/logos/logo40.png",
+  "/assets/logos/logo41.png",
+  "/assets/logos/logo42.png",
+  "/assets/logos/logo43.png",
+  "/assets/logos/logo44.png",
+  "/assets/logos/logo45.png",
+  "/assets/logos/logo46.png",
+  "/assets/logos/logo47.png",
+  "/assets/logos/logo48.png",
+  "/assets/logos/logo49.png",
+  "/assets/logos/logo50.png",
+  "/assets/logos/logo51.png",
+  "/assets/logos/logo52.png",
+  "/assets/logos/logo53.png",
+  "/assets/logos/logo54.png",
+  "/assets/logos/logo55.png",
+  "/assets/logos/logo56.png",
+  "/assets/logos/logo57.png",
+  "/assets/logos/logo58.png",
+  "/assets/logos/logo59.png",
+  "/assets/logos/logo60.png",
+  "/assets/logos/logo61.png",
+  "/assets/logos/logo62.png",
 ];
 
 interface iBrandsProps {}
@@ -49,7 +91,7 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
   }, []);
 
   const duration = useMemo(() => {
-    return width * 20;
+    return width * 60;
   }, [width]);
 
   return (
@@ -64,11 +106,14 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
         className="flex animate-scroll-left"
       >
         {duplicatedBrands.map((brand, index) => (
-          <div key={`row1-${index}`} className="flex-shrink-0 mx-2 md:mx-3">
+          <div
+            key={`row1-${index}`}
+            className="flex-shrink-0 mx-6 md:mx-8 -translate-x-1/2"
+          >
             <img
               src={brand}
               alt={`Brand ${(index % brands.length) + 1}`}
-              className="h-20 w-32 object-cover"
+              className="h-20 w-32 object-contain"
             />
           </div>
         ))}
@@ -81,11 +126,11 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
         className="flex pl-5 animate-scroll-right mt-4 md:mt-6"
       >
         {duplicatedBrands2.map((brand, index) => (
-          <div key={`row2-${index}`} className="flex-shrink-0 mx-2 md:mx-3">
+          <div key={`row2-${index}`} className="flex-shrink-0 mx-6 md:mx-8">
             <img
               src={brand}
               alt={`Brand ${(index % brands.length) + 1}`}
-              className="h-20 w-32 object-cover"
+              className="h-20 w-32 object-contain"
             />
           </div>
         ))}
