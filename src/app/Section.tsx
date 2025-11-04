@@ -38,7 +38,12 @@ const Section: FunctionComponent<iSectionProps> = ({
           </p>
           <DemoButton className="mt-8" />
         </div>
-        <div className={cn(reverse && "md:order-first", "col-span-1")}>
+        <div
+          className={cn(
+            reverse && "md:order-first h-150 max-w-screen overflow-hidden",
+            "col-span-1"
+          )}
+        >
           {typeof image === "string" ? (
             <Image
               src={image}
