@@ -192,8 +192,8 @@ export const getContentMap = (
           <ServiceItem
             href="/services/home-hub"
             title="Home Hub"
-            subtitle="In-Home Usage Testing"
-            description="Agile IHUT / Product Testing for deeper consumer insights"
+            subtitle="IHUT / Product Testing"
+            description="Agile In-Home Usage Testing for deeper consumer insights"
             icon={<Ihut className="size-5" />}
           />
         </div>

@@ -127,7 +127,7 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
                   width={500}
                   height={500}
                 />
-                <h3 className="text-3xl md:text-3xl lg:text-4xl xl:text-6xl font-bold text-navy mt-8 md:mt-12">
+                <h3 className="text-3xl xl:text-4xl font-bold text-navy mt-8 md:mt-12">
                   {highlight.title}
                 </h3>
                 <p className="text-navy/70 text-sm md:text-base font-medium mt-2">
