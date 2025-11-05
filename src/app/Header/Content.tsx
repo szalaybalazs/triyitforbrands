@@ -83,7 +83,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
           <div className="flex items-center justify-end">
             <Link
               href="/demo"
-              className="transition-all group text-white md:hover:bg-navy/90 mix-blend-difference font-semibold rounded-full w-fit flex items-center gap-1.5 text-sm pl-4 pr-2 py-2 bg-navy"
+              className="transition-all group text-white md:hover:bg-brand/90 mix-blend-difference font-semibold rounded-full w-fit flex items-center gap-1.5 text-sm pl-4 pr-2 py-2 bg-brand"
             >
               Schedule a Demo
               <ChevronRight className="size-4.5 stroke-[2.5px] group-hover:scale-x-105 group-hover:translate-x-0.5 transition-all duration-300" />
