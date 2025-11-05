@@ -14,7 +14,7 @@ const floaters = [
   },
   {
     asset: "/assets/hero/float-2.png",
-    offset: "230px",
+    offset: "200px",
     duration: 78,
     delay: 0.32,
   },
@@ -66,7 +66,7 @@ const HeroImage: FunctionComponent<iHeroImageProps> = () => {
   return (
     <div className="w-full h-full object-cover flex items-center justify-center">
       <Image
-        src="/assets/hero/middle.png"
+        src="/assets/hero/center.png"
         alt="hero"
         width={1000}
         height={1000}
@@ -84,7 +84,13 @@ const HeroImage: FunctionComponent<iHeroImageProps> = () => {
           }}
           className="aspect-square object-contain size-32 absolute hero-floating"
         >
-          <Image src={floater.asset} alt="hero" width={1000} height={1000} />
+          <Image
+            src={floater.asset}
+            alt="hero"
+            width={1000}
+            height={1000}
+            style={{ scale: 1.2 }}
+          />
         </div>
       ))}
     </div>

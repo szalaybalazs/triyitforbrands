@@ -4,55 +4,55 @@ import { FunctionComponent } from "react";
 interface iResourcesProps {}
 const solutions = [
   {
-    banner: "https://placehold.co/500x500/4F46E5/FFFFFF?text=Highlight+1",
+    banner: "/assets/solutions/shoppers.png",
     title: "Win New Shoppers",
     description:
       "Convert trialists into loyal customers by turning hands on product experiences into real purchase behaviour.",
   },
   {
-    banner: "https://placehold.co/500x500/E11D48/FFFFFF?text=Highlight+2",
+    banner: "/assets/solutions/awareness.png",
     title: "Grow Awareness",
     description:
       "Harness authentic crowd promotion to drive word-of-mouth, social buzz, and brand discovery.",
   },
   {
-    banner: "https://placehold.co/500x500/059669/FFFFFF?text=Highlight+3",
+    banner: "/assets/solutions/health.png",
     title: "Track Brand Health",
     description:
       "Monitor key brand metrics in real time to measure awareness, perception, and performance growth.",
   },
   {
-    banner: "https://placehold.co/500x500/CA8A04/FFFFFF?text=Highlight+4",
+    banner: "/assets/solutions/drivers.png",
     title: "Understand Category Drivers",
     description:
       "Utilising advanced data science, brands are understanding what associations really drive brand consideration and purchase, and what channels to activate in.",
   },
   {
-    banner: "https://placehold.co/500x500/6366F1/FFFFFF?text=Highlight+5",
+    banner: "/assets/solutions/insight.png",
     title: "Gather Consumer Insights",
     description:
       "Access trusted, first-party data and rich insights to guide smarter marketing and innovation decisions.",
   },
   {
-    banner: "https://placehold.co/500x500/EA580C/FFFFFF?text=Highlight+6",
+    banner: "/assets/solutions/listing.png",
     title: "Secure Retail Listings",
     description:
       "Prove real world demand with data-driven consumer engagement that strengthens your retail pitch.",
   },
   {
-    banner: "https://placehold.co/500x500/6D28D9/FFFFFF?text=Highlight+7",
+    banner: "/assets/solutions/ratings.png",
     title: "Collect Ratings & Reviews",
     description:
       "Generate genuine reviews and user generated content to build social proof and boost conversion rates.",
   },
   {
-    banner: "https://placehold.co/500x500/16A34A/FFFFFF?text=Highlight+8",
+    banner: "/assets/solutions/concept.png",
     title: "Test Products & Concepts",
     description:
       "Validate new products, packaging, and positioning with real consumer feedback before you go to market.",
   },
   {
-    banner: "https://placehold.co/500x500/DC2626/FFFFFF?text=Highlight+9",
+    banner: "/assets/solutions/mailinglist.png",
     title: "Expand Mailing List & CRM",
     description:
       "Grow your owned audience by seamlessly capturing opted-in consumer data through every campaign.",
