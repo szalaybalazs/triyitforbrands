@@ -71,7 +71,7 @@ export const DropDownAnchor: FunctionComponent<
           targetLeft: (labelRef.current?.clientWidth ?? 0) / 2,
         }));
       }}
-      className="flex items-center gap-2 group cursor-pointer hover:opacity-60 text-white font-semibold"
+      className="flex items-center gap-2 group cursor-pointer hover:opacity-60 font-semibold"
     >
       <span ref={labelRef}>{children}</span>
       <ChevronDown className="size-4 stroke-[2.5px] group-hover:-scale-y-100 transition-all duration-300" />

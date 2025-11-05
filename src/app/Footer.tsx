@@ -4,21 +4,20 @@ import { EnvelopeSolid, MapSolid, MobileSolid } from "@mynaui/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FunctionComponent } from "react";
-import { useGradient } from "./hooks/useCanvas";
 
 interface iFooterProps {}
 
 const Footer: FunctionComponent<iFooterProps> = () => {
-  const canvasRef = useGradient();
+  // const canvasRef = useGradient();
   return (
     <>
-      <div className="w-full overflow-hidden relative flex flex-col items-center justify-center bg-navy text-white pt-12">
-        <canvas
+      <div className="w-full overflow-hidden relative flex flex-col items-center justify-center bg-navy bg-gradient-to-r from-brand to-pink text-white pt-12">
+        {/* <canvas
           ref={canvasRef}
           width={3200}
           height={240}
           className="absolute w-full h-full scale-125 left-0 top-0 blur-xl"
-        />
+        /> */}
         <div className="max-w-screen-lg 2xl:max-w-screen-xl w-full relative z-10 px-6">
           <div className="flex-1 col-span-2 pb-8 lg:pb-0 lg:col-span-1 text-xl font-semibold">
             <Image src="/assets/logo.png" alt="logo" width={128} height={64} />
@@ -29,7 +28,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
               <ul className="flex flex-col gap-1 mt-4">
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/services/sample-smart"
                   >
                     Sample Smart
@@ -37,7 +36,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/services/home-hub"
                   >
                     Home Hub
@@ -45,7 +44,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/services/brand-tracker-360"
                   >
                     Brand Tracker 360
@@ -53,7 +52,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/services/validate-now"
                   >
                     Validate Now
@@ -66,7 +65,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
               <ul className="flex flex-col gap-1 mt-4">
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/solutions/win-new-shoppers"
                   >
                     Win New Shoppers
@@ -74,7 +73,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/solutions/grow-awareness"
                   >
                     Grow Awareness
@@ -82,7 +81,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/solutions/track-brand-health"
                   >
                     Track Brand Health
@@ -90,7 +89,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/solutions/consumer-insights"
                   >
                     Consumer Insights
@@ -98,7 +97,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/solutions/retail-listings"
                   >
                     Retail Listings
@@ -106,7 +105,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/solutions/ratings-reviews"
                   >
                     Ratings & Reviews
@@ -114,7 +113,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/solutions/test-products"
                   >
                     Test Products
@@ -127,7 +126,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
               <ul className="flex flex-col gap-1 mt-4">
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/company/platform"
                   >
                     Our Platform
@@ -135,7 +134,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/company/community"
                   >
                     Our Community
@@ -143,7 +142,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/company/team"
                   >
                     Our Team
@@ -156,7 +155,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
               <ul className="flex flex-col gap-1 mt-4">
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/resources/case-studies"
                   >
                     Case Studies
@@ -164,7 +163,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <Link
-                    className="hover:underline opacity-70 hover:opacity-100"
+                    className="hover:underline opacity-90 hover:opacity-100"
                     href="/resources/blog-articles"
                   >
                     Blog Articles
@@ -177,7 +176,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
               <ul className="flex flex-col gap-1 mt-4">
                 <li>
                   <a
-                    className="hover:underline opacity-70 hover:opacity-100 flex items-center gap-1"
+                    className="hover:underline opacity-90 hover:opacity-100 flex items-center gap-1"
                     href="tel:02039830939"
                   >
                     <MobileSolid className="size-4" />
@@ -186,7 +185,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <a
-                    className="hover:underline opacity-70 hover:opacity-100 flex items-center gap-1"
+                    className="hover:underline opacity-90 hover:opacity-100 flex items-center gap-1"
                     href="mailto:partners@triyit.co.uk"
                   >
                     <EnvelopeSolid className="size-4" />
@@ -195,7 +194,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <a
-                    className="hover:underline opacity-70 hover:opacity-100 whitespace-nowrap flex items-start gap-1.5"
+                    className="hover:underline opacity-90 hover:opacity-100 whitespace-nowrap flex items-start gap-1.5"
                     href="https://maps.app.goo.gl/WhW2s6ZDRTdJRUpg8"
                     target="_blank"
                   >
@@ -206,7 +205,7 @@ const Footer: FunctionComponent<iFooterProps> = () => {
                 </li>
                 <li>
                   <a
-                    className="hover:underline opacity-70 hover:opacity-100 whitespace-nowrap flex items-start gap-1.5"
+                    className="hover:underline opacity-90 hover:opacity-100 whitespace-nowrap flex items-start gap-1.5"
                     href="https://maps.app.goo.gl/5vVENx5K25yK8uVN7"
                     target="_blank"
                   >
@@ -223,8 +222,8 @@ const Footer: FunctionComponent<iFooterProps> = () => {
             TRIYIT
           </h2> */}
         </div>
-        <div className="w-full mt-16 flex items-center justify-center bg-blend-color-dodge bg-navy/60 px-6 z-10 text-white py-4 text-sm font-medium">
-          <div className="max-w-screen-lg 2xl:max-w-screen-xl mx-auto w-full text-center justify-center flex opacity-70 gap-4">
+        <div className="w-full mt-16 flex items-center justify-center bg-blend-color-dodge bg-navy px-6 z-10 text-white py-4 text-sm font-medium">
+          <div className="max-w-screen-lg 2xl:max-w-screen-xl mx-auto w-full text-center justify-center flex opacity-90 gap-4">
             <span>
               {new Date().getFullYear()} Triyit® Ltd &middot; All Rights
               Reserved.

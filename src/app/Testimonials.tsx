@@ -195,11 +195,9 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
   return (
     <div className="max-w-screen-lg 2xl:max-w-screen-xl mt-6 md:mt-0 mx-auto px-6 pb-6 z-10 select-none">
       <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
-        Testimonials
-      </h2>
-      <p className="text-navy font-medium mt-2 text-center">
         What our clients have to say
-      </p>
+      </h2>
+
       <div className="flex items-center mt-8">
         <button
           className="size-10 ml-auto hidden md:block"

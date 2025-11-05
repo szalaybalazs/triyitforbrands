@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { FunctionComponent } from "react";
-import DemoButton from "./DemoButton";
 import { cn } from "./cn";
 
 interface iSectionProps {
-  subtitle: string;
+  subtitle?: string;
   title: string;
   description: string;
   image: React.ReactNode | string;
   reverse?: boolean;
+  cta?: React.ReactNode;
 }
 
 const Section: FunctionComponent<iSectionProps> = ({
@@ -17,6 +17,7 @@ const Section: FunctionComponent<iSectionProps> = ({
   subtitle,
   image,
   reverse,
+  cta,
 }) => {
   return (
     <div className="relative w-full">
@@ -30,13 +31,13 @@ const Section: FunctionComponent<iSectionProps> = ({
           <span className="text-sm md:text-md font-semibold text-brand text-center">
             {subtitle}
           </span>
-          <h2 className="text-2xl md:text-3xl font-bold text-navy mt-2 text-center md:text-left">
+          <h2 className="text-2xl md:text-5xl 2xl:text-6xl font-bold text-navy mt-2 text-center md:text-left">
             {title}
           </h2>
           <p className="text-navy font-medium mt-2 text-center md:text-left">
             {description}
           </p>
-          <DemoButton className="mt-8" />
+          {cta}
         </div>
         <div
           className={cn(

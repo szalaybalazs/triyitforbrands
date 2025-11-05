@@ -29,7 +29,7 @@ export default function Home() {
       <Brands />
       <Section
         title="Connect with consumers like never before"
-        subtitle="Engage"
+        // subtitle="Engage"
         description="Brands need consumer engagement to fuel growth, whether it's about driving sales, spreading word of mouth awareness, gathering data insights or collecting user generated content. Triyit for brands is the all-in-one platform for physical and digital consumer engagement."
         image={<Spinner />}
         reverse

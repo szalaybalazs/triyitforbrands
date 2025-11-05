@@ -108,12 +108,12 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
         {duplicatedBrands.map((brand, index) => (
           <div
             key={`row1-${index}`}
-            className="flex-shrink-0 mx-6 md:mx-8 -translate-x-1/2"
+            className="flex-shrink-0 mx-6 md:mx-8 -translate-x-24"
           >
             <img
               src={brand}
               alt={`Brand ${(index % brands.length) + 1}`}
-              className="h-20 w-32 object-contain"
+              className="h-16 w-24 object-contain"
             />
           </div>
         ))}
@@ -130,7 +130,7 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
             <img
               src={brand}
               alt={`Brand ${(index % brands.length) + 1}`}
-              className="h-20 w-32 object-contain"
+              className="h-16 w-24 object-contain"
             />
           </div>
         ))}

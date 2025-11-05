@@ -39,8 +39,8 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
       </Suspense>
       <div
         className={cn(
-          "w-full bg-gradient-to-r from-brand to-pink overflow-hidden transition-all z-30 flex items-center justify-center px-6 relative",
-          special.platform && "bg-black border-b border-white/10",
+          "w-full bg-white/80 sticky backdrop-blur-sm border-b border-white top-0 overflow-hidden transition-all z-30 flex items-center justify-center px-6 text-navy",
+          special.platform && "bg-black border-b border-white/10 text-white",
           special.community && "bg-transparent"
         )}
       >
@@ -67,7 +67,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
             </Link>
           </div>
           <div
-            className="flex-1 flex items-center justify-start text-sm gap-8 font-semibold text-white"
+            className="flex-1 flex items-center justify-start text-sm gap-8 font-semibold"
             onMouseLeave={_handleClose}
           >
             <DropDownAnchor contentKey="services">Platform</DropDownAnchor>
