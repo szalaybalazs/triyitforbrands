@@ -3,7 +3,7 @@ import { FunctionComponent } from "react";
 import { cn } from "./cn";
 
 interface iSectionProps {
-  subtitle?: string;
+  subtitle?: React.ReactNode | string;
   title: string;
   description: string;
   image: React.ReactNode | string;
@@ -27,7 +27,15 @@ const Section: FunctionComponent<iSectionProps> = ({
           "w-full h-full flex flex-col-reverse md:grid md:grid-cols-2 min-h-[50vh] gap-8"
         )}
       >
-        <div className="flex flex-col col-span-1 items-center md:items-start justify-center 2xl:pr-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:pr-[calc((100vw_-_var(--breakpoint-lg))_/_2)]">
+        <div
+          className={cn(
+            "flex flex-col col-span-1 items-center md:items-start justify-center ",
+
+            reverse
+              ? "2xl:pr-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:pr-[calc((100vw_-_var(--breakpoint-lg))_/_2)]"
+              : "2xl:pl-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:pl-[calc((100vw_-_var(--breakpoint-lg))_/_2)]"
+          )}
+        >
           <span className="text-sm md:text-md font-semibold text-brand text-center">
             {subtitle}
           </span>

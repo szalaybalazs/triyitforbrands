@@ -1,7 +1,9 @@
 import { Metadata } from "next";
 import Brands from "./Brands";
+import DemoBanner from "./DemoBanner";
 import Globe from "./Globe";
 import Hero from "./Hero";
+import HeroImage from "./HeroImage";
 import Resources from "./Resources";
 import Section from "./Section";
 import Segments from "./Segments";
@@ -25,7 +27,18 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <Hero />
+      <Hero
+        title={
+          <>
+            A faster way to
+            <br className="block lg:hidden" /> fuel brand growth
+          </>
+        }
+        description="Our platform helps you effortlessly engage your target audience on
+              a deeper level to win new shoppers, grow awareness, secure retail
+              listings, gather data & insights and collect content."
+        image={<HeroImage />}
+      />
       <Brands />
       <Section
         title="Connect with consumers like never before"
@@ -49,6 +62,7 @@ export default function Home() {
       <Snapshot />
       <div className="h-16"></div>
       <Resources />
+      <DemoBanner />
     </>
   );
 }

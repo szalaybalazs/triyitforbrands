@@ -6,15 +6,17 @@ import { cn } from "./cn";
 interface iDemoButtonProps {
   className?: string;
   label?: string;
+  href?: string;
 }
 
 const DemoButton: FunctionComponent<iDemoButtonProps> = ({
   className,
   label,
+  href,
 }) => {
   return (
     <Link
-      href="/demo"
+      href={href || "/demo"}
       className={cn(
         "bg-brand transition-all group text-white font-semibold text-sm pl-5.5 pr-3.5 py-2.5 rounded-full w-fit flex items-center gap-2",
         className

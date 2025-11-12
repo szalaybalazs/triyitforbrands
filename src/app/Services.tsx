@@ -26,7 +26,11 @@ export const Services = () => {
             height={1000}
           />
         </div>
-        <DemoButton className="mt-8" label="Explore Our Platform" />
+        <DemoButton
+          className="mt-8"
+          label="Explore Our Platform"
+          href="/products"
+        />
       </div>
     </div>
   );
