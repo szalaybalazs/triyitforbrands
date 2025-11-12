@@ -1,5 +1,7 @@
+"use client";
 import Image from "next/image";
 import { FunctionComponent } from "react";
+import Scroller from "./components/Scroller";
 
 interface iResourcesProps {}
 const solutions = [
@@ -92,7 +94,7 @@ const SolutionItem: FunctionComponent<iSolutionItemProps> = ({
   );
 };
 
-const Solutions: FunctionComponent<iResourcesProps> = async () => {
+const Solutions: FunctionComponent<iResourcesProps> = () => {
   return (
     <div className="pb-16 overflow-hidden">
       <div className="max-w-screen-lg 2xl:max-w-screen-xl mt-6 md:mt-0 mx-auto px-6">
@@ -104,13 +106,11 @@ const Solutions: FunctionComponent<iResourcesProps> = async () => {
           awareness, engage consumers, and drive results.
         </p>
       </div>
-      <div className="overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-4 pb-12 pt-8 scroll-smooth 2xl:px-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:px-[calc((100vw_-_var(--breakpoint-lg))_/_2)] px-6 overflow-x-auto">
-          {solutions.map((solution, index) => (
-            <SolutionItem key={index} {...solution} />
-          ))}
-        </div>
-      </div>
+      <Scroller>
+        {solutions.map((solution, index) => (
+          <SolutionItem key={index} {...solution} />
+        ))}
+      </Scroller>
     </div>
   );
 };

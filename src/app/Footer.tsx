@@ -4,6 +4,7 @@ import { EnvelopeSolid, MapSolid, MobileSolid } from "@mynaui/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FunctionComponent } from "react";
+import solutions from "./solutions.json";
 
 interface iFooterProps {}
 
@@ -63,62 +64,16 @@ const Footer: FunctionComponent<iFooterProps> = () => {
             <div className="flex-1 text-sm">
               <strong className="font-semibold">Solutions</strong>
               <ul className="flex flex-col gap-1 mt-4">
-                <li>
-                  <Link
-                    className="hover:underline opacity-90 hover:opacity-100"
-                    href="/solutions/win-new-shoppers"
-                  >
-                    Win New Shoppers
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="hover:underline opacity-90 hover:opacity-100"
-                    href="/solutions/grow-awareness"
-                  >
-                    Grow Awareness
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="hover:underline opacity-90 hover:opacity-100"
-                    href="/solutions/track-brand-health"
-                  >
-                    Track Brand Health
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="hover:underline opacity-90 hover:opacity-100"
-                    href="/solutions/consumer-insights"
-                  >
-                    Consumer Insights
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="hover:underline opacity-90 hover:opacity-100"
-                    href="/solutions/retail-listings"
-                  >
-                    Retail Listings
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="hover:underline opacity-90 hover:opacity-100"
-                    href="/solutions/ratings-reviews"
-                  >
-                    Ratings & Reviews
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    className="hover:underline opacity-90 hover:opacity-100"
-                    href="/solutions/test-products"
-                  >
-                    Test Products
-                  </Link>
-                </li>
+                {solutions.map((solution) => (
+                  <li key={solution.href}>
+                    <Link
+                      className="hover:underline opacity-90 hover:opacity-100 whitespace-nowrap text-ellipsis overflow-hidden"
+                      href={solution.href}
+                    >
+                      {solution.title}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
             <div className="flex-1 text-sm">

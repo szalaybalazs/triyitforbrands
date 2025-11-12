@@ -34,6 +34,7 @@ import {
   Trophy,
   ValidateNow,
 } from "../components/icons";
+import solutions from "../solutions.json";
 
 export const dropdownAtom = atom<{
   visible: boolean;
@@ -171,6 +172,17 @@ const ResourceItem: FunctionComponent<{
   );
 };
 
+const icons = {
+  Cart: <Cart className="size-5" />,
+  Announcement: <Announcement className="size-5" />,
+  Dashboard: <Dashboard className="size-5" />,
+  ChatGroup: <ChatGroup className="size-5" />,
+  Trophy: <Trophy className="size-5" />,
+  Star: <Star className="size-5" />,
+  FlaskSolid: <FlaskSolid className="size-5" />,
+  Mail: <Mail className="size-5" />,
+};
+
 export const getContentMap = (
   latestArticle: iArticle | null
 ): Record<string, React.ReactNode> => {
@@ -220,54 +232,24 @@ export const getContentMap = (
     ),
     solutions: (
       <div className="flex flex-col gap-2 p-1 rounded bg-white">
-        <SolutionItem
-          href="/solutions/win-new-shoppers"
-          title="Win New Shoppers"
-          description="Improve rate-of-sale and acquire new shoppers"
-          icon={<Cart className="size-5 text-brand" />}
-        />
-        <SolutionItem
-          href="/solutions/grow-awareness"
-          title="Grow Awareness"
-          description="Generate word-of-mouth and authentic social sharing"
-          icon={<Announcement className="size-5 text-pink" />}
-        />
-        <SolutionItem
-          href="/solutions/track-brand-health"
-          title="Track Brand Health"
-          description="Analyse the health of your brand and its competitors"
-          icon={<Dashboard className="size-5 text-brand" />}
-        />
-        <SolutionItem
-          href="/solutions/consumer-insights"
-          title="Gather Consumer Insights"
-          description="Enable data-driven decision making with deep insights on any topic"
-          icon={<ChatGroup className="size-5 text-pink" />}
-        />
-        <SolutionItem
-          href="/solutions/retail-listings"
-          title="Secure Retail Listings"
-          description="Build the ultimate sell-in story and grow retail distribution"
-          icon={<Trophy className="size-5 text-brand" />}
-        />
-        <SolutionItem
-          href="/solutions/ratings-reviews"
-          title="Collect Ratings & Reviews"
-          description="Stack genuine ratings & reviews for conversion optimisation"
-          icon={<Star className="size-5 text-pink" />}
-        />
-        <SolutionItem
-          href="/solutions/test-products"
-          title="Test Products & Concepts"
-          description="Test NPD and validate assumptions around innovation"
-          icon={<FlaskSolid className="size-5 text-brand" />}
-        />
-        <SolutionItem
-          href="/solutions/mailing-list"
-          title="Expand Mailing List & CRM"
-          description="Drive GDPR mailing list opt-ins and expand your CRM"
-          icon={<Mail className="size-5 text-pink" />}
-        />
+        {solutions.map((solution) => (
+          <SolutionItem
+            key={solution.href}
+            href={solution.href}
+            title={solution.title}
+            description={solution.description}
+            icon={
+              <span
+                className={cn(
+                  "size-5",
+                  solution.iconColor === "brand" ? "text-brand" : "text-pink"
+                )}
+              >
+                {icons[solution.icon as keyof typeof icons]}
+              </span>
+            }
+          />
+        ))}
       </div>
     ),
     company: (

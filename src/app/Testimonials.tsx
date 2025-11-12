@@ -26,7 +26,7 @@ const testimonials = [
     color: "#E97224",
     content:
       "Validate Now has far exceeded our expectations! Without giving much notice at all we are able to very quickly get our latest project live in field. The following afternoon we had data insights from literally thousands of targeted respondents - enabling us to confidently move forward to the next stage of our concept exploration - at pace!",
-    image: "/assets/testimonials/stpierre/fiona.jpg", // If available, else update with real image
+    image: "/assets/testimonials/profiles/fiona.jpeg", // If available, else update with real image
     logo: "/assets/testimonials/logos/stpierre.png",
     link: "/testimonials/validate-now-stpierre",
     service: "VALIDATE_NOW",
@@ -38,7 +38,7 @@ const testimonials = [
     color: "#000000",
     content:
       "Working with Triyit has been a game-changer for formulating our brand strategy. Their proactive approach and dedication to providing tailored insights have been instrumental in helping us validate our market position and make data-driven decisions with confidence.",
-    image: "/assets/testimonials/lookfantastic/peiyu.jpg", // If available, else update with real image
+    image: "/assets/testimonials/profiles/peiyu.jpeg", // If available, else update with real image
     logo: "/assets/testimonials/logos/lookfantastic.png", // If available, else update with real logo
     link: "/testimonials/brandtracker360-lookfantastic",
     service: "BRAND_TRACKER_360",
@@ -50,7 +50,7 @@ const testimonials = [
     color: "#4F46E5",
     content:
       "We have been particularly impressed with their ability to turn data into actionable insights and their willingness to go the extra mile to support our specific needs, which have made them a truly valuable partner.",
-    image: "/assets/testimonials/cultbeauty/indigo.jpg", // If available, else update with real image
+    image: "/assets/testimonials/profiles/indigo.jpeg", // If available, else update with real image
     logo: "/assets/testimonials/logos/cultbeauty.png", // If available, else update with real logo
     link: "/testimonials/brandtracker360-cultbeauty",
     service: "BRAND_TRACKER_360",
@@ -62,7 +62,7 @@ const testimonials = [
     color: "#2B3A38",
     content:
       "Working with Triyit on Sample Smart Performance Sampling has been a great test for us - the team at Triyit are so helpful and have worked with us to make sure the campaign is optimised to return new email opt-ins and support our digital growth strategy. The rich qualitative data has has also supported with retail pitches and planning.",
-    image: "/assets/testimonials/poochandmutt/cat.jpg", // If available, else update with real image
+    image: "/assets/testimonials/profiles/cat.jpeg", // If available, else update with real image
     logo: "/assets/testimonials/logos/pooch.png",
     link: "/testimonials/samplesmart-poochandmutt",
     service: "SAMPLE_SMART",
@@ -74,7 +74,7 @@ const testimonials = [
     color: "#9C6736",
     content:
       "Performance sampling has been a game changer for Divine Chocolate. The insight from this activity alone justified the investment, let alone the commercial impact of the UGC, word of mouth and product sampling itself. It helped me create a water-tight sell-in deck to pitch to retailers and is amongst the best money I’ve ever spent!",
-    image: "/assets/testimonials/divinechocolate/lydia.jpg", // If available, else update with real image
+    image: "/assets/testimonials/profiles/lydia.jpeg", // If available, else update with real image
     logo: "/assets/testimonials/logos/divine.png",
     link: "/testimonials/samplesmart-divinechocolate",
     service: "SAMPLE_SMART",
@@ -86,7 +86,7 @@ const testimonials = [
     color: "#532F6D",
     content:
       "The campaign exceeded our expectations from an insight perspective, and we were particularly impressed by the high levels of UGC generated as a result. Beyond delivering strong results, the data uncovered new questions and opportunities, helping us refine our strategy further. The value for money was clear.",
-    image: "/assets/testimonials/i2imarketing/rhian.jpg", // If available, else update with real image
+    image: "/assets/testimonials/profiles/rhian.jpeg", // If available, else update with real image
     logo: "/assets/testimonials/logos/i2i.png",
     link: "/testimonials/samplesmart-i2imarketing",
     service: "SAMPLE_SMART",
@@ -98,7 +98,7 @@ const testimonials = [
     color: "#E62E6B",
     content:
       "We chose sample smart because we were able to get our product out into 10,000 hands quickly, boosting our brand and new product awareness. We received an amazingly detailed report about how our product performed and what sort of consumers would be interested in purchasing. We have used this to build compelling sell-in stories and gain new listings",
-    image: "/assets/testimonials/bazookacandy/amelia.jpg", // If available, else update with real image
+    image: "/assets/testimonials/profiles/amelia.jpeg", // If available, else update with real image
     logo: "/assets/testimonials/logos/bazooka.png",
     link: "/testimonials/samplesmart-bazookacandy",
     service: "SAMPLE_SMART",
@@ -194,7 +194,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
   };
   return (
     <div className="max-w-screen-lg 2xl:max-w-screen-xl mt-6 md:mt-0 mx-auto px-6 pb-6 z-10 select-none">
-      <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
+      <h2 className="text-2xl md:text-4xl 2xl:text-5xl font-bold text-navy mt-2 text-center">
         What our clients have to say
       </h2>
 
@@ -247,7 +247,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
                       objectFit="contain"
                       className="md:w-32 md:h-16 w-56 h-10 object-contain object-left"
                     />
-                    <div className="flex items-center gap-2 text-amber-500">
+                    <div className="flex items-center gap-2 text-yellow-500">
                       <StarSolid className="size-8" />
                       <StarSolid className="size-8" />
                       <StarSolid className="size-8" />
@@ -273,15 +273,15 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
                 </div>
                 <div className="gap-2 bg-gradient-to-r from-brand to-pink">
                   <div className="flex items-center gap-2 px-8 py-4">
-                    {/* <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-2">
                       <Image
                         src={testimonial.image}
                         alt={testimonial.brand || ""}
                         width={56}
                         height={56}
-                        className="rounded-full size-6 md:size-10 flex-shrink-0"
+                        className="rounded-full size-6 md:size-10 flex-shrink-0 object-cover"
                       />
-                    </div> */}
+                    </div>
                     <div className="flex flex-col">
                       <span className="text-sm md:text-md font-semibold text-white">
                         {testimonial.name}

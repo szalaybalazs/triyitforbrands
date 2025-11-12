@@ -3,10 +3,12 @@ import { ChevronLeft, ChevronRight } from "@mynaui/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FunctionComponent, useState } from "react";
+import { cn } from "./cn";
 
 interface iSnapshot {
   brand: string;
   brandLogo: string;
+  productLogo: string;
   title: string;
   subtitle: string;
   highlights: {
@@ -20,6 +22,7 @@ const snapshots: iSnapshot[] = [
   {
     brand: "Sapling",
     brandLogo: "/assets/casestudy/sapling.png",
+    productLogo: "/assets/casestudy/Sapling_Product.png",
     title: "Sample Smart",
     subtitle: "10,000+ Samples Delivered",
     highlights: [
@@ -49,6 +52,7 @@ const snapshots: iSnapshot[] = [
   {
     brand: "VITAL",
     brandLogo: "/assets/casestudy/vital.png",
+    productLogo: "/assets/casestudy/Vital_Product.png",
     title: "Sample Smaprt",
     subtitle: "2,500+ Samples Delivered",
     highlights: [
@@ -93,13 +97,22 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
     <div className="px-6 bg-slate-100 mt-12 mb-8 min-h-[80vh] h-full flex flex-1 flex-col">
       <div className="max-w-screen-lg 2xl:max-w-screen-xl mx-auto flex flex-col h-full flex-1">
         <header className="flex flex-col text-center md:text-left md:flex-row gap-8 items-center py-16">
-          <Image
-            src={snapshot.brandLogo + "?q"}
-            alt={snapshot.brand}
-            width={500}
-            height={500}
-            className="object-contain block size-32 md:size-48"
-          />
+          <div className="flex items-center gap-8">
+            <Image
+              src={snapshot.brandLogo + "?q"}
+              alt={snapshot.brand}
+              width={500}
+              height={500}
+              className="object-contain block size-32 md:size-48"
+            />
+            <Image
+              src={snapshot.productLogo || snapshot.brandLogo}
+              alt={snapshot.brand}
+              width={250}
+              height={400}
+              className="object-contain block h-24 w-16 md:h-32 md:w-24"
+            />
+          </div>
 
           <div className="flex flex-col gap-2 flex-[3]">
             <span className="text-sm font-semibold text-brand">
@@ -113,12 +126,12 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
             </p>
           </div>
         </header>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 gap-y-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 gap-y-12">
           {snapshot.highlights.map((highlight, index) => {
             return (
               <div
                 key={index}
-                className="flex flex-col text-center appear opacity-0"
+                className="flex flex-col text-center appear opacity-0 sm:min-h-96"
                 style={{ animationDelay: `${index * 0.32}s` }}
               >
                 <Image
@@ -126,8 +139,9 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
                   alt={highlight.title}
                   width={500}
                   height={500}
+                  className="rounded-lg"
                 />
-                <h3 className="text-3xl xl:text-4xl font-bold text-navy mt-8 md:mt-12">
+                <h3 className="text-3xl xl:text-4xl font-bold text-navy mt-4 md:mt-8">
                   {highlight.title}
                 </h3>
                 <p className="text-navy/70 text-sm md:text-base font-medium mt-2">
@@ -140,25 +154,36 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
         <div className="flex-1"></div>
         <footer className="mt-16 mb-8 flex flex-col items-center gap-8">
           <div className="flex items-center gap-2 justify-center">
-            <ChevronLeft
-              className="size-4 stroke-[2.5px] text-navy/40"
+            <button
               onClick={_handlePrevious}
-            />
+              className="size-8 rounded-full flex items-center justify-center hover:bg-slate-200/50 active:scale-95 transition-all duration-300 cursor-pointer"
+            >
+              <ChevronLeft className="size-4 stroke-[2.5px] text-navy/40" />
+            </button>
             {snapshots.map((_, i) => {
               return (
                 <div
                   onClick={() => setIndex(i)}
                   key={i}
-                  className={`size-4 rounded-full border-2 ${
-                    index === i ? "bg-brand border-brand" : "border-slate-400"
+                  className={`p-0.5 rounded-full border-2 flex items-center justify-center ${
+                    index === i ? "border-brand" : "border-transparent"
                   }`}
-                />
+                >
+                  <div
+                    className={cn(
+                      "size-2 rounded-full bg-slate-400",
+                      index === i ? "bg-brand" : "bg-slate-400"
+                    )}
+                  />
+                </div>
               );
             })}
-            <ChevronRight
-              className="size-4 stroke-[2.5px] text-navy/40"
+            <button
+              className="size-8 rounded-full flex items-center justify-center hover:bg-slate-200/50 active:scale-95 transition-all duration-300 cursor-pointer"
               onClick={_handleNext}
-            />
+            >
+              <ChevronRight className="size-4 stroke-[2.5px] text-navy/40" />
+            </button>
           </div>
           <Link
             href="/testimonials"

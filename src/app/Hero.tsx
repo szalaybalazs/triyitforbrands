@@ -6,7 +6,7 @@ interface iHeroProps {}
 
 const Hero: FunctionComponent<iHeroProps> = () => {
   return (
-    <div className="px-6">
+    <div className="px-6 overflow-hidden">
       <div className="w-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative grid grid-cols-16">
         <div className="w-full md:h-[80vh] flex items-center text-center md:text-left col-span-10">
           <div className="flex flex-col items-center md:items-start gap-2 md:text-left px-4 md:px-6 flex-shrink-0 pt-12 pb-8 max-w-full">

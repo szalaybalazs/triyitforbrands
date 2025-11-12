@@ -156,7 +156,7 @@ const Globe: FunctionComponent<iGlobeProps> = () => {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,white_10%,transparent_60%),radial-gradient(circle_at_bottom_center,white_10%,transparent_60%)] pointer-events-none"></div>
       </div>
       <div className="flex flex-col items-center max-w-screen-lg lg:max-w-screen-2xl mx-auto -mt-48 relative z-10">
-        <h2 className="text-2xl md:text-3xl font-bold text-navy text-center">
+        <h2 className="text-2xl md:text-5xl 2xl:text-6xl font-bold text-navy mt-2 text-center">
           Engage on a global scale
         </h2>
 

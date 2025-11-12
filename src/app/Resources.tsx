@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FunctionComponent } from "react";
 import { iArticle } from "./Header";
+import Scroller from "./components/Scroller";
 
 interface iResourcesProps {}
 
@@ -88,13 +89,11 @@ const Resources: FunctionComponent<iResourcesProps> = async () => {
           quos.
         </p>
       </div>
-      <div className="overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-4 pb-12 pt-8 scroll-smooth 2xl:px-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:px-[calc((100vw_-_var(--breakpoint-lg))_/_2)] px-6 overflow-x-auto">
-          {latestArticles.map((article) => (
-            <ResourceItem key={article.id} {...article} />
-          ))}
-        </div>
-      </div>
+      <Scroller>
+        {latestArticles.map((article) => (
+          <ResourceItem key={article.id} {...article} />
+        ))}
+      </Scroller>
     </div>
   );
 };

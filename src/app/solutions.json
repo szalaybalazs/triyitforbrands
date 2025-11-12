@@ -1,0 +1,58 @@
+[
+  {
+    "href": "/solutions/win-new-shoppers",
+    "title": "Win New Shoppers",
+    "description": "Improve rate-of-sale and acquire new shoppers",
+    "icon": "Cart",
+    "iconColor": "brand"
+  },
+  {
+    "href": "/solutions/grow-awareness",
+    "title": "Grow Awareness",
+    "description": "Generate word-of-mouth and authentic social sharing",
+    "icon": "Announcement",
+    "iconColor": "pink"
+  },
+  {
+    "href": "/solutions/track-brand-health",
+    "title": "Track Brand Health",
+    "description": "Analyse the health of your brand and its competitors",
+    "icon": "Dashboard",
+    "iconColor": "brand"
+  },
+  {
+    "href": "/solutions/consumer-insights",
+    "title": "Gather Consumer Insights",
+    "description": "Enable data-driven decision making with deep insights on any topic",
+    "icon": "ChatGroup",
+    "iconColor": "pink"
+  },
+  {
+    "href": "/solutions/retail-listings",
+    "title": "Secure Retail Listings",
+    "description": "Build the ultimate sell-in story and grow retail distribution",
+    "icon": "Trophy",
+    "iconColor": "brand"
+  },
+  {
+    "href": "/solutions/ratings-reviews",
+    "title": "Collect Ratings & Reviews",
+    "description": "Stack genuine ratings & reviews for conversion optimisation",
+    "icon": "Star",
+    "iconColor": "pink"
+  },
+  {
+    "href": "/solutions/test-products",
+    "title": "Test Products & Concepts",
+    "description": "Test NPD and validate assumptions around innovation",
+    "icon": "FlaskSolid",
+    "iconColor": "brand"
+  },
+  {
+    "href": "/solutions/mailing-list",
+    "title": "Expand Mailing List & CRM",
+    "description": "Drive GDPR mailing list opt-ins and expand your CRM",
+    "icon": "Mail",
+    "iconColor": "pink"
+  }
+]
