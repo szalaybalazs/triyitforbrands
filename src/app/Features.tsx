@@ -176,7 +176,7 @@ export const Features = () => {
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-4 gap-1 mt-1 px-2">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-1 mt-1 px-2">
           {Object.keys(features).map((feature) => (
             <div
               key={feature}
