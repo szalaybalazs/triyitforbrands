@@ -36,7 +36,7 @@ export const page = () => {
             alt="Sample Smart"
             width={1000}
             height={1000}
-            className="w-full h-full object-contain ml-auto"
+            className="w-full h-full object-contain ml-auto md:max-w-[calc(35vw)]"
           />
         }
       />
@@ -54,7 +54,7 @@ export const page = () => {
             alt="Sample Smart"
             width={1000}
             height={1000}
-            className="w-full h-full object-contain mr-auto"
+            className="w-full h-full object-contain mr-auto  md:max-w-[calc(35vw)]"
           />
         }
       />
@@ -71,7 +71,7 @@ export const page = () => {
             alt="Sample Smart"
             width={1000}
             height={1000}
-            className="w-full h-full object-contain ml-auto"
+            className="w-full h-full object-contain ml-auto  md:max-w-[calc(35vw)]"
           />
         }
         description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
@@ -90,14 +90,18 @@ export const page = () => {
             alt="Sample Smart"
             width={1000}
             height={1000}
-            className="w-full h-full object-contain mr-auto"
+            className="w-full h-full object-contain mr-auto  md:max-w-[calc(35vw)]"
           />
         }
         description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
       />
+      <div className="h-32"></div>
       <Testimonials />
+      <div className="h-32"></div>
       <Solutions />
+      <div className="h-8"></div>
       <DemoBanner />
+      <div className="h-32"></div>
       <Resources />
     </>
   );

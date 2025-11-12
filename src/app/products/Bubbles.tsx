@@ -6,7 +6,7 @@ import { Fragment, FunctionComponent, useMemo, useState } from "react";
 const values = [
   ...Array.from({ length: 25 }, () => ({
     asset: `/assets/spinner/avatar${Math.floor(Math.random() * 10) + 1}.png`,
-    value: Math.floor(Math.random() * (200 - 20 + 1)) + 20,
+    value: Math.floor(Math.random() * (200 - 10 + 1)) + 10,
     id: Math.random().toString(36).substring(2, 15),
   })),
 ];
@@ -53,7 +53,7 @@ const BubbleContent: FunctionComponent<{ width: number; height: number }> = ({
 
     const packLayout = pack()
       .size([width * 2, height * 2])
-      .padding(5);
+      .padding(10);
 
     const packedData = packLayout(root as any);
 
