@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Image from "next/image";
 import {
   BrandTracker,
@@ -12,6 +13,17 @@ import Section from "../Section";
 import Solutions from "../Solutions";
 import Testimonials from "../Testimonials";
 import { HeroImage } from "./HeroImage";
+
+export const metadata: Metadata = {
+  title: "Our Platform - Triyit for Brands",
+  description:
+    "Effortlessly engage any target audience and XXX brand growth at speed, scale, and a fraction of the cost",
+  openGraph: {
+    images: [
+      "http://www.triyitforbrands.com/wp-content/uploads/2020/11/New-header-image-for-homepage2-1.png",
+    ],
+  },
+};
 
 export const page = () => {
   return (

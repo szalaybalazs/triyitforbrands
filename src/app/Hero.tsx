@@ -18,7 +18,7 @@ const Hero: FunctionComponent<iHeroProps> = ({
 }) => {
   return (
     <div className="px-6 overflow-hidden">
-      <div className="w-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative grid grid-cols-16">
+      <div className="w-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative flex flex-col-reverse md:grid grid-cols-16">
         <div className="w-full md:h-[80vh] flex items-center text-center md:text-left col-span-11">
           <div className="flex flex-col items-center md:items-start gap-2 md:text-left px-4 md:px-6 flex-shrink-0 pt-12 pb-8 max-w-full">
             <h1 className="text-3xl md:text-6xl 2xl:text-7xl font-bold text-navy mt-2">
@@ -34,7 +34,7 @@ const Hero: FunctionComponent<iHeroProps> = ({
           </div>
         </div>
         <div className="col-span-5 relative">
-          <div className="w-[50vw] h-full absolute top-0 -left-20 pointer-events-none">
+          <div className="md:w-[50vw] h-70 max-h-[100vw]  md:h-full md:absolute top-0 -left-20 pointer-events-none">
             {image}
           </div>
         </div>

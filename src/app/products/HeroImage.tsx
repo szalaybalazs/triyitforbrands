@@ -11,6 +11,17 @@ export const HeroImage = () => {
   useLayoutEffect(() => {
     setWidth(ref.current?.clientWidth || 0);
     setHeight(ref.current?.clientHeight || 0);
+
+    const _handleResize = () => {
+      setWidth(ref.current?.clientWidth || 0);
+      setHeight(ref.current?.clientHeight || 0);
+    };
+
+    window.addEventListener("resize", _handleResize);
+
+    return () => {
+      window.removeEventListener("resize", _handleResize);
+    };
   }, []);
 
   return (
