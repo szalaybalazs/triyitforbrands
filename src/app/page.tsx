@@ -48,9 +48,10 @@ export default function Home() {
         reverse
       />
       <Globe />
-      <div className="h-16"></div>
+
+      <div className="h-32"></div>
       <Services />
-      <div className="h-16"></div>
+      <div className="h-32"></div>
       <Testimonials />
 
       <Segments />

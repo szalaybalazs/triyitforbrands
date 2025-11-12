@@ -1,11 +1,11 @@
-import Image from "next/image";
-import DemoButton from "./DemoButton";
 import {
   BrandTracker,
   Ihut,
   SampleSmart,
   ValidateNow,
 } from "./components/icons";
+import DemoButton from "./DemoButton";
+import { Features } from "./Features";
 
 export const SERVICES = {
   SAMPLE_SMART: <SampleSmart />,
@@ -16,22 +16,17 @@ export const SERVICES = {
 
 export const Services = () => {
   return (
-    <div className="max-w-screen-lg 2xl:max-w-screen-xl mx-auto px-6 mt-16 pb-6">
-      <div className="w-full h-full relative overflow-hidden flex flex-col items-center justify-center">
-        <div className="relative w-full h-full">
-          <Image
-            src="/assets/services.png"
-            alt="Services"
-            width={1000}
-            height={1000}
+    <>
+      <div className="flex flex-col">
+        <Features />
+        <div className="flex justify-center mt-8">
+          <DemoButton
+            className="mt-0"
+            label="Explore Our Platform"
+            href="/products"
           />
         </div>
-        <DemoButton
-          className="mt-8"
-          label="Explore Our Platform"
-          href="/products"
-        />
       </div>
-    </div>
+    </>
   );
 };

@@ -7,6 +7,7 @@ import {
   ValidateNow,
 } from "../components/icons";
 import DemoBanner from "../DemoBanner";
+import { Features } from "../Features";
 import Hero from "../Hero";
 import Resources from "../Resources";
 import Section from "../Section";
@@ -107,6 +108,8 @@ export const page = () => {
         }
         description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
       />
+      <div className="h-32"></div>
+      <Features />
       <div className="h-32"></div>
       <Testimonials />
       <div className="h-32"></div>
