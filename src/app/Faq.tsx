@@ -13,10 +13,11 @@ interface iFaqProps {
 const Faq: FunctionComponent<iFaqProps> = ({ entries, title, subtitle }) => {
   return (
     <div className="px-6 w-full mt-12 mb-16">
-      <div className="max-w-screen-lg mx-auto w-full flex-col md:flex-row 2xl:max-w-screen-xl flex gap-4 md:gap-8">
-        <div className="flex text-center md:text-left flex-col gap-2 flex-2 max-w-screen-sm">
-          <h2 className="text-2xl md:text-3xl font-bold text-navy">{title}</h2>
-          <p className="text-sm font-medium text-navy/80">{subtitle}</p>
+      <div className="max-w-screen-lg mx-auto w-full flex-col 2xl:max-w-screen-xl flex gap-4 md:gap-8">
+        <div className="flex text-center items-center mx-auto flex-col gap-2 flex-2 max-w-screen-sm">
+          <h1 className="text-3xl md:text-6xl 2xl:text-7xl font-bold text-navy mt-2">
+            {title}
+          </h1>
         </div>
         <div className="flex flex-col gap-2 flex-3">
           {entries.map((entry, index) => {

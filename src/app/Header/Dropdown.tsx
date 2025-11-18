@@ -56,13 +56,14 @@ const getDocument = () => {
 };
 
 export const DropDownAnchor: FunctionComponent<
-  PropsWithChildren & { contentKey: string }
-> = ({ children, contentKey }) => {
+  PropsWithChildren & { contentKey: string; href?: string }
+> = ({ children, contentKey, href }) => {
   const wrapperRef = useRef<HTMLAnchorElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const [dropdown, setDropdown] = useAtom(dropdownAtom);
   return (
-    <a
+    <Link
+      href={href || "#"}
       ref={wrapperRef}
       onMouseEnter={() => {
         setDropdown(() => ({
@@ -76,7 +77,7 @@ export const DropDownAnchor: FunctionComponent<
     >
       <span ref={labelRef}>{children}</span>
       <ChevronDown className="size-4 stroke-[2.5px] group-hover:-scale-y-100 transition-all duration-300" />
-    </a>
+    </Link>
   );
 };
 

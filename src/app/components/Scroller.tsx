@@ -94,14 +94,15 @@ const Scroller: FunctionComponent<ScrollerProps> = ({
     <div className={cn("relative", className)}>
       <div
         className={cn(
-          "absolute flex items-center justify-center left-0 top-0 bottom-0 z-10 pointer-events-none min-w-16 2xl:w-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:w-[calc((100vw_-_var(--breakpoint-lg))_/_2)]",
-          leftNavClassName
+          "absolute flex items-center justify-start pl-6 left-0 top-0 bottom-0 z-10 pointer-events-none min-w-32 2xl:w-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:w-[calc((100vw_-_var(--breakpoint-lg))_/_2)]",
+          leftNavClassName,
+          "bg-gradient-to-r from-white to-transparent"
         )}
       >
         <button
           onClick={() => handleClick(-1)}
           className={cn(
-            "size-10 z-10 hover:scale-95 hover:bg-white/60 transition-all duration-300 active:scale-90 border flex items-center justify-center border-transparent md:border-slate-200/20 rounded-full bg-white/40 backdrop-blur-sm pointer-events-auto",
+            "size-10 z-12 shadow-lg hover:scale-95 bg-white/80 hover:bg-white transition-all duration-300 active:scale-90 flex items-center justify-center md:border-slate-200/20 rounded-full pointer-events-auto",
             !arrows.left && "opacity-0 pointer-events-none"
           )}
         >
@@ -110,14 +111,15 @@ const Scroller: FunctionComponent<ScrollerProps> = ({
       </div>
       <div
         className={cn(
-          "absolute flex items-center justify-center right-0 top-0 bottom-0 z-10 pointer-events-none min-w-16 2xl:w-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:w-[calc((100vw_-_var(--breakpoint-lg))_/_2)]",
-          rightNavClassName
+          "absolute flex items-center justify-end pr-6 right-0 top-0 bottom-0 z-10 pointer-events-none min-w-32 2xl:w-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:w-[calc((100vw_-_var(--breakpoint-lg))_/_2)]",
+          rightNavClassName,
+          "bg-gradient-to-l from-white to-transparent"
         )}
       >
         <button
           onClick={() => handleClick(1)}
           className={cn(
-            "size-10 z-10 hover:scale-95 hover:bg-white/60 transition-all duration-300 active:scale-90 border flex items-center justify-center border-transparent md:border-slate-200/20 rounded-full bg-white/40 backdrop-blur-sm pointer-events-auto",
+            "size-10 z-12 shadow-lg hover:scale-95 bg-white/80 hover:bg-white transition-all duration-300 active:scale-90 flex items-center justify-center md:border-slate-200/20 rounded-full pointer-events-auto",
             !arrows.right && "opacity-0 pointer-events-none"
           )}
         >

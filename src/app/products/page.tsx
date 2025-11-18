@@ -30,7 +30,7 @@ export const page = () => {
   return (
     <>
       <Hero
-        title="Powerful Technology built on a global community of real XXX"
+        title="Powerful Technology built on a global community of real humans"
         description="Effortlessly engage any target audience and XXX brand growth at speed, scale, and a fraction of the cost"
         image={<HeroImage />}
       />
