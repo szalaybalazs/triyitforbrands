@@ -11,7 +11,7 @@ export const Pilot = () => {
             <div className="flex flex-col items-start justify-start">
               <PilotBadge className="h-56 md:h-64" />
 
-              <EmailButton className="mt-8" href="/contact" />
+              <EmailButton className="mt-8" />
             </div>
             <div className="hidden md:block">
               <Image
