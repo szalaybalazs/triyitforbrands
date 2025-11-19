@@ -42,7 +42,7 @@ const Section: FunctionComponent<iSectionProps> = ({
           <h2 className="text-2xl md:text-5xl 2xl:text-6xl font-bold text-navy mt-2 text-center md:text-left">
             {title}
           </h2>
-          <p className="text-navy font-medium mt-2 text-center md:text-left">
+          <p className="text-navy font-medium mt-4 text-center md:text-left">
             {description}
           </p>
           {cta}

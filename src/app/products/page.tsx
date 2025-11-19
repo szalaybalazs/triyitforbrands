@@ -7,6 +7,7 @@ import {
   ValidateNow,
 } from "../components/icons";
 import DemoBanner from "../DemoBanner";
+import DemoButton from "../DemoButton";
 import { Features } from "../Features";
 import Hero from "../Hero";
 import Resources from "../Resources";
@@ -52,6 +53,13 @@ export const page = () => {
             className="w-full h-full object-contain ml-auto md:max-w-[calc(35vw)]"
           />
         }
+        cta={
+          <DemoButton
+            className="mt-8"
+            label="Explore Sample Smart"
+            href="/services/sample-smart"
+          />
+        }
       />
       <Section
         title="Brand Tracker 360"
@@ -68,6 +76,13 @@ export const page = () => {
             width={1000}
             height={1000}
             className="w-full h-full object-contain mr-auto  md:max-w-[calc(35vw)]"
+          />
+        }
+        cta={
+          <DemoButton
+            className="mt-8"
+            label="Explore Brand Tracker 360"
+            href="/services/brand-tracker-360"
           />
         }
       />
@@ -89,6 +104,13 @@ export const page = () => {
         }
         description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
         reverse
+        cta={
+          <DemoButton
+            className="mt-8"
+            label="Explore Validate Now"
+            href="/services/validate-now"
+          />
+        }
       />
       <Section
         title="Home Hub"
@@ -107,6 +129,13 @@ export const page = () => {
           />
         }
         description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
+        cta={
+          <DemoButton
+            className="mt-8"
+            label="Explore Home Hub"
+            href="/services/home-hub"
+          />
+        }
       />
       <div className="h-32"></div>
       <Features />

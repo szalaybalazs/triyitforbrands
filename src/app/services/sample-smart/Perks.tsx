@@ -62,7 +62,7 @@ const Perks: FunctionComponent<iHeroProps> = ({}) => {
           <h2 className="text-2xl md:text-4xl 2xl:text-5xl font-bold text-navy mt-2 text-center">
             Why brands choose Performance Sampling
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gap-y-8 w-full mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 gap-y-8 w-full mt-8">
             {perks.map((perk) => (
               <div key={perk.title} className="flex flex-col items-center">
                 <Image

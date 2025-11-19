@@ -20,11 +20,7 @@ export const Services = () => {
       <div className="flex flex-col">
         <Features />
         <div className="flex justify-center mt-8">
-          <DemoButton
-            className="mt-0"
-            label="Explore Our Platform"
-            href="/products"
-          />
+          <DemoButton className="mt-0" label="Our Platform" href="/products" />
         </div>
       </div>
     </>

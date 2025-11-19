@@ -6,8 +6,8 @@ export const TestimonialBlock = () => {
     <div className="px-6 overflow-hidden bg-slate-50">
       <div className="w-full h-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative">
         <div className="flex flex-col items-center gap-2 w-full flex-1 text-center h-full justify-center">
-          <div className="grid grid-cols-2">
-            <div>
+          <div className="grid md:grid-cols-2">
+            <div className="hidden md:block">
               <Image
                 src="https://placehold.co/1000x1000?text=Image"
                 alt="Amelia"
