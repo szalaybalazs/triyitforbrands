@@ -1,7 +1,6 @@
 import AdTrafficProvider from "@/app/components/AdTrafficProvider";
 import type { Metadata } from "next";
 import { Bebas_Neue, Poppins } from "next/font/google";
-import DemoPopup from "./DemoPopup";
 import Footer from "./Footer";
 import "./globals.css";
 import Header from "./Header";
@@ -43,7 +42,7 @@ export default function RootLayout({
           <div id="overlay" />
           <Header />
           {children}
-          <DemoPopup />
+
           <Footer />
         </AdTrafficProvider>
       </body>

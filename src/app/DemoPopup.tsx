@@ -5,9 +5,11 @@ import { FunctionComponent, useEffect, useState } from "react";
 import DemoButton from "./DemoButton";
 import { cn } from "./cn";
 
-interface iDemoPopupProps {}
+interface iDemoPopupProps {
+  label?: string;
+}
 
-const DemoPopup: FunctionComponent<iDemoPopupProps> = () => {
+const DemoPopup: FunctionComponent<iDemoPopupProps> = ({ label }) => {
   const [isVisible, setIsVisible] = useState(false);
   const _handleScroll = () => {
     if (sessionStorage.getItem("demoPopupClosed")) return;
@@ -33,7 +35,7 @@ const DemoPopup: FunctionComponent<iDemoPopupProps> = () => {
     >
       <div className="bg-white rounded-full p-5 pl-8 gap-4 shadow-2xl/15 flex items-center relative">
         <h2 className="text-lg font-bold text-navy">
-          Ready to get started with Triyit?
+          {label || "Ready to get started with Triyit?"}
         </h2>
         <DemoButton className="text-sm px-4 py-2" label="Schedule a Demo" />
         <button

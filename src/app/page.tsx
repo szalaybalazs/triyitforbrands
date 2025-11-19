@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Brands from "./Brands";
 import DemoBanner from "./DemoBanner";
+import DemoPopup from "./DemoPopup";
 import Globe from "./Globe";
 import Hero from "./Hero";
 import HeroImage from "./HeroImage";
@@ -64,6 +65,7 @@ export default function Home() {
       <div className="h-16"></div>
       <Resources />
       <DemoBanner />
+      <DemoPopup />
     </>
   );
 }

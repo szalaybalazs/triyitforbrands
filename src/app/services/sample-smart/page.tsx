@@ -1,4 +1,5 @@
 import Brands from "@/app/Brands";
+import DemoPopup from "@/app/DemoPopup";
 import Faq from "@/app/Faq";
 import Resources from "@/app/Resources";
 import Section from "@/app/Section";
@@ -9,6 +10,7 @@ import { Bars } from "./Bars";
 import Hero from "./Hero";
 import { Objectives } from "./Objectives";
 import Perks from "./Perks";
+import { Pilot } from "./Pilot";
 import { ProfileList } from "./ProfileList";
 import Solutions from "./Solutions";
 import { TestimonialBlock } from "./TestimonialBlock";
@@ -133,6 +135,8 @@ const page: FunctionComponent<ipageProps> = () => {
       <div className="h-32"></div>
       <Perks />
       <div className="h-32"></div>
+      <Pilot />
+      <div className="h-32"></div>
       <Faq
         title="FAQ"
         subtitle="Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit quis, fugiat ullam, dolores repudiandae saepe amet ducimus inventore in at dolor perferendis, enim voluptatem?"
@@ -160,6 +164,7 @@ const page: FunctionComponent<ipageProps> = () => {
         ]}
       />
       <Resources />
+      <DemoPopup label="25% OFF Pilot Trial" />
     </>
   );
 };

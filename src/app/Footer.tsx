@@ -8,7 +8,7 @@ import solutions from "./solutions.json";
 
 interface iFooterProps {}
 
-const Footer: FunctionComponent<iFooterProps> = () => {
+const Footer: FunctionComponent<iFooterProps> = ({}) => {
   // const canvasRef = useGradient();
   return (
     <>

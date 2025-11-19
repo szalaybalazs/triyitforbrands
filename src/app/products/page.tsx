@@ -1,15 +1,14 @@
 import { Metadata } from "next";
 import Image from "next/image";
-import {
-  BrandTracker,
-  Ihut,
-  SampleSmart,
-  ValidateNow,
-} from "../components/icons";
 import DemoBanner from "../DemoBanner";
 import DemoButton from "../DemoButton";
+import DemoPopup from "../DemoPopup";
 import { Features } from "../Features";
 import Hero from "../Hero";
+import BrandTracker from "../logos/BrandTracker";
+import Ihut from "../logos/Ihut";
+import SampleSmart from "../logos/SampleSmart";
+import ValidateNow from "../logos/ValidateNow";
 import Resources from "../Resources";
 import Section from "../Section";
 import Solutions from "../Solutions";
@@ -37,9 +36,10 @@ export const page = () => {
       />
       <Section
         title="Sample Smart"
+        badge="Physical Engagement"
         subtitle={
           <span className="flex items-center gap-2">
-            <SampleSmart /> Performance Sampling
+            <SampleSmart />
           </span>
         }
         description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
@@ -62,10 +62,11 @@ export const page = () => {
         }
       />
       <Section
+        badge="Digital Engagement"
         title="Brand Tracker 360"
         subtitle={
           <span className="flex items-center gap-2">
-            <BrandTracker /> Brand Tracker 360
+            <BrandTracker />
           </span>
         }
         description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
@@ -88,9 +89,10 @@ export const page = () => {
       />
       <Section
         title="Validate Now"
+        badge="Digital Engagement"
         subtitle={
           <span className="flex items-center gap-2">
-            <ValidateNow /> Validate Now
+            <ValidateNow />
           </span>
         }
         image={
@@ -114,9 +116,10 @@ export const page = () => {
       />
       <Section
         title="Home Hub"
+        badge="Physical Engagement"
         subtitle={
           <span className="flex items-center gap-2">
-            <Ihut /> Home Hub
+            <Ihut />
           </span>
         }
         image={
@@ -147,6 +150,7 @@ export const page = () => {
       <DemoBanner />
       <div className="h-32"></div>
       <Resources />
+      <DemoPopup />
     </>
   );
 };

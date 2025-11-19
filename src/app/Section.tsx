@@ -3,6 +3,7 @@ import { FunctionComponent } from "react";
 import { cn } from "./cn";
 
 interface iSectionProps {
+  badge?: string;
   subtitle?: React.ReactNode | string;
   title: string;
   description: string;
@@ -12,6 +13,7 @@ interface iSectionProps {
 }
 
 const Section: FunctionComponent<iSectionProps> = ({
+  badge,
   title,
   description,
   subtitle,
@@ -42,6 +44,11 @@ const Section: FunctionComponent<iSectionProps> = ({
           <h2 className="text-2xl md:text-5xl 2xl:text-6xl font-bold text-navy mt-2 text-center md:text-left">
             {title}
           </h2>
+          {badge && (
+            <span className="text-xs xl:text-sm 2xl:text-lg font-semibold text-white bg-slate-700 px-4 py-1.5 rounded-full mt-4">
+              {badge}
+            </span>
+          )}
           <p className="text-navy font-medium mt-4 text-center md:text-left">
             {description}
           </p>
