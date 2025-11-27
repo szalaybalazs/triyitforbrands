@@ -15,25 +15,25 @@ const features: Record<
       "Sample Smart is a platform that allows you to sample products to your target audience.",
     cards: [
       {
-        title: "Smart Audience Matching",
+        title: "Hyper-Targetting with ZERO waste",
         description:
           "AI-powered targeting matches your products with consumers most likely to convert to long-term customers",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Digital Integration",
+        title: "Stackable strategic objectives for max ROI",
         description:
           "Seamlessly connect physical sampling with digital touchpoints for enhanced consumer engagement",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Sustainability Focus",
+        title: "Deeply engaging educational brand experiences",
         description:
           "Minimize waste with precise distribution and eco-friendly sampling solutions",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Compliance Management",
+        title: "360° Reporting and Guaranteed Results",
         description:
           "Ensure regulatory compliance and quality control throughout the sampling journey",
         image: "https://placehold.co/1000x1000?text=Icon",
