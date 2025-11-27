@@ -75,25 +75,25 @@ const features: Record<
       "Validate Now is a platform that allows you to validate your product.",
     cards: [
       {
-        title: "Real-World Product Validation",
+        title: "Reach any audience - ask them anything",
         description:
           "Send your product to hundreds of consumers to interact with your products in real environments.",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Instant Insights",
+        title: "More respondents for a fraction of the cost",
         description:
           "Quickly collect survey and feedback data from your target audience for innovation, launch, or claim tests.",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Actionable Consumer Feedback",
+        title: "Interactive reports with custom filters",
         description:
           "Uncover concrete ways to improve and optimize your product, messaging, and go-to-market approach.",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Results in Days",
+        title: "Simple, fast setup with 360° support",
         description:
           "Launch tests in days, see dashboards, UGC, and always own your results.",
         image: "https://placehold.co/1000x1000?text=Icon",
