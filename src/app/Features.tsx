@@ -33,7 +33,7 @@ const features: Record<
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "360° Reporting and Guaranteed Results",
+        title: "360° Reporting and guaranteed Results",
         description:
           "Ensure regulatory compliance and quality control throughout the sampling journey",
         image: "https://placehold.co/1000x1000?text=Icon",
@@ -45,25 +45,25 @@ const features: Record<
       "Brand Tracker 360 is a platform that allows you to track your brand's performance.",
     cards: [
       {
-        title: "Full-Funnel Brand Tracking",
+        title: "Full-funnel brand tracking",
         description:
           "Gain a 360° view of brand equity, sales, NPS, campaign effectiveness, and more through always-on analytics.",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Rapid Launch & Results",
+        title: "Advanced analysis with interactive filters",
         description:
           "Dip in and out of tracking, launch in under 48 hours, with detailed dashboards and actionable insights.",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "360° Audience Access",
+        title: "Bigger sample sizes and lower costs",
         description:
           "Survey and segment any UK population using proprietary active panel and digital audience data.",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "All-in-One Dashboard",
+        title: "Specialist support for more actionable insight",
         description:
           "See all of your brand health and sales metrics in a centralized, easy-to-use dashboard.",
         image: "https://placehold.co/1000x1000?text=Icon",
@@ -208,10 +208,10 @@ export const Features = () => {
                     />
                   </div>
                   <div className="flex-[2] p-4 pt-0">
-                    <div className="md:text-lg font-semibold text-navy">
+                    <div className="md:text-lg font-semibold text-navy text-center">
                       {feature.title}
                     </div>
-                    <div className="text-xs md:text-sm text-slate-500 font-medium mt-0.5 sm:mt-2">
+                    <div className="text-xs md:text-sm text-slate-500 text-center font-medium mt-0.5 sm:mt-2">
                       {feature.description}
                     </div>
                   </div>

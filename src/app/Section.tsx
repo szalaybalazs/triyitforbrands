@@ -49,7 +49,8 @@ const Section: FunctionComponent<iSectionProps> = ({
               className={cn(
                 "text-xs xl:text-sm 2xl:text-lg font-semibold text-white bg-slate-700 px-4 py-1.5 rounded-full mt-4",
 
-                !!cta && "bg-white border border-slate-300 text-navy"
+                !!cta &&
+                  "bg-white border border-slate-300 bg-slate-50 text-navy"
               )}
             >
               {badge}
