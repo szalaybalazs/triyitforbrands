@@ -105,25 +105,25 @@ const features: Record<
       "Home Hub is a platform that allows you to connect with your target audience.",
     cards: [
       {
-        title: "The UK's Product Discovery Hub",
+        title: "Test any product with any target audience",
         description:
           "Connect directly with millions of engaged, curious UK consumers on their product discovery journey.",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Digital Sampling & Commerce",
+        title: "Benchmark competitors and fuel NPD success",
         description:
           "Drive conversion, lead generation, and feedback collection through integrated digital experiences.",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Campaign Flexibility",
+        title: "Robust data from more testers and less budget",
         description:
           "Flexible campaign formats: from instant wins and paid leads to D2C shops and rewarding UGC and reviews.",
         image: "https://placehold.co/1000x1000?text=Icon",
       },
       {
-        title: "Plug & Play Integrations",
+        title: "Plug & Play - full service set up & execution",
         description:
           "Easily integrate your brand, products, and objectives into the Home Hub ecosystem.",
         image: "https://placehold.co/1000x1000?text=Icon",
