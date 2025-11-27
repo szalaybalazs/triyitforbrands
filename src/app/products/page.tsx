@@ -11,6 +11,7 @@ import SampleSmart from "../logos/SampleSmart";
 import ValidateNow from "../logos/ValidateNow";
 import Resources from "../Resources";
 import Section from "../Section";
+import Segments from "../Segments";
 import Solutions from "../Solutions";
 import Testimonials from "../Testimonials";
 import { HeroImage } from "./HeroImage";
@@ -34,6 +35,7 @@ export const page = () => {
         description="Effortlessly engage any target audience and XXX brand growth at speed, scale, and a fraction of the cost"
         image={<HeroImage />}
       />
+      <Segments />
       <Section
         title="Sample Smart"
         badge="Physical Engagement"
