@@ -4,10 +4,10 @@ import { ChevronLeft, ChevronRight, X } from "@mynaui/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FunctionComponent, useEffect, useMemo, useState } from "react";
+import { type FunctionComponent, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { iArticle } from ".";
 import { cn } from "../cn";
+import type { iArticle } from ".";
 import { getContentMap } from "./Dropdown";
 
 const getDocument = () => {
@@ -61,13 +61,13 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
         "fixed left-0 top-0 right-0 bottom-0 w-full h-full bg-white z-50 lg:hidden transition-all duration-320",
         visible
           ? "visible opacity-100 pointer-events-auto"
-          : "invisible opacity-0 pointer-events-none"
+          : "invisible opacity-0 pointer-events-none",
       )}
     >
       <div
         className={cn(
           "flex items-center justify-between px-6 pr-3 py-3 h-16 bg-brand text-white border-b border-slate-200/70",
-          page && "pl-4"
+          page && "pl-4",
         )}
       >
         {page ? (
@@ -100,10 +100,10 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
             "flex absolute top-0 left-0 w-full flex-col transition-all duration-320",
             page
               ? "-translate-x-12 opacity-0 invisible pointer-events-none"
-              : "visible opacity-100"
+              : "visible opacity-100",
           )}
         >
-          <OverlayItem onClick={_handleSelect("services")} label="Services" />
+          <OverlayItem onClick={_handleSelect("services")} label="Services2" />
           <OverlayItem onClick={_handleSelect("solutions")} label="Solutions" />
           <OverlayItem onClick={_handleSelect("company")} label="Company" />
           <OverlayItem onClick={_handleSelect("resources")} label="Resources" />
@@ -117,7 +117,7 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
                 "absolute top-0 left-0 w-full flex-col p-1 rounded bg-white transition-all duration-320 max-h-[calc(100vh_-_64px)] overflow-x-hidden overflow-y-auto pb-24",
                 page !== key
                   ? "translate-x-12 opacity-0 invisible pointer-events-none"
-                  : "opacity-100 visible"
+                  : "opacity-100 visible",
               )}
             >
               {value}
@@ -133,7 +133,7 @@ const Overlay: FunctionComponent<iOverlayProps> = ({ latestArticle }) => {
         <ChevronRight className="size-6 stroke-2" />
       </Link>
     </div>,
-    el
+    el,
   );
 };
 

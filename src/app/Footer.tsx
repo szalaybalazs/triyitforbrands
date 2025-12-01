@@ -3,10 +3,10 @@
 import { EnvelopeSolid, MapSolid, MobileSolid } from "@mynaui/icons-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FunctionComponent } from "react";
+import type { FunctionComponent } from "react";
 import solutions from "./solutions.json";
 
-interface iFooterProps {}
+type iFooterProps = {};
 
 const Footer: FunctionComponent<iFooterProps> = ({}) => {
   // const canvasRef = useGradient();
@@ -25,14 +25,14 @@ const Footer: FunctionComponent<iFooterProps> = ({}) => {
           </div>
           <div className="gap-4 grid grid-cols-2 md:grid-cols-3 gap-y-8 lg:flex mt-8">
             <div className="flex-1 text-sm">
-              <strong className="font-semibold">Services</strong>
+              <strong className="font-semibold">Platform</strong>
               <ul className="flex flex-col gap-1 mt-4">
                 <li>
                   <Link
                     className="hover:underline opacity-90 hover:opacity-100"
                     href="/services/sample-smart"
                   >
-                    Sample Smart
+                    Performance Sampling
                   </Link>
                 </li>
                 <li>
@@ -40,7 +40,7 @@ const Footer: FunctionComponent<iFooterProps> = ({}) => {
                     className="hover:underline opacity-90 hover:opacity-100"
                     href="/services/home-hub"
                   >
-                    Home Hub
+                    IHUT / Product Testing
                   </Link>
                 </li>
                 <li>
@@ -48,7 +48,7 @@ const Footer: FunctionComponent<iFooterProps> = ({}) => {
                     className="hover:underline opacity-90 hover:opacity-100"
                     href="/services/brand-tracker-360"
                   >
-                    Brand Tracker 360
+                    Brand Health Reporting
                   </Link>
                 </li>
                 <li>
@@ -56,7 +56,7 @@ const Footer: FunctionComponent<iFooterProps> = ({}) => {
                     className="hover:underline opacity-90 hover:opacity-100"
                     href="/services/validate-now"
                   >
-                    Validate Now
+                    Bespoke Research
                   </Link>
                 </li>
               </ul>
@@ -152,6 +152,7 @@ const Footer: FunctionComponent<iFooterProps> = ({}) => {
                     className="hover:underline opacity-90 hover:opacity-100 whitespace-nowrap flex items-start gap-1.5"
                     href="https://maps.app.goo.gl/WhW2s6ZDRTdJRUpg8"
                     target="_blank"
+                    rel="noopener"
                   >
                     <MapSolid className="size-4 mt-0.5" />
                     Studio 3/1, 84 Miller Street,
@@ -163,6 +164,7 @@ const Footer: FunctionComponent<iFooterProps> = ({}) => {
                     className="hover:underline opacity-90 hover:opacity-100 whitespace-nowrap flex items-start gap-1.5"
                     href="https://maps.app.goo.gl/5vVENx5K25yK8uVN7"
                     target="_blank"
+                    rel="noopener"
                   >
                     <MapSolid className="size-4 mt-0.5" />
                     Scotland House, 58 <br />

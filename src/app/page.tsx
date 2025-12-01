@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Brands from "./Brands";
 import DemoBanner from "./DemoBanner";
 import DemoPopup from "./DemoPopup";

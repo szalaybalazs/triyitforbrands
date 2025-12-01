@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { FunctionComponent } from "react";
+import type { FunctionComponent } from "react";
 import { cn } from "./cn";
 
 interface iSectionProps {
   badge?: string;
+  badgeInSubtitleLine?: boolean;
   subtitle?: React.ReactNode | string;
-  title: string;
+  title: React.ReactNode | string;
   description: string;
   image: React.ReactNode | string;
   reverse?: boolean;
@@ -14,6 +15,7 @@ interface iSectionProps {
 
 const Section: FunctionComponent<iSectionProps> = ({
   badge,
+  badgeInSubtitleLine,
   title,
   description,
   subtitle,
@@ -26,7 +28,7 @@ const Section: FunctionComponent<iSectionProps> = ({
       {/* <div className="grid grid-cols-2 mx-auto px-6 mt-16 mb-8"> */}
       <div
         className={cn(
-          "w-full h-full flex flex-col-reverse md:grid md:grid-cols-2 min-h-[50vh] gap-8"
+          "w-full h-full flex flex-col-reverse md:grid md:grid-cols-2 min-h-[50vh] gap-8",
         )}
       >
         <div
@@ -35,22 +37,38 @@ const Section: FunctionComponent<iSectionProps> = ({
 
             reverse
               ? "2xl:pr-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:pr-[calc((100vw_-_var(--breakpoint-lg))_/_2)]"
-              : "2xl:pl-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:pl-[calc((100vw_-_var(--breakpoint-lg))_/_2)]"
+              : "2xl:pl-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:pl-[calc((100vw_-_var(--breakpoint-lg))_/_2)]",
           )}
         >
-          <span className="text-sm md:text-md font-semibold text-brand text-center">
-            {subtitle}
-          </span>
-          <h2 className="text-2xl md:text-5xl 2xl:text-6xl font-bold text-navy mt-2 text-center md:text-left">
+          <div className="flex w-full gap-4">
+            <span className="text-sm md:text-md font-semibold text-brand text-center">
+              {subtitle}
+            </span>
+            {badge && badgeInSubtitleLine && (
+              <div className="flex justify-center items-center">
+                <span
+                  className={cn(
+                    "text-xs xl:text-sm 2xl:text-lg font-semibold text-white bg-slate-700 px-4 py-1.5 rounded-full",
+
+                    !!cta &&
+                      "bg-white border border-slate-300 bg-slate-50 text-navy",
+                  )}
+                >
+                  {badge}
+                </span>
+              </div>
+            )}
+          </div>
+          <h2 className="text-2xl md:text-4xl 2xl:text-5xl font-bold text-navy mt-2 text-center md:text-left">
             {title}
           </h2>
-          {badge && (
+          {badge && !badgeInSubtitleLine && (
             <span
               className={cn(
                 "text-xs xl:text-sm 2xl:text-lg font-semibold text-white bg-slate-700 px-4 py-1.5 rounded-full mt-4",
 
                 !!cta &&
-                  "bg-white border border-slate-300 bg-slate-50 text-navy"
+                  "bg-white border border-slate-300 bg-slate-50 text-navy",
               )}
             >
               {badge}
@@ -64,7 +82,7 @@ const Section: FunctionComponent<iSectionProps> = ({
         <div
           className={cn(
             reverse && "md:order-first h-150 max-w-screen overflow-hidden",
-            "col-span-1"
+            "col-span-1",
           )}
         >
           {typeof image === "string" ? (

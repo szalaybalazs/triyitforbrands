@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { FunctionComponent } from "react";
+import type { FunctionComponent } from "react";
 import EmailButton from "./EmailButton";
 import { useGradient } from "./hooks/useCanvas";
 
-interface iDemoBannerProps {}
+type iDemoBannerProps = {};
 
 const DemoBanner: FunctionComponent<iDemoBannerProps> = () => {
   const canvasRef = useGradient();
@@ -30,7 +30,7 @@ const DemoBanner: FunctionComponent<iDemoBannerProps> = () => {
           </div>
           <div className="flex-1 col-span-3">
             <h3 className="text-lg md:text-2xl lg:text-4xl font-[550]">
-              Ready for your brand to grow?
+              Ready to engage your target audience?
             </h3>
             <p className="text-sm opacity-80 font-medium mt-2">
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis

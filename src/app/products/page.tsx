@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import DemoBanner from "../DemoBanner";
 import DemoButton from "../DemoButton";
@@ -37,14 +37,15 @@ export const page = () => {
       />
       <Segments />
       <Section
-        title="Sample Smart"
+        title="Performance Sampling"
         badge="Physical Engagement"
+        badgeInSubtitleLine
         subtitle={
           <span className="flex items-center gap-2">
-            <SampleSmart />
+            <SampleSmart className="h-12" />
           </span>
         }
-        description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
+        description="lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing "
         reverse
         image={
           <Image
@@ -65,13 +66,14 @@ export const page = () => {
       />
       <Section
         badge="Digital Engagement"
+        badgeInSubtitleLine
         title="Brand Tracker 360"
         subtitle={
           <span className="flex items-center gap-2">
-            <BrandTracker />
+            <BrandTracker className="h-12" />
           </span>
         }
-        description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
+        description="lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing "
         image={
           <Image
             src="/assets/products/brandtracker.png"
@@ -92,9 +94,10 @@ export const page = () => {
       <Section
         title="Validate Now"
         badge="Digital Engagement"
+        badgeInSubtitleLine
         subtitle={
           <span className="flex items-center gap-2">
-            <ValidateNow />
+            <ValidateNow className="h-12" />
           </span>
         }
         image={
@@ -106,7 +109,7 @@ export const page = () => {
             className="w-full h-full object-contain ml-auto  md:max-w-[calc(35vw)]"
           />
         }
-        description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
+        description="lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing "
         reverse
         cta={
           <DemoButton
@@ -119,9 +122,10 @@ export const page = () => {
       <Section
         title="Home Hub"
         badge="Physical Engagement"
+        badgeInSubtitleLine
         subtitle={
           <span className="flex items-center gap-2">
-            <Ihut />
+            <Ihut className="h-12" />
           </span>
         }
         image={
@@ -133,7 +137,7 @@ export const page = () => {
             className="w-full h-full object-contain mr-auto  md:max-w-[calc(35vw)]"
           />
         }
-        description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
+        description="lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing "
         cta={
           <DemoButton
             className="mt-8"

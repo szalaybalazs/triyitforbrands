@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { FunctionComponent, useEffect, useRef, useState } from "react";
+import { type FunctionComponent, useEffect, useRef, useState } from "react";
 import { cn } from "./cn";
 
-interface iSegmentsProps {}
+type iSegmentsProps = {};
 
 const Segment: FunctionComponent<{
   title: string;
@@ -51,7 +51,7 @@ const segments = [
     image: "https://placehold.co/420x360/9333EA/FFFFFF?text=Segment+2",
   },
   {
-    title: "Turn insights into action with the Triyit Portal",
+    title: "Select your campaign objectives",
     subtitle: "Step 3",
     description:
       "Your real time data hub is designed for one thing, results. The Triyit Portal transforms complex data into clear, actionable insights, helping you make faster, smarter decisions. ",
@@ -98,7 +98,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
           {segments.map((segment, index) => (
             <div
               key={segment.title}
-              // @ts-ignore
+              // @ts-expect-error
               ref={(el) => (segmentRefs.current[index] = el)}
             >
               <Segment {...segment} />
@@ -113,7 +113,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               alt="segments"
               className={cn(
                 "absolute pointer-events-none transition-all h-full w-full",
-                index <= currentSegment ? "opacity-100" : "opacity-0"
+                index <= currentSegment ? "opacity-100" : "opacity-0",
               )}
               width={1000}
               height={1000}

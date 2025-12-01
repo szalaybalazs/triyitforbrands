@@ -13,11 +13,44 @@
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy: #1f1a3d;
+
   --color-brand: #eea562;
+  --color-brand-200: #f5cda7;
+  --color-brand-300: #f3bf90;
+  --color-brand-400: #f0b279;
+  --color-brand-500: #eea562;
+  --color-brand-600: #eb984b;
+  --color-brand-700: #e98b34;
+  --color-brand-800: #e77d1d;
+  --color-brand-900: #e26587;
+
+  --color-navy: #1f1a3d;
+  --color-navy-50: #4c4096;
+  --color-navy-100: #433884;
+  --color-navy-200: #3a3173;
+  --color-navy-300: #312961;
+  --color-navy-400: #28224f;
+  --color-navy-500: #1f1a3d;
+  --color-navy-600: #16122b;
+  --color-navy-700: #0d0b19;
+  --color-navy-800: #040307;
+
+  /* Coral Palette */
+  --color-coral-100: #f68ca2;
+  --color-coral-200: #f4748f;
+  --color-coral-300: #f35c7c;
+  --color-coral-400: #f14569;
+  --color-coral-500: #ef2d56;
+  --color-coral-600: #ed1543;
+  --color-coral-700: #d8103b;
+  --color-coral-800: #c10f34;
+  --color-coral-900: #a90d2e;
+
+  /* Misc Colors */
   --color-pink: #e26587;
   --color-triyit: #ff7700;
 
+  /* --- Fonts --- */
   --font-sans: "Poppins", sans-serif;
   --font-mono: var(--font-poppins);
 }
@@ -65,11 +98,8 @@ body {
 
 .bg-mesh {
   background-color: #eea562;
-  background-image: radial-gradient(
-      at 40% 20%,
-      hsla(34, 100%, 74%, 1) 0px,
-      transparent 50%
-    ),
+  background-image:
+    radial-gradient(at 40% 20%, hsla(34, 100%, 74%, 1) 0px, transparent 50%),
     radial-gradient(at 79% 0%, #f4ab67 0px, transparent 50%),
     radial-gradient(at 0% 50%, #eea562 0px, transparent 50%),
     radial-gradient(at 80% 50%, #db8b40 0px, transparent 50%),
@@ -135,11 +165,17 @@ body {
 
 .cta-button {
   border: 1px solid #f5c9a1;
-  box-shadow: inset 1px 4px 4px 0 #e3b78f33, inset 1px 3px 4px 0 #ffc99666,
-    inset 1px 2px 4px 0 #ffc83c33, inset 1px -3px 4px 0 #ff923f77,
-    0px 1px 8px -2px #ffac3022, 0px 1px 4px -2px #16110533;
+  box-shadow:
+    inset 1px 4px 4px 0 #e3b78f33,
+    inset 1px 3px 4px 0 #ffc99666,
+    inset 1px 2px 4px 0 #ffc83c33,
+    inset 1px -3px 4px 0 #ff923f77,
+    0px 1px 8px -2px #ffac3022,
+    0px 1px 4px -2px #16110533;
 
-  text-shadow: 0px 1px 8px -2px #ffac3072, 0px 1px 4px -2px #16110533;
+  text-shadow:
+    0px 1px 8px -2px #ffac3072,
+    0px 1px 4px -2px #16110533;
 }
 
 .animate-progress-bar {
@@ -186,7 +222,6 @@ body {
 .appear {
   animation: appear 1.2s ease-out forwards;
 }
-
 
 @keyframes slide-up {
   0% {

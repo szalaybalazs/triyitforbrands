@@ -1,9 +1,9 @@
 "use client";
 
 import { X } from "@mynaui/icons-react";
-import { FunctionComponent, useEffect, useState } from "react";
-import DemoButton from "./DemoButton";
+import { type FunctionComponent, useEffect, useState } from "react";
 import { cn } from "./cn";
+import DemoButton from "./DemoButton";
 
 interface iDemoPopupProps {
   label?: string;
@@ -30,7 +30,9 @@ const DemoPopup: FunctionComponent<iDemoPopupProps> = ({ label }) => {
     <div
       className={cn(
         "fixed bottom-4 right-4 left-4 flex justify-center z-20 transition-all duration-500",
-        isVisible ? "opacity-100 visible" : "opacity-0 invisible translate-y-32"
+        isVisible
+          ? "opacity-100 visible"
+          : "opacity-0 invisible translate-y-32",
       )}
     >
       <div className="bg-white rounded-full p-5 pl-8 gap-4 shadow-2xl/15 flex items-center relative">

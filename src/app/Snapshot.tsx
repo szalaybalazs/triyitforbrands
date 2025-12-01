@@ -2,7 +2,8 @@
 import { ChevronLeft, ChevronRight } from "@mynaui/icons-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FunctionComponent, useState } from "react";
+import { type FunctionComponent, useState } from "react";
+import SampleSmart from "@/app/logos/SampleSmart";
 import { cn } from "./cn";
 
 interface iSnapshot {
@@ -23,8 +24,8 @@ const snapshots: iSnapshot[] = [
     brand: "Sapling",
     brandLogo: "/assets/casestudy/sapling.png",
     productLogo: "/assets/casestudy/Sapling_Product.png",
-    title: "Sample Smart",
-    subtitle: "10,000+ Samples Delivered",
+    title: "Performance Sampling",
+    subtitle: "10,000 hyper-targeted samples",
     highlights: [
       {
         banner: "/assets/casestudy/Sapling_DataQuestions.png",
@@ -53,8 +54,8 @@ const snapshots: iSnapshot[] = [
     brand: "VITAL",
     brandLogo: "/assets/casestudy/vital.png",
     productLogo: "/assets/casestudy/Vital_Product.png",
-    title: "Sample Smaprt",
-    subtitle: "2,500+ Samples Delivered",
+    title: "Performance Sampling",
+    subtitle: "2,500 hyper-targeted samples",
     highlights: [
       {
         banner: "/assets/casestudy/Vital_DataInsights.png",
@@ -80,7 +81,7 @@ const snapshots: iSnapshot[] = [
     ],
   },
 ];
-interface iSnapshotProps {}
+type iSnapshotProps = {};
 
 const Snapshot: FunctionComponent<iSnapshotProps> = () => {
   const [index, setIndex] = useState(0);
@@ -115,6 +116,9 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
           </div>
 
           <div className="flex flex-col gap-2 flex-[3]">
+            <span className="flex items-center justify-center md:justify-start h-20">
+              <SampleSmart />
+            </span>
             <span className="text-sm font-semibold text-brand">
               {snapshot.brand}
             </span>
@@ -172,7 +176,7 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
                   <div
                     className={cn(
                       "size-2 rounded-full bg-slate-400",
-                      index === i ? "bg-brand" : "bg-slate-400"
+                      index === i ? "bg-brand" : "bg-slate-400",
                     )}
                   />
                 </div>
@@ -187,10 +191,9 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
           </div>
           <Link
             href="/testimonials"
-            className="text-sm text-navy/70 font-medium hover:underline group flex items-center gap-1"
+            className="text-sm text-navy/70 font-medium underline group flex items-center gap-1"
           >
-            See All Testimonials
-            <ChevronRight className="size-4 stroke-[2.5px] group-hover:translate-x-0.5 transition-all duration-300 text-navy/70" />
+            View more case studies
           </Link>
         </footer>
       </div>

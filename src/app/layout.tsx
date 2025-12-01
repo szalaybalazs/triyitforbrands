@@ -1,6 +1,6 @@
-import AdTrafficProvider from "@/app/components/AdTrafficProvider";
 import type { Metadata } from "next";
 import { Bebas_Neue, Poppins } from "next/font/google";
+import AdTrafficProvider from "@/app/components/AdTrafficProvider";
 import Footer from "./Footer";
 import "./globals.css";
 import Header from "./Header";
@@ -32,8 +32,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  modal,
 }: Readonly<{
   children: React.ReactNode;
+  modal: React.ReactNode;
 }>) {
   return (
     <html lang="en">
@@ -42,7 +44,7 @@ export default function RootLayout({
           <div id="overlay" />
           <Header />
           {children}
-
+          {modal}
           <Footer />
         </AdTrafficProvider>
       </body>

@@ -1,11 +1,11 @@
+import { Check } from "@mynaui/icons-react";
+import Image from "next/image";
+import type { FunctionComponent } from "react";
 import Brands from "@/app/Brands";
 import DemoPopup from "@/app/DemoPopup";
 import Faq from "@/app/Faq";
 import Resources from "@/app/Resources";
 import Section from "@/app/Section";
-import { Check } from "@mynaui/icons-react";
-import Image from "next/image";
-import { FunctionComponent } from "react";
 import { Bars } from "./Bars";
 import Hero from "./Hero";
 import { Objectives } from "./Objectives";
@@ -17,16 +17,22 @@ import { TestimonialBlock } from "./TestimonialBlock";
 import Timeline from "./Timeline";
 import { Types } from "./Types";
 
-interface ipageProps {}
+type iPageProps = {};
 
-const page: FunctionComponent<ipageProps> = () => {
+const page: FunctionComponent<iPageProps> = () => {
   return (
     <>
       <Hero />
       <div className="h-24"></div>
       <Solutions />
       <Section
-        title="Sampling is broken..."
+        title={
+          <>
+            Sampling was broken...
+            <br />
+            So, we fixed it
+          </>
+        }
         description="Reach-focused, volume sampling options are everywhere, and it seems like the right thing to do - until you’re asked to present results and show ROI. Measuring success on the volume of samples sent out, won’t cut it in 2025. Brands want real data, and real results!"
         image={
           <Image
@@ -39,7 +45,7 @@ const page: FunctionComponent<ipageProps> = () => {
         }
       />
       <Section
-        title="Sample Smart"
+        title="Results-focussed sampling with guaranteed results"
         description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
         reverse
         image={

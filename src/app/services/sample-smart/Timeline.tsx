@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FunctionComponent } from "react";
+import type { FunctionComponent } from "react";
 
 const steps = [
   {
@@ -20,7 +20,7 @@ const steps = [
   },
 ];
 
-interface iHeroProps {}
+type iHeroProps = {};
 
 const Timeline: FunctionComponent<iHeroProps> = ({}) => {
   return (
@@ -28,8 +28,7 @@ const Timeline: FunctionComponent<iHeroProps> = ({}) => {
       <div className="w-full h-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative">
         <div className="flex flex-col items-center gap-2 w-full flex-1 text-center h-full justify-center">
           <h2 className="text-2xl md:text-4xl 2xl:text-5xl font-bold text-navy mt-2 text-center max-w-screen-sm mx-auto">
-            Deploy Performance Sampling Performance Sampling in 4 super simple
-            steps
+            Deploy Performance Sampling is 4 super simple steps
           </h2>
           <div className="w-full grid md:grid-cols-4 mt-12">
             {steps.map((step, i) => (

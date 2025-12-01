@@ -1,6 +1,11 @@
 "use client";
 
-import { FunctionComponent, useLayoutEffect, useMemo, useState } from "react";
+import {
+  type FunctionComponent,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from "react";
 
 const brands = [
   "/assets/logos/logo1.png",
@@ -69,7 +74,7 @@ const brands2 = [
   "/assets/logos/logo62.png",
 ];
 
-interface iBrandsProps {}
+type iBrandsProps = {};
 
 const Brands: FunctionComponent<iBrandsProps> = () => {
   const [width, setWidth] = useState(0);
@@ -91,7 +96,7 @@ const Brands: FunctionComponent<iBrandsProps> = () => {
   }, []);
 
   const duration = useMemo(() => {
-    return width * 60;
+    return width * 10;
   }, [width]);
 
   return (
