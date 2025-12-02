@@ -48,25 +48,29 @@ const features: Record<
         title: "Full-funnel brand tracking",
         description:
           "Gain a 360° view of brand equity, sales, NPS, campaign effectiveness, and more through always-on analytics.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image:
+          "/assets/features/brandtracker/Full-Funel-Brand-Tracking-min.png",
       },
       {
         title: "Advanced analysis with interactive filters",
         description:
           "Dip in and out of tracking, launch in under 48 hours, with detailed dashboards and actionable insights.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image:
+          "/assets/features/brandtracker/Advanced-Analysis-Interactive-Filters-min.png",
       },
       {
         title: "Bigger sample sizes and lower costs",
         description:
           "Survey and segment any UK population using proprietary active panel and digital audience data.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image:
+          "/assets/features/brandtracker/Bigger-Sample-Sizes-Lower-Costs-min.png",
       },
       {
         title: "Specialist support for more actionable insight",
         description:
           "See all of your brand health and sales metrics in a centralized, easy-to-use dashboard.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image:
+          "/assets/features/brandtracker/Specialist-Support-Actionable-Insights-min.png",
       },
     ],
   },
@@ -78,25 +82,28 @@ const features: Record<
         title: "Reach any audience - ask them anything",
         description:
           "Send your product to hundreds of consumers to interact with your products in real environments.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image:
+          "/assets/features/validatenow/Reach-Any-Audience-Ask-Anything.png",
       },
       {
         title: "More respondents for a fraction of the cost",
         description:
           "Quickly collect survey and feedback data from your target audience for innovation, launch, or claim tests.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image:
+          "/assets/features/validatenow/More-Respondents-Fraction-Cost-min.png",
       },
       {
         title: "Interactive reports with custom filters",
         description:
           "Uncover concrete ways to improve and optimize your product, messaging, and go-to-market approach.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image:
+          "/assets/features/validatenow/Interactive-Reports-Custom-Filters.png",
       },
       {
         title: "Simple, fast setup with 360° support",
         description:
           "Launch tests in days, see dashboards, UGC, and always own your results.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image: "/assets/features/validatenow/Simple-Fast-Setup-360-Support.png",
       },
     ],
   },
@@ -159,6 +166,7 @@ export const Features = () => {
     }, TOTAL_DURATION / PRODUCTS.length);
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   useEffect(() => {
     _handleNextProduct();
 
@@ -225,6 +233,8 @@ export const Features = () => {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-1 mt-1 px-2">
           {Object.keys(features).map((feature) => (
+            // biome-ignore lint/a11y/noStaticElementInteractions: <explanation>
+            // biome-ignore lint/a11y/useKeyWithClickEvents: <explanation>
             <div
               onClick={() => _handleProductClick(feature)}
               key={feature}
