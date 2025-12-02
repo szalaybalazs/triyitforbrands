@@ -48,52 +48,6 @@ const Globe: FunctionComponent = () => {
   return (
     <div className="max-w-screen-2xl lg:max-w-unset mx-auto px-6 mt-16 pb-6">
       <div className="w-full h-full relative overflow-hidden">
-        {/*todo make this not move - just for testing purposes*/}
-        {/* Make the demo card fixed on the screen and non-interactive so it doesn't move */}
-        <div className="pointer-events-none z-40 w-[240px] md:w-[280px] bg-slate-100 backdrop-blur-sm rounded-2xl shadow-xl p-3 md:p-4">
-          <div className="flex items-center">
-            <div className="flex flex-col">
-              {/* Avatar */}
-              <div className="shrink-0 relative">
-                <div className="size-14 md:size-16 rounded-full overflow-hidden shadow-md">
-                  {/* Using public assets so paths are absolute */}
-                  {/* Select a profile image based on id hash for variety */}
-                  {/** biome-ignore lint/performance/noImgElement: <explanation> */}
-                  <img
-                    src={`/assets/globe/user-profile-circles-for-globe-assets-1.png`}
-                    alt="profile"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* lorem ipsum */}
-                <div className="mt-3 space-y-2 max-w-8">
-                  <p className="text-sm mt-2 text-center">
-                    Lorem ipsum dolor sit amet
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right side: 2x2 icons grid */}
-            <div className="flex-1 grid grid-cols-2 gap-0">
-              {["female", "location", "catowner", "book"].map((icon) => (
-                <div
-                  key={icon}
-                  // className="flex items-center justify-center rounded-full bg-[#e9eef5] size-10 md:size-11 shadow-inner"
-                >
-                  {/** biome-ignore lint/performance/noImgElement: <explanation> */}
-                  <img
-                    src={`/assets/globe/${icon}.svg`}
-                    alt={icon}
-                    className="w-full h-full"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
         <Globe2
           markers={markers}
           onMarkersUpdate={handleMarkersUpdate}
@@ -110,7 +64,43 @@ const Globe: FunctionComponent = () => {
                 transform: "translate(-50%, -50%)",
               }}
             >
-              <p>replace me</p>
+              <div className="z-40 w-[280px] bg-slate-100 backdrop-blur-sm rounded-2xl shadow-xl p-4">
+                <div className="flex">
+                  {/*avatar and lorem ipsum*/}
+                  <div className="flex flex-col w-[120px] items-center pt-3">
+                    <div className="shrink-0 relative">
+                      <div className="size-16 rounded-full overflow-hidden flex items-center">
+                        {/** biome-ignore lint/performance/noImgElement: <explanation> */}
+                        <img
+                          src={`/assets/globe/user-profile-circles-for-globe-assets-1.png`}
+                          alt="profile"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="max-w-16 p-2">
+                        <p className="text-xs mt-2 text-center">Lorem ipsum</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 2x2 icons layout*/}
+                  <div className="flex flex-wrap w-[160px] ">
+                    {["female", "location", "catowner", "book"].map((icon) => (
+                      <div
+                        key={icon}
+                        className="w-1/2 flex items-center justify-center scale-130"
+                      >
+                        {/** biome-ignore lint/performance/noImgElement: <explanation> */}
+                        <img
+                          src={`/assets/globe/${icon}.svg`}
+                          alt={icon}
+                          className="w-full h-full"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           ) : null,
         )}
