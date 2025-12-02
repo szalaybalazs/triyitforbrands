@@ -1,6 +1,6 @@
 import { ArrowRight } from "@mynaui/icons-react";
 import Link from "next/link";
-import { FunctionComponent } from "react";
+import type { FunctionComponent } from "react";
 import { cn } from "./cn";
 
 interface iDemoButtonProps {

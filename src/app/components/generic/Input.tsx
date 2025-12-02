@@ -60,7 +60,6 @@ interface iInputProps {
   code?: boolean;
   minimal?: boolean;
   autoComplete?: string;
-  autoFocus?: boolean;
   required?: boolean;
   loading?: boolean;
   selectOnFocus?: boolean;
@@ -93,7 +92,6 @@ const Input: FC<iInputProps> = ({
   maxLength,
   formik,
   autoComplete,
-  autoFocus,
   pattern,
   inputMode,
   className,
@@ -145,6 +143,7 @@ const Input: FC<iInputProps> = ({
     onBlur?.();
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   useEffect(() => {
     focusedRef.current = isFocused;
     if (isFocused) {
@@ -197,6 +196,7 @@ const Input: FC<iInputProps> = ({
   const _value = value ?? formik?.values?.[name ?? ""];
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: <explanation>
     <div
       onMouseDown={() => {
         inputRef.current?.focus();
@@ -216,7 +216,6 @@ const Input: FC<iInputProps> = ({
             "placeholder-shown:text-ellipsis pl-3.5",
             textarea && "py-2",
           )}
-          autoFocus={autoFocus}
           ref={inputRef as any}
           disabled={disabled}
           type={localType}

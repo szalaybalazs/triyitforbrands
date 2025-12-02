@@ -84,7 +84,6 @@ interface iButtonProps {
   loading?: boolean;
   type?: "submit" | "button";
   disabled?: boolean;
-  autoFocus?: boolean;
   mobileIcon?: boolean;
   tabIndex?: number;
   className?: string;
@@ -100,7 +99,6 @@ const Button: FC<iButtonProps> = ({
   loading,
   type,
   disabled,
-  autoFocus,
   tabIndex,
   className,
   hideLabelOnMobile,
@@ -108,8 +106,6 @@ const Button: FC<iButtonProps> = ({
   return (
     <button
       type={type}
-      // biome-ignore lint/a11y/noAutofocus: <explanation>
-      autoFocus={autoFocus}
       tabIndex={tabIndex}
       className={cn(
         button({ appearance, intent, size }),

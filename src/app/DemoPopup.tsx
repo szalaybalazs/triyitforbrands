@@ -21,11 +21,13 @@ const DemoPopup: FunctionComponent<iDemoPopupProps> = ({ label }) => {
     sessionStorage.setItem("demoPopupClosed", "true");
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   useEffect(() => {
     _handleScroll();
     window.addEventListener("scroll", _handleScroll);
     return () => window.removeEventListener("scroll", _handleScroll);
   }, []);
+
   return (
     <div
       className={cn(
@@ -42,6 +44,7 @@ const DemoPopup: FunctionComponent<iDemoPopupProps> = ({ label }) => {
         <DemoButton className="text-sm px-4 py-2" label="Schedule a Demo" />
         <button
           onClick={_handleClose}
+          type="button"
           className="cursor-pointer text-navy font-semibold text-sm absolute -right-1.5 -top-1.5 size-8 bg-white rounded-full transition-all duration-300 flex items-center justify-center"
         >
           <X className="size-4.5 stroke-[2.5px] text-navy transition-all duration-300" />
