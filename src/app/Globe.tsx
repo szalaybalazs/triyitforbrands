@@ -1,6 +1,7 @@
 "use client";
 
 import { type FunctionComponent, useCallback, useMemo, useState } from "react";
+import { cn } from "@/app/cn";
 import Globe2, {
   latLngToAngles,
   type MarkerScreenPosition,
@@ -53,57 +54,58 @@ const Globe: FunctionComponent = () => {
           onMarkersUpdate={handleMarkersUpdate}
           visibilityThreshold={0.7}
         />
-        {markerPositions.map((marker) =>
-          marker.visible ? (
-            <div
-              key={marker.id}
-              className="fixed pointer-events-none z-50"
-              style={{
-                left: `${marker.x}px`,
-                top: `${marker.y}px`,
-                transform: "translate(-50%, -50%)",
-              }}
-            >
-              <div className="z-40 w-[280px] bg-slate-100 backdrop-blur-sm rounded-2xl shadow-xl p-4">
-                <div className="flex">
-                  {/*avatar and lorem ipsum*/}
-                  <div className="flex flex-col w-[120px] items-center pt-3">
-                    <div className="shrink-0 relative">
-                      <div className="size-16 rounded-full overflow-hidden flex items-center">
-                        {/** biome-ignore lint/performance/noImgElement: <explanation> */}
-                        <img
-                          src={`/assets/globe/user-profile-circles-for-globe-assets-1.png`}
-                          alt="profile"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div className="max-w-16 p-2">
-                        <p className="text-xs mt-2 text-center">Lorem ipsum</p>
-                      </div>
+        {markerPositions.map((marker) => (
+          <div
+            key={marker.id}
+            className={cn(
+              "fixed pointer-events-none z-50 transition-opacity duration-1000",
+              marker.visible ? "opacity-100" : "opacity-0",
+            )}
+            style={{
+              left: `${marker.x}px`,
+              top: `${marker.y}px`,
+              transform: "translate(-50%, -50%)",
+            }}
+          >
+            <div className="z-40 w-[280px] bg-slate-100 backdrop-blur-sm rounded-2xl shadow-xl p-4">
+              <div className="flex">
+                {/*avatar and lorem ipsum*/}
+                <div className="flex flex-col w-[120px] items-center pt-3">
+                  <div className="shrink-0 relative">
+                    <div className="size-16 rounded-full overflow-hidden flex items-center">
+                      {/** biome-ignore lint/performance/noImgElement: <explanation> */}
+                      <img
+                        src={`/assets/globe/user-profile-circles-for-globe-assets-1.png`}
+                        alt="profile"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="max-w-16 p-2">
+                      <p className="text-xs mt-2 text-center">Lorem ipsum</p>
                     </div>
                   </div>
+                </div>
 
-                  {/* 2x2 icons layout*/}
-                  <div className="flex flex-wrap w-[160px] ">
-                    {["female", "location", "catowner", "book"].map((icon) => (
-                      <div
-                        key={icon}
-                        className="w-1/2 flex items-center justify-center scale-130"
-                      >
-                        {/** biome-ignore lint/performance/noImgElement: <explanation> */}
-                        <img
-                          src={`/assets/globe/${icon}.svg`}
-                          alt={icon}
-                          className="w-full h-full"
-                        />
-                      </div>
-                    ))}
-                  </div>
+                {/* 2x2 icons layout*/}
+                <div className="flex flex-wrap w-[160px] ">
+                  {["female", "location", "catowner", "book"].map((icon) => (
+                    <div
+                      key={icon}
+                      className="w-1/2 flex items-center justify-center scale-130"
+                    >
+                      {/** biome-ignore lint/performance/noImgElement: <explanation> */}
+                      <img
+                        src={`/assets/globe/${icon}.svg`}
+                        alt={icon}
+                        className="w-full h-full"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
-          ) : null,
-        )}
+          </div>
+        ))}
 
         <div className="absolute inset-0 bg-[linear-gradient(to_top,white_10%,transparent_60%),radial-gradient(circle_at_bottom_center,white_10%,transparent_60%)] pointer-events-none" />
       </div>
