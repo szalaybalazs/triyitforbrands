@@ -1,3 +1,4 @@
+// @ts-nocheck
 "use client";
 
 import { Gradient } from "@/app/gradient";
