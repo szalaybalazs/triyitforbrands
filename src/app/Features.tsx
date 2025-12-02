@@ -140,7 +140,7 @@ export const Features = () => {
   const timeout = useRef<NodeJS.Timeout | null>(null);
   const lastChangeRef = useRef<number>(0);
   const [currentProduct, setCurrentProduct] = useState<string>(
-    PRODUCTS[0] || ""
+    PRODUCTS[0] || "",
   );
 
   const feature = features[currentProduct];

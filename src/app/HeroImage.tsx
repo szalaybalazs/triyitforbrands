@@ -47,11 +47,11 @@ const HeroImage: FunctionComponent<iHeroImageProps> = () => {
     floaterRefs.current.forEach((floater, index) => {
       floater.style.setProperty(
         "--offset-x",
-        `${((distanceX / 120) * (index + 2)) / 2}px`
+        `${((distanceX / 120) * (index + 2)) / 2}px`,
       );
       floater.style.setProperty(
         "--offset-y",
-        `${((distanceY / 120) * (index + 2)) / 2}px`
+        `${((distanceY / 120) * (index + 2)) / 2}px`,
       );
     });
   };

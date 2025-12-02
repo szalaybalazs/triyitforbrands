@@ -15,7 +15,7 @@ function Box(props: ThreeElements["mesh"]) {
     (state, delta) => (
       (meshRef.current.rotation.x += delta / 4),
       (meshRef.current.rotation.y += delta / 4)
-    )
+    ),
   );
   return (
     <mesh {...props} ref={meshRef}>

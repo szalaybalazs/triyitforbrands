@@ -29,7 +29,7 @@ export const Types = () => {
           key={type.title}
           className={cn(
             "flex flex-col items-center justify-center",
-            i > 0 && "border-t-4 md:border-t-0 md:border-l-4 border-white"
+            i > 0 && "border-t-4 md:border-t-0 md:border-l-4 border-white",
           )}
           style={{
             backgroundImage: `url(${type.background})`,

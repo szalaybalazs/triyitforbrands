@@ -61,7 +61,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
           "w-full bg-white/80 sticky backdrop-blur-sm border-b border-white top-0 overflow-hidden transition-all z-30 flex items-center justify-center px-6 text-navy",
           special.platform && "bg-black border-b border-white/10 text-white",
           special.community && "bg-transparent",
-          border && "border-b border-slate-200/40"
+          border && "border-b border-slate-200/40",
         )}
       >
         <div className="flex lg:hidden z-10 items-center justify-between w-full max-w-screen-lg lg:max-w-screen-2xl gap-8 py-2">

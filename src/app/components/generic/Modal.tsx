@@ -12,6 +12,7 @@ export default function Modal({ children }: { children: React.ReactNode }) {
     router.back(); // This closes the modal by going back in history
   }, [router]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   const onClick = useCallback(
     (e: React.MouseEvent) => {
       if (e.target === overlay.current) {
@@ -34,20 +35,17 @@ export default function Modal({ children }: { children: React.ReactNode }) {
   }, [onKeyDown]);
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: <explanation>
+    // biome-ignore lint/a11y/useKeyWithClickEvents: <explanation>
     <div
       ref={overlay}
-      className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4"
+      className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4 overflow-y-auto"
       onClick={onClick}
     >
-      <div className="relative">
-        <button
-          onClick={onDismiss}
-          className="absolute top-4 right-4 text-sm text-gray-500 hover:text-gray-800 z-10"
-          aria-label="Close modal"
-        >
-          Close
-        </button>
-        {children}
+      <div className="relative w-full max-w-3xl mx-auto">
+        <div className="max-h-[calc(100vh-2rem)] overflow-y-auto">
+          {children}
+        </div>
       </div>
     </div>
   );

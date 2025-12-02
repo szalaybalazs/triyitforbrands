@@ -15,7 +15,7 @@ const EmailButton: FunctionComponent<iDemoButtonProps> = ({ className }) => {
     <div
       className={cn(
         "p-0.5 rounded-full bg-white border border-brand flex items-center gap-2 text-navy",
-        className
+        className,
       )}
     >
       <input
@@ -28,7 +28,7 @@ const EmailButton: FunctionComponent<iDemoButtonProps> = ({ className }) => {
       <Link
         href="/demo"
         className={cn(
-          "bg-brand transition-all group text-white font-semibold text-sm pl-5.5 pr-3.5 py-2.5 rounded-full w-fit flex items-center gap-2"
+          "bg-brand transition-all group text-white font-semibold text-sm pl-5.5 pr-3.5 py-2.5 rounded-full w-fit flex items-center gap-2",
         )}
       >
         Get Started

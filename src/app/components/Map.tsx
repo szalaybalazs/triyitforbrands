@@ -38,7 +38,7 @@ export default class WorldMap {
       Math.min(1, Math.max(0, x)) * 2638,
       Math.min(1, Math.max(0, y)) * 1387,
       1,
-      1
+      1,
     );
     return data?.[3] || 0;
   };

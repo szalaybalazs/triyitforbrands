@@ -185,7 +185,7 @@ const icons = {
 };
 
 export const getContentMap = (
-  latestArticle: iArticle | null
+  latestArticle: iArticle | null,
 ): Record<string, React.ReactNode> => {
   latestArticle;
   return {
@@ -243,7 +243,7 @@ export const getContentMap = (
               <span
                 className={cn(
                   "size-5",
-                  solution.iconColor === "brand" ? "text-brand" : "text-pink"
+                  solution.iconColor === "brand" ? "text-brand" : "text-pink",
                 )}
               >
                 {icons[solution.icon as keyof typeof icons]}
@@ -380,7 +380,7 @@ export const Dropdown: FunctionComponent<{
         "fixed transition-all z-50 duration-320 bg-slate-50 overflow-hidden p-1 right-0 w-40 rounded-md shadow-xl",
         dropdown.visible
           ? "visible opacity-100 pointer-events-auto"
-          : "invisible opacity-0 pointer-events-none"
+          : "invisible opacity-0 pointer-events-none",
       )}
       style={{
         width: Math.round(dimensions.width),
@@ -406,7 +406,7 @@ export const Dropdown: FunctionComponent<{
               index > activeIndex && "translate-x-24",
               index === activeIndex && dropdown.visible
                 ? "opacity-100 pointer-events-auto visible"
-                : "opacity-0 pointer-events-none invisible"
+                : "opacity-0 pointer-events-none invisible",
             )}
             ref={(el) => {
               contentRefs.current[key] = el as HTMLDivElement;
@@ -417,7 +417,7 @@ export const Dropdown: FunctionComponent<{
         );
       })}
     </div>,
-    el
+    el,
   );
 };
 

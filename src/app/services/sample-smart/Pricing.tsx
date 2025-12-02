@@ -137,7 +137,7 @@ const Slider: FC<iSliderProps> = ({ min, max, value, onChange }) => {
             key={key?.toString()}
             className={cn(
               "size-1.5 bg-slate-400/30 rounded-full top-1/2 -translate-y-1/2 translate-x-9",
-              Number(key) < Number(value) ? "bg-white" : "bg-slate-400"
+              Number(key) < Number(value) ? "bg-white" : "bg-slate-400",
             )}
           >
             <div className="size-full bg-slate-400/30 rounded-full"></div>
@@ -163,7 +163,7 @@ const Slider: FC<iSliderProps> = ({ min, max, value, onChange }) => {
           onMouseDown={_handleStart}
           className={cn(
             "w-20 h-7 bg-brand shadow-brand/20 group outline-none absolute rounded-full border-3 border-brand top-1/2 -translate-y-1/2 cursor-ew-resize",
-            isDragging && "dragging"
+            isDragging && "dragging",
           )}
         >
           <div
@@ -179,7 +179,7 @@ const Slider: FC<iSliderProps> = ({ min, max, value, onChange }) => {
               "popup absolute leading-none transition-all top-0  left-1/2 -translate-x-1/2 bg-slate-800 text-white flex flex-col items-center justify-center px-5 py-1.5 rounded-lg",
               isDragging
                 ? "opacity-100 -translate-y-15"
-                : "opacity-0 group-hover:opacity-100 group-hover:-translate-y-15"
+                : "opacity-0 group-hover:opacity-100 group-hover:-translate-y-15",
             )}
           >
             <div className="size-4 -z-10 bg-slate-800 rounded-xs absolute bottom-0 translate-y-1 rotate-45"></div>

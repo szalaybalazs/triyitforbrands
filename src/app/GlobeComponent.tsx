@@ -85,7 +85,7 @@ const GlobeComponent: FunctionComponent<GlobeComponentProps> = ({
       {
         threshold: 0.1, // Trigger when 10% of the component is visible
         rootMargin: "50px", // Start animating slightly before fully in view
-      }
+      },
     );
 
     observer.observe(containerRef.current!);
@@ -102,7 +102,7 @@ const GlobeComponent: FunctionComponent<GlobeComponentProps> = ({
       ...points.map((p) => ({ ...p, _kind: "land" })),
       ...airports.map((a) => ({ ...a, _kind: "airport" })),
     ],
-    [points, airports]
+    [points, airports],
   );
 
   const globeMaterial = new THREE.MeshPhongMaterial();

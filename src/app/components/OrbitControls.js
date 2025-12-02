@@ -27,11 +27,11 @@ import {
 var OrbitControls = function (object, domElement) {
   if (domElement === undefined)
     console.warn(
-      'THREE.OrbitControls: The second parameter "domElement" is now mandatory.'
+      'THREE.OrbitControls: The second parameter "domElement" is now mandatory.',
     );
   if (domElement === document)
     console.error(
-      'THREE.OrbitControls: "document" should not be used as the target "domElement". Please use "renderer.domElement" instead.'
+      'THREE.OrbitControls: "document" should not be used as the target "domElement". Please use "renderer.domElement" instead.',
     );
 
   this.object = object;
@@ -145,7 +145,7 @@ var OrbitControls = function (object, domElement) {
     // so camera.up is the orbit axis
     var quat = new Quaternion().setFromUnitVectors(
       object.up,
-      new Vector3(0, 1, 0)
+      new Vector3(0, 1, 0),
     );
     var quatInverse = quat.clone().inverse();
 
@@ -178,13 +178,13 @@ var OrbitControls = function (object, domElement) {
       // restrict theta to be between desired limits
       spherical.theta = Math.max(
         scope.minAzimuthAngle,
-        Math.min(scope.maxAzimuthAngle, spherical.theta)
+        Math.min(scope.maxAzimuthAngle, spherical.theta),
       );
 
       // restrict phi to be between desired limits
       spherical.phi = Math.max(
         scope.minPolarAngle,
-        Math.min(scope.maxPolarAngle, spherical.phi)
+        Math.min(scope.maxPolarAngle, spherical.phi),
       );
 
       spherical.makeSafe();
@@ -194,7 +194,7 @@ var OrbitControls = function (object, domElement) {
       // restrict radius to be between desired limits
       spherical.radius = Math.max(
         scope.minDistance,
-        Math.min(scope.maxDistance, spherical.radius)
+        Math.min(scope.maxDistance, spherical.radius),
       );
 
       // move target to panned location
@@ -374,11 +374,11 @@ var OrbitControls = function (object, domElement) {
         // we use only clientHeight here so aspect ratio does not distort speed
         panLeft(
           (2 * deltaX * targetDistance) / element.clientHeight,
-          scope.object.matrix
+          scope.object.matrix,
         );
         panUp(
           (2 * deltaY * targetDistance) / element.clientHeight,
-          scope.object.matrix
+          scope.object.matrix,
         );
       } else if (scope.object.isOrthographicCamera) {
         // orthographic
@@ -386,18 +386,18 @@ var OrbitControls = function (object, domElement) {
           (deltaX * (scope.object.right - scope.object.left)) /
             scope.object.zoom /
             element.clientWidth,
-          scope.object.matrix
+          scope.object.matrix,
         );
         panUp(
           (deltaY * (scope.object.top - scope.object.bottom)) /
             scope.object.zoom /
             element.clientHeight,
-          scope.object.matrix
+          scope.object.matrix,
         );
       } else {
         // camera neither orthographic nor perspective
         console.warn(
-          "WARNING: OrbitControls.js encountered an unknown camera type - pan disabled."
+          "WARNING: OrbitControls.js encountered an unknown camera type - pan disabled.",
         );
         scope.enablePan = false;
       }
@@ -410,13 +410,13 @@ var OrbitControls = function (object, domElement) {
     } else if (scope.object.isOrthographicCamera) {
       scope.object.zoom = Math.max(
         scope.minZoom,
-        Math.min(scope.maxZoom, scope.object.zoom * dollyScale)
+        Math.min(scope.maxZoom, scope.object.zoom * dollyScale),
       );
       scope.object.updateProjectionMatrix();
       zoomChanged = true;
     } else {
       console.warn(
-        "WARNING: OrbitControls.js encountered an unknown camera type - dolly/zoom disabled."
+        "WARNING: OrbitControls.js encountered an unknown camera type - dolly/zoom disabled.",
       );
       scope.enableZoom = false;
     }
@@ -428,13 +428,13 @@ var OrbitControls = function (object, domElement) {
     } else if (scope.object.isOrthographicCamera) {
       scope.object.zoom = Math.max(
         scope.minZoom,
-        Math.min(scope.maxZoom, scope.object.zoom / dollyScale)
+        Math.min(scope.maxZoom, scope.object.zoom / dollyScale),
       );
       scope.object.updateProjectionMatrix();
       zoomChanged = true;
     } else {
       console.warn(
-        "WARNING: OrbitControls.js encountered an unknown camera type - dolly/zoom disabled."
+        "WARNING: OrbitControls.js encountered an unknown camera type - dolly/zoom disabled.",
       );
       scope.enableZoom = false;
     }

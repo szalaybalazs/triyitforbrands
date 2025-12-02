@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { Gradient } from "../gradient";
 
 export const useGradient = (
-  colors: string[] = ["#1f1a3d", "#2e1065", "#172554", "#1e1b4b"]
+  colors: string[] = ["#1f1a3d", "#2e1065", "#172554", "#1e1b4b"],
 ) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gradientRef = useRef<Gradient | null>(null);
@@ -34,7 +34,7 @@ export const useGradient = (
         {
           threshold: 0.1, // Trigger when 10% of the component is visible
           rootMargin: "0px 0px -10% 0px", // Start animation slightly before component is fully visible
-        }
+        },
       );
 
       // Start observing the canvas element

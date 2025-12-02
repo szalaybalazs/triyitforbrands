@@ -107,14 +107,14 @@ export function useAdTraffic() {
       const isUtmSourcePaid =
         utmSource &&
         PAID_AD_PATTERNS.utmSources.some((pattern) =>
-          utmSource.toLowerCase().includes(pattern.toLowerCase())
+          utmSource.toLowerCase().includes(pattern.toLowerCase()),
         );
 
       // Check if UTM medium indicates paid advertising
       const isUtmMediumPaid =
         utmMedium &&
         PAID_AD_PATTERNS.utmMediums.some((pattern) =>
-          utmMedium.toLowerCase().includes(pattern.toLowerCase())
+          utmMedium.toLowerCase().includes(pattern.toLowerCase()),
         );
 
       // Check if any UTM parameter contains paid ad keywords
@@ -136,12 +136,12 @@ export function useAdTraffic() {
       const hasPaidKeywords = utmParams.some(
         (param) =>
           param &&
-          paidKeywords.some((keyword) => param.toLowerCase().includes(keyword))
+          paidKeywords.some((keyword) => param.toLowerCase().includes(keyword)),
       );
 
       // Check referrer patterns
       const isReferrerPaid = PAID_AD_PATTERNS.referrerPatterns.some((pattern) =>
-        referrer.toLowerCase().includes(pattern.toLowerCase())
+        referrer.toLowerCase().includes(pattern.toLowerCase()),
       );
 
       // Check for common paid ad query parameters
@@ -168,7 +168,7 @@ export function useAdTraffic() {
       ];
 
       const hasPaidAdParams = paidAdParams.some((param) =>
-        url.searchParams.has(param)
+        url.searchParams.has(param),
       );
 
       const isPaidTraffic =

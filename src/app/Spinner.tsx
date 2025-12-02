@@ -1,98 +1,98 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import { FunctionComponent, useRef } from 'react';
+import Image from "next/image";
+import { FunctionComponent, useRef } from "react";
 
 interface iHeroImageProps {}
 
 const floaters = [
   {
-    asset: '/assets/spinner/avatar1.png',
-    offset: '120px',
+    asset: "/assets/spinner/avatar1.png",
+    offset: "120px",
     duration: 97,
     delay: 0.1,
     scale: 1.2,
   },
   {
-    asset: '/assets/spinner/avatar2.png',
-    offset: '120px',
+    asset: "/assets/spinner/avatar2.png",
+    offset: "120px",
     duration: 97,
     delay: 0.4,
     scale: 1,
   },
   {
-    asset: '/assets/spinner/brand3.png',
-    offset: '120px',
+    asset: "/assets/spinner/brand3.png",
+    offset: "120px",
     duration: 97,
     delay: 0.7,
     scale: 0.7,
   },
   {
-    asset: '/assets/spinner/brand2.png',
-    offset: '200px',
+    asset: "/assets/spinner/brand2.png",
+    offset: "200px",
     duration: 87,
     delay: 0.5,
     scale: 0.7,
   },
   {
-    asset: '/assets/spinner/avatar4.png',
-    offset: '200px',
+    asset: "/assets/spinner/avatar4.png",
+    offset: "200px",
     duration: 87,
     delay: 0.7,
     scale: 0.8,
   },
   {
-    asset: '/assets/spinner/brand7.png',
-    offset: '200px',
+    asset: "/assets/spinner/brand7.png",
+    offset: "200px",
     duration: 87,
     delay: 0.2,
     scale: 0.5,
   },
   {
-    asset: '/assets/spinner/avatar6.png',
-    offset: '280px',
+    asset: "/assets/spinner/avatar6.png",
+    offset: "280px",
     duration: 75,
     delay: 0.1,
     scale: 0.5,
   },
   {
-    asset: '/assets/spinner/avatar7.png',
-    offset: '280px',
+    asset: "/assets/spinner/avatar7.png",
+    offset: "280px",
     duration: 75,
     delay: 0.46,
     scale: 0.6,
   },
   {
-    asset: '/assets/spinner/brand6.png',
-    offset: '280px',
+    asset: "/assets/spinner/brand6.png",
+    offset: "280px",
     duration: 75,
     delay: 0.76,
     scale: 0.74,
   },
   {
-    asset: '/assets/spinner/avatar3.png',
-    offset: '200px',
+    asset: "/assets/spinner/avatar3.png",
+    offset: "200px",
     duration: 87,
     delay: 0.0,
     scale: 0.7,
   },
   {
-    asset: '/assets/spinner/avatar9.png',
-    offset: '200px',
+    asset: "/assets/spinner/avatar9.png",
+    offset: "200px",
     duration: 87,
     delay: 0.8,
     scale: 0.8,
   },
   {
-    asset: '/assets/spinner/avatar10.png',
-    offset: '280px',
+    asset: "/assets/spinner/avatar10.png",
+    offset: "280px",
     duration: 75,
     delay: 0.31,
     scale: 0.87,
   },
   {
-    asset: '/assets/spinner/brand8.png',
-    offset: '280px',
+    asset: "/assets/spinner/brand8.png",
+    offset: "280px",
     duration: 75,
     delay: 0.2,
     scale: 0.8,
@@ -137,7 +137,7 @@ export const Spinner: FunctionComponent<iHeroImageProps> = () => {
           ref={(el: any) => (floaterRefs.current[index] = el)}
           key={index}
           style={{
-            ['--distance' as string]: floater.offset,
+            ["--distance" as string]: floater.offset,
             animationDelay: `-${floater.delay * floater.duration}s`,
             animationDuration: `${floater.duration}s`,
           }}

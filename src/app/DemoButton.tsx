@@ -19,7 +19,7 @@ const DemoButton: FunctionComponent<iDemoButtonProps> = ({
       href={href || "/demo"}
       className={cn(
         "bg-brand transition-all group text-white font-semibold text-sm pl-5.5 pr-3.5 py-2.5 rounded-full w-fit flex items-center gap-2",
-        className
+        className,
       )}
     >
       {label || "Schedule a Demo"}

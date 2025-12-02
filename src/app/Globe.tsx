@@ -2,37 +2,48 @@
 
 import { FunctionComponent, useCallback, useMemo, useState } from "react";
 import DemoButton from "./DemoButton";
-import Globe2, { latLngToAngles, type MarkerScreenPosition } from "./components/Globe2";
+import Globe2, {
+  latLngToAngles,
+  type MarkerScreenPosition,
+} from "./components/Globe2";
 
 const Globe: FunctionComponent = () => {
-  const [markerPositions, setMarkerPositions] = useState<MarkerScreenPosition[]>([]);
+  const [markerPositions, setMarkerPositions] = useState<
+    MarkerScreenPosition[]
+  >([]);
 
   // Memoize markers array to prevent recreation on every render
-  const markers = useMemo(() => [
-    {
-      id: "nyc",
-      ...latLngToAngles(40.7128, -74.006),
-      color: "#ff0000",
-      label: "New York",
-    },
-    {
-      id: "london",
-      ...latLngToAngles(51.5074, -0.1278),
-      color: "#00ff00",
-      label: "London",
-    },
-    {
-      id: "tokyo",
-      ...latLngToAngles(35.6762, 139.6503),
-      color: "#0000ff",
-      label: "Tokyo",
-    },
-  ], []);
+  const markers = useMemo(
+    () => [
+      {
+        id: "nyc",
+        ...latLngToAngles(40.7128, -74.006),
+        color: "#ff0000",
+        label: "New York",
+      },
+      {
+        id: "london",
+        ...latLngToAngles(51.5074, -0.1278),
+        color: "#00ff00",
+        label: "London",
+      },
+      {
+        id: "tokyo",
+        ...latLngToAngles(35.6762, 139.6503),
+        color: "#0000ff",
+        label: "Tokyo",
+      },
+    ],
+    [],
+  );
 
   // Memoize callback to prevent recreation
-  const handleMarkersUpdate = useCallback((positions: MarkerScreenPosition[]) => {
-    setMarkerPositions(positions);
-  }, []);
+  const handleMarkersUpdate = useCallback(
+    (positions: MarkerScreenPosition[]) => {
+      setMarkerPositions(positions);
+    },
+    [],
+  );
 
   return (
     <div className="max-w-screen-2xl lg:max-w-unset mx-auto px-6 mt-16 pb-6">
@@ -42,8 +53,8 @@ const Globe: FunctionComponent = () => {
           onMarkersUpdate={handleMarkersUpdate}
           visibilityThreshold={0.7}
         />
-        
-        {markerPositions.map((marker) => 
+
+        {markerPositions.map((marker) =>
           marker.visible ? (
             <div
               key={marker.id}
@@ -60,9 +71,9 @@ const Globe: FunctionComponent = () => {
                 </p>
               </div>
             </div>
-          ) : null
+          ) : null,
         )}
-        
+
         <div className="absolute inset-0 bg-[linear-gradient(to_top,white_10%,transparent_60%),radial-gradient(circle_at_bottom_center,white_10%,transparent_60%)] pointer-events-none" />
       </div>
       <div className="flex flex-col items-center max-w-screen-lg lg:max-w-screen-2xl mx-auto -mt-48 relative z-10">

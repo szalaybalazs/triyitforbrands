@@ -135,7 +135,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
     timeoutRef.current = setTimeout(() => {
       setCurrentIndex(
         (prevIndex) =>
-          (testimonials.length + (prevIndex + 1)) % testimonials.length
+          (testimonials.length + (prevIndex + 1)) % testimonials.length,
       );
     }, DURATION);
 
@@ -160,7 +160,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
   };
   const _handleClick = (direction: number) => {
     setCurrentIndex(
-      (testimonials.length + (currentIndex + direction)) % testimonials.length
+      (testimonials.length + (currentIndex + direction)) % testimonials.length,
     );
   };
 

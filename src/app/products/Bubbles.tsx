@@ -38,11 +38,11 @@ const BubbleContent: FunctionComponent<{ width: number; height: number }> = ({
 
   const min = values.reduce(
     (acc, v) => Math.min(acc, Number(v.value) || 0),
-    Infinity
+    Infinity,
   );
   const max = values.reduce(
     (acc, v) => Math.max(acc, Number(v.value) || 0),
-    -Infinity
+    -Infinity,
   );
 
   // Now you can access positions via packedData.descendants()
@@ -68,7 +68,7 @@ const BubbleContent: FunctionComponent<{ width: number; height: number }> = ({
       value: number;
       fontSize: number;
       id: string;
-    }>
+    }>,
   ): React.ReactNode => {
     if (node.children) {
       return (

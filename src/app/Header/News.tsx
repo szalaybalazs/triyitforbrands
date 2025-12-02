@@ -44,7 +44,7 @@ const News: FunctionComponent<iNewsProps> = ({ title, slug }) => {
         {
           threshold: 0.1, // Trigger when 10% of the component is visible
           rootMargin: "0px 0px -10% 0px", // Start animation slightly before component is fully visible
-        }
+        },
       );
 
       // Start observing the canvas element

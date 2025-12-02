@@ -16,7 +16,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
   const animationFrameRef = useRef<number | null>(null);
   const isVisibleRef = useRef(true);
   const cellDataRef = useRef<Map<string, { value: string; opacity: number }>>(
-    new Map()
+    new Map(),
   );
 
   // Load mask image
@@ -61,7 +61,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
       {
         threshold: 0.1, // Trigger when 10% of the element is visible
         rootMargin: "50px", // Add some margin to start animation slightly before fully visible
-      }
+      },
     );
 
     if (containerRef.current) {
@@ -156,14 +156,14 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
     originalCanvas.width = maskImage.width;
     originalCanvas.height = maskImage.height;
     const diagonal = Math.sqrt(
-      Math.pow(maskImage.width / 2, 2) + Math.pow(maskImage.height, 2)
+      Math.pow(maskImage.width / 2, 2) + Math.pow(maskImage.height, 2),
     );
     originalCtx.drawImage(maskImage, 0, 0);
     const originalImageData = originalCtx.getImageData(
       0,
       0,
       maskImage.width,
-      maskImage.height
+      maskImage.height,
     );
 
     const totalCells = COLUMNS * ROWS;
@@ -191,11 +191,11 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
       // Clamp to image bounds
       const clampedSourceX = Math.max(
         0,
-        Math.min(maskImage.width - 1, sourceX)
+        Math.min(maskImage.width - 1, sourceX),
       );
       const clampedSourceY = Math.max(
         0,
-        Math.min(maskImage.height - 1, sourceY)
+        Math.min(maskImage.height - 1, sourceY),
       );
 
       const pixelIndex =
@@ -211,7 +211,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
       x: number,
       y: number,
       value: string,
-      randomOpacity: number
+      randomOpacity: number,
     ) => {
       const cellKey = `${x},${y}`;
       const centerX = WIDTH / 2 + x * GRID_WIDTH;
@@ -223,7 +223,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
         1 -
         Math.sqrt(
           Math.pow((centerX - WIDTH / 2) / (WIDTH / 2), 2) +
-            Math.pow(centerY / HEIGHT, 2)
+            Math.pow(centerY / HEIGHT, 2),
         );
 
       // Horizontal distance from center
@@ -231,7 +231,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
         1 -
         Math.sqrt(
           Math.pow((centerX - WIDTH / 2) / WIDTH, 2) +
-            Math.pow(centerY / HEIGHT, 2)
+            Math.pow(centerY / HEIGHT, 2),
         );
 
       const distanceMultiplier =
@@ -255,15 +255,15 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
           Math.max(
             minOpacity,
             maskOpacity +
-              randomOpacity * 0.3 * distanceFromTop * distanceMultiplier
-          )
+              randomOpacity * 0.3 * distanceFromTop * distanceMultiplier,
+          ),
         );
       } else {
         // First time drawing this cell, use original calculation
         finalOpacity = Math.min(
           1,
           maskOpacity +
-            randomOpacity * 0.3 * distanceFromTop * distanceMultiplier
+            randomOpacity * 0.3 * distanceFromTop * distanceMultiplier,
         );
       }
 
@@ -275,7 +275,7 @@ const Matrix: FunctionComponent<iMatrixProps> = () => {
         centerX - FONT_SIZE / 2 - 2,
         centerY - FONT_SIZE / 2 - 2,
         FONT_SIZE + 4,
-        FONT_SIZE + 4
+        FONT_SIZE + 4,
       );
       ctx.font = `${FONT_SIZE}px Fira Code`;
       ctx.textBaseline = "middle";

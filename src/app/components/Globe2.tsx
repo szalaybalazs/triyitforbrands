@@ -35,13 +35,20 @@ interface Globe2Props {
   visibilityThreshold?: number;
 }
 
-export function latLngToAngles(lat: number, lng: number): { phi: number; theta: number } {
+export function latLngToAngles(
+  lat: number,
+  lng: number,
+): { phi: number; theta: number } {
   const phi = ((90 - lat) * Math.PI) / 180;
   const theta = ((lng + 180) * Math.PI) / 180;
   return { phi, theta };
 }
 
-function anglesToVector3(phi: number, theta: number, radius: number): THREE.Vector3 {
+function anglesToVector3(
+  phi: number,
+  theta: number,
+  radius: number,
+): THREE.Vector3 {
   const vector = new THREE.Vector3();
   vector.setFromSphericalCoords(radius, phi, theta);
   return vector;
@@ -68,9 +75,14 @@ const setupRenderer = (wrapper: HTMLDivElement) => {
   const parentWidth = wrapper.clientWidth || window.innerWidth;
   const parentHeight = wrapper.clientHeight || window.innerHeight;
 
-  const camera = new THREE.PerspectiveCamera(75, parentWidth / parentHeight, 0.1, 5000);
+  const camera = new THREE.PerspectiveCamera(
+    75,
+    parentWidth / parentHeight,
+    0.1,
+    5000,
+  );
   const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
-  
+
   renderer.setSize(parentWidth, parentHeight);
   renderer.setPixelRatio(2);
   wrapper.appendChild(renderer.domElement);
@@ -90,28 +102,28 @@ function calculateMarkerScreenPositions(
   camera: THREE.PerspectiveCamera,
   renderer: THREE.WebGLRenderer,
   group: THREE.Group,
-  visibilityThreshold: number
+  visibilityThreshold: number,
 ): MarkerScreenPosition[] {
   const rect = renderer.domElement.getBoundingClientRect();
-  
+
   return markers.map(({ id, position, label }) => {
     const worldPos = position.clone();
     group.localToWorld(worldPos);
-    
+
     const directionToCamera = camera.position.clone().sub(worldPos).normalize();
     const markerNormal = position.clone().normalize();
     group.localToWorld(markerNormal);
     markerNormal.sub(group.position).normalize();
     const dotProduct = markerNormal.dot(directionToCamera);
-    
-    const visible = dotProduct > (visibilityThreshold - 0.05);
-    
+
+    const visible = dotProduct > visibilityThreshold - 0.05;
+
     const screenPos = worldPos.clone();
     screenPos.project(camera);
-    
+
     const x = (screenPos.x * 0.5 + 0.5) * rect.width + rect.left;
     const y = (screenPos.y * -0.5 + 0.5) * rect.height + rect.top;
-    
+
     return { id, x, y, visible, label };
   });
 }
@@ -125,8 +137,8 @@ const _handleLoad = async (
   onAnimationCreated: (
     animate: (time: number) => void,
     pause: () => void,
-    resume: () => void
-  ) => void
+    resume: () => void,
+  ) => void,
 ) => {
   const map = new WorldMap("./map.png");
   await map.load();
@@ -162,11 +174,22 @@ const _handleLoad = async (
     opacity: 0.8,
   });
 
-  const instancedMesh = new THREE.InstancedMesh(dotGeometry, dotMaterial, positions.length);
+  const instancedMesh = new THREE.InstancedMesh(
+    dotGeometry,
+    dotMaterial,
+    positions.length,
+  );
 
   positions.forEach((pos, i) => {
-    quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), pos.clone().normalize());
-    matrix.compose(pos, quaternion, new THREE.Vector3(DOT_RADIUS, DOT_RADIUS, DOT_RADIUS));
+    quaternion.setFromUnitVectors(
+      new THREE.Vector3(0, 0, 1),
+      pos.clone().normalize(),
+    );
+    matrix.compose(
+      pos,
+      quaternion,
+      new THREE.Vector3(DOT_RADIUS, DOT_RADIUS, DOT_RADIUS),
+    );
     instancedMesh.setMatrixAt(i, matrix);
   });
 
@@ -174,26 +197,36 @@ const _handleLoad = async (
   instancedMesh.renderOrder = 0.5;
   group.add(instancedMesh);
 
-  const markerMeshes: Array<{ id: string; position: THREE.Vector3; label?: string }> = [];
-  
+  const markerMeshes: Array<{
+    id: string;
+    position: THREE.Vector3;
+    label?: string;
+  }> = [];
+
   markers.forEach((marker) => {
     const markerPos = anglesToVector3(marker.phi, marker.theta, EARTH_RADIUS);
     const markerGeometry = new THREE.CircleGeometry(2, 8);
     const markerMaterial = new THREE.MeshBasicMaterial({
-      color: marker.color ? parseInt(marker.color.replace('#', '0x')) : 0xff0000,
+      color: marker.color
+        ? parseInt(marker.color.replace("#", "0x"))
+        : 0xff0000,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 1,
     });
-    
+
     const markerMesh = new THREE.Mesh(markerGeometry, markerMaterial);
     markerMesh.position.copy(markerPos);
     markerMesh.lookAt(new THREE.Vector3(0, 0, 0));
     markerMesh.scale.set(6, 6, 6);
     markerMesh.renderOrder = 1.5;
-    
+
     group.add(markerMesh);
-    markerMeshes.push({ id: marker.id, position: markerPos, label: marker.label });
+    markerMeshes.push({
+      id: marker.id,
+      position: markerPos,
+      label: marker.label,
+    });
   });
 
   scene.add(new THREE.AmbientLight(0xffffff, 1));
@@ -231,7 +264,7 @@ const _handleLoad = async (
         camera,
         renderer,
         group,
-        visibilityThreshold
+        visibilityThreshold,
       );
       onMarkersUpdate(markerPositions);
     }
@@ -256,11 +289,11 @@ const _handleLoad = async (
   animate(0);
 };
 
-const Globe2: FC<Globe2Props> = ({ 
-  autoRotate = true, 
+const Globe2: FC<Globe2Props> = ({
+  autoRotate = true,
   markers = [],
   onMarkersUpdate,
-  visibilityThreshold = 0
+  visibilityThreshold = 0,
 }) => {
   const wrapper = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -269,7 +302,7 @@ const Globe2: FC<Globe2Props> = ({
     pause: () => void;
     resume: () => void;
   } | null>(null);
-  
+
   const onMarkersUpdateRef = useRef(onMarkersUpdate);
   useEffect(() => {
     onMarkersUpdateRef.current = onMarkersUpdate;
@@ -278,14 +311,14 @@ const Globe2: FC<Globe2Props> = ({
   useEffect(() => {
     if (wrapper.current) {
       _handleLoad(
-        wrapper.current, 
-        autoRotate, 
+        wrapper.current,
+        autoRotate,
         markers,
         visibilityThreshold,
         onMarkersUpdateRef.current,
         (animate, pause, resume) => {
           animationRef.current = { animate, pause, resume };
-        }
+        },
       );
     }
   }, [autoRotate, markers, visibilityThreshold]);
@@ -301,7 +334,7 @@ const Globe2: FC<Globe2Props> = ({
           animationRef.current?.pause();
         }
       },
-      { threshold: 0.1, rootMargin: "50px" }
+      { threshold: 0.1, rootMargin: "50px" },
     );
 
     observer.observe(containerRef.current);
@@ -314,7 +347,10 @@ const Globe2: FC<Globe2Props> = ({
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full h-[66vw] overflow-hidden flex justify-center max-w-screen">
+    <div
+      ref={containerRef}
+      className="w-full h-[66vw] overflow-hidden flex justify-center max-w-screen"
+    >
       <div ref={wrapper} id="globe-canvas-container" />
     </div>
   );

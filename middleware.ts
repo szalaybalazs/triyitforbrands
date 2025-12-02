@@ -92,7 +92,7 @@ function isPaidAdTraffic(request: NextRequest): boolean {
   if (
     utmSource &&
     PAID_AD_PATTERNS.utmSources.some((pattern) =>
-      utmSource.toLowerCase().includes(pattern.toLowerCase())
+      utmSource.toLowerCase().includes(pattern.toLowerCase()),
     )
   ) {
     return true;
@@ -102,7 +102,7 @@ function isPaidAdTraffic(request: NextRequest): boolean {
   if (
     utmMedium &&
     PAID_AD_PATTERNS.utmMediums.some((pattern) =>
-      utmMedium.toLowerCase().includes(pattern.toLowerCase())
+      utmMedium.toLowerCase().includes(pattern.toLowerCase()),
     )
   ) {
     return true;
@@ -123,7 +123,7 @@ function isPaidAdTraffic(request: NextRequest): boolean {
     utmParams.some(
       (param) =>
         param &&
-        paidKeywords.some((keyword) => param.toLowerCase().includes(keyword))
+        paidKeywords.some((keyword) => param.toLowerCase().includes(keyword)),
     )
   ) {
     return true;
@@ -132,7 +132,7 @@ function isPaidAdTraffic(request: NextRequest): boolean {
   // Check referrer patterns
   if (
     PAID_AD_PATTERNS.referrerPatterns.some((pattern) =>
-      referrer.toLowerCase().includes(pattern.toLowerCase())
+      referrer.toLowerCase().includes(pattern.toLowerCase()),
     )
   ) {
     return true;
