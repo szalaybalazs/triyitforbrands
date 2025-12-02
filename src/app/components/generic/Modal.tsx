@@ -71,7 +71,7 @@ export default function Modal({
       >
         <div className="relative w-full max-w-3xl mx-auto">
           <div
-            className="max-h-[calc(100vh-2rem)] overflow-y-auto"
+            className="max-h-[calc(100vh-2rem)] overflow-y-auto no-scrollbar"
             data-modal-scroll
           >
             {children}
