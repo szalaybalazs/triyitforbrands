@@ -1,11 +1,11 @@
 "use client";
 
-import { FunctionComponent, useCallback, useMemo, useState } from "react";
-import DemoButton from "./DemoButton";
+import { type FunctionComponent, useCallback, useMemo, useState } from "react";
 import Globe2, {
   latLngToAngles,
   type MarkerScreenPosition,
 } from "./components/Globe2";
+import DemoButton from "./DemoButton";
 
 const Globe: FunctionComponent = () => {
   const [markerPositions, setMarkerPositions] = useState<
@@ -48,12 +48,57 @@ const Globe: FunctionComponent = () => {
   return (
     <div className="max-w-screen-2xl lg:max-w-unset mx-auto px-6 mt-16 pb-6">
       <div className="w-full h-full relative overflow-hidden">
+        {/*todo make this not move - just for testing purposes*/}
+        {/* Make the demo card fixed on the screen and non-interactive so it doesn't move */}
+        <div className="pointer-events-none z-40 w-[240px] md:w-[280px] bg-slate-100 backdrop-blur-sm rounded-2xl shadow-xl p-3 md:p-4">
+          <div className="flex items-center">
+            <div className="flex flex-col">
+              {/* Avatar */}
+              <div className="shrink-0 relative">
+                <div className="size-14 md:size-16 rounded-full overflow-hidden shadow-md">
+                  {/* Using public assets so paths are absolute */}
+                  {/* Select a profile image based on id hash for variety */}
+                  {/** biome-ignore lint/performance/noImgElement: <explanation> */}
+                  <img
+                    src={`/assets/globe/user-profile-circles-for-globe-assets-1.png`}
+                    alt="profile"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {/* lorem ipsum */}
+                <div className="mt-3 space-y-2 max-w-8">
+                  <p className="text-sm mt-2 text-center">
+                    Lorem ipsum dolor sit amet
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right side: 2x2 icons grid */}
+            <div className="flex-1 grid grid-cols-2 gap-0">
+              {["female", "location", "catowner", "book"].map((icon) => (
+                <div
+                  key={icon}
+                  // className="flex items-center justify-center rounded-full bg-[#e9eef5] size-10 md:size-11 shadow-inner"
+                >
+                  {/** biome-ignore lint/performance/noImgElement: <explanation> */}
+                  <img
+                    src={`/assets/globe/${icon}.svg`}
+                    alt={icon}
+                    className="w-full h-full"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
         <Globe2
           markers={markers}
           onMarkersUpdate={handleMarkersUpdate}
           visibilityThreshold={0.7}
         />
-
         {markerPositions.map((marker) =>
           marker.visible ? (
             <div
@@ -65,18 +110,14 @@ const Globe: FunctionComponent = () => {
                 transform: "translate(-50%, -50%)",
               }}
             >
-              <div className="bg-white/90 backdrop-blur-sm px-3 py-2 rounded-lg shadow-lg border border-gray-200">
-                <p className="text-sm font-semibold text-navy whitespace-nowrap">
-                  {marker.label}
-                </p>
-              </div>
+              <p>replace me</p>
             </div>
           ) : null,
         )}
 
         <div className="absolute inset-0 bg-[linear-gradient(to_top,white_10%,transparent_60%),radial-gradient(circle_at_bottom_center,white_10%,transparent_60%)] pointer-events-none" />
       </div>
-      <div className="flex flex-col items-center max-w-screen-lg lg:max-w-screen-2xl mx-auto -mt-48 relative z-10">
+      <div className="flex flex-col items-center max-w-screen-lg lg:max-w-screen-2xl mx-auto -mt-48 relative z-60">
         <h2 className="text-2xl md:text-5xl 2xl:text-6xl font-bold text-navy mt-2 text-center">
           Engage on a global scale
         </h2>
