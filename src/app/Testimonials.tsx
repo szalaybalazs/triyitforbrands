@@ -8,7 +8,7 @@ import {
 } from "@mynaui/icons-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FunctionComponent, useEffect, useRef, useState } from "react";
+import { type FunctionComponent, useEffect, useRef, useState } from "react";
 
 import { SERVICES } from "./Services";
 
@@ -110,7 +110,7 @@ const longList = [...testimonials, ...testimonials, ...testimonials];
 // TODO: Add logos on the bottom
 // TODO: test auto slide and pause/resume logic
 
-interface iTestimonialsProps {}
+type iTestimonialsProps = {};
 
 const DURATION = 10_000;
 const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
@@ -201,10 +201,12 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
       <div className="flex items-center mt-8">
         <button
           className="size-10 ml-auto hidden md:block"
+          type="button"
           onClick={() => _handleClick(-1)}
         >
           <ArrowLeft />
         </button>
+        {/** biome-ignore lint/a11y/noStaticElementInteractions: <explanation> */}
         <div
           ref={containerRef}
           className="flex gap-4 items-center relative justify-center h-128 max-w-140 mx-auto w-full"
@@ -245,7 +247,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
                       width={120}
                       height={100}
                       objectFit="contain"
-                      className="md:w-32 md:h-16 w-56 h-10 object-contain object-left"
+                      className="md:w-32 md:h-16 w-56 h-10 object-contain object-center"
                     />
                     <div className="flex items-center gap-2 text-yellow-500">
                       <StarSolid className="size-8" />
@@ -259,16 +261,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
                     &quot;{testimonial.content}&quot;
                   </div>
                   <div className="flex items-center gap-2 w-full justify-center mb-6">
-                    <span className="flex items-center gap-2 text-sm md:text-md font-semibold text-navy [&>svg]:size-8">
-                      {SERVICES[testimonial.service as keyof typeof SERVICES]}
-                      <span className="text-sm md:text-md font-semibold text-navy">
-                        {
-                          serviceNames[
-                            testimonial.service as keyof typeof serviceNames
-                          ]
-                        }
-                      </span>
-                    </span>
+                    {SERVICES[testimonial.service as keyof typeof SERVICES]}
                   </div>
                 </div>
                 <div className="gap-2 bg-gradient-to-r from-brand to-pink">
@@ -315,6 +308,7 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
           })}
         </div>
         <button
+          type="button"
           className="size-10 mr-auto hidden md:block"
           onClick={() => _handleClick(1)}
         >

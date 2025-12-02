@@ -2,8 +2,10 @@ import { Check } from "@mynaui/icons-react";
 import Image from "next/image";
 import type { FunctionComponent } from "react";
 import Brands from "@/app/Brands";
+import DemoButton from "@/app/DemoButton";
 import DemoPopup from "@/app/DemoPopup";
 import Faq from "@/app/Faq";
+import SampleSmart from "@/app/logos/SampleSmart";
 import Resources from "@/app/Resources";
 import Section from "@/app/Section";
 import { Bars } from "./Bars";
@@ -46,7 +48,14 @@ const page: FunctionComponent<iPageProps> = () => {
       />
       <Section
         title="Results-focussed sampling with guaranteed results"
-        description="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil."
+        badge="Physical Engagement"
+        badgeInSubtitleLine
+        subtitle={
+          <span className="flex items-center gap-2 mb-2">
+            <SampleSmart className="h-12" />
+          </span>
+        }
+        description="lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus eaque nihil. lorem ipsum dolor sit amet consectetur adipisicing "
         reverse
         image={
           <Image
@@ -55,6 +64,13 @@ const page: FunctionComponent<iPageProps> = () => {
             width={1000}
             height={1000}
             className="w-full h-full object-contain ml-auto md:max-w-[calc(35vw)]"
+          />
+        }
+        cta={
+          <DemoButton
+            className="mt-8"
+            label="Explore Sample Smart"
+            href="/services/sample-smart"
           />
         }
       />
