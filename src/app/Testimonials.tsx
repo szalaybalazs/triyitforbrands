@@ -113,55 +113,139 @@ const longList = [...testimonials, ...testimonials, ...testimonials];
 type iTestimonialsProps = {};
 
 const DURATION = 10_000;
+const SLIDE_MS = 320; // should match the card transition duration
 const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
-  const [currentIndex, setCurrentIndex] = useState(3);
+  const [currentIndex, setCurrentIndex] = useState(testimonials.length);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [enableTransition, setEnableTransition] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const rebaseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  // Queue rapid manual clicks to preserve per-step animation
+  const stepTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isSteppingRef = useRef<boolean>(false);
+  const pendingStepsRef = useRef<number>(0);
 
-  const computedCurrentIndex = testimonials.length + currentIndex;
+  const remainingRef = useRef<number>(DURATION);
+  const startTimeRef = useRef<number | null>(null);
+  const lastIndexRef = useRef<number>(currentIndex);
 
-  // Auto-rotation effect
+  const computedCurrentIndex = currentIndex;
+
+  // Auto-rotation effect with pause/resume and remaining time handling
   useEffect(() => {
-    if (isPaused) return;
-
-    // Clear any existing timeout
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
     }
 
-    timeoutRef.current = setTimeout(() => {
-      setCurrentIndex(
-        (prevIndex) =>
-          (testimonials.length + (prevIndex + 1)) % testimonials.length,
-      );
-    }, DURATION);
+    if (isPaused) {
+      startTimeRef.current = null;
+      return;
+    }
 
+    if (lastIndexRef.current !== currentIndex) {
+      remainingRef.current = DURATION;
+      lastIndexRef.current = currentIndex;
+    }
+
+    startTimeRef.current = performance.now();
+    timeoutRef.current = setTimeout(() => {
+      remainingRef.current = DURATION;
+      startTimeRef.current = performance.now();
+      setCurrentIndex((prevIndex) => prevIndex + 1);
+    }, remainingRef.current);
+
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+    };
+  }, [isPaused, currentIndex]);
+
+  useEffect(() => {
+    const len = testimonials.length;
+    const lowerBound = len; // start of middle segment
+    const upperBound = 2 * len - 1; // end of middle segment
+
+    if (rebaseTimeoutRef.current) {
+      clearTimeout(rebaseTimeoutRef.current);
+      rebaseTimeoutRef.current = null;
+    }
+
+    if (currentIndex < lowerBound || currentIndex > upperBound) {
+      rebaseTimeoutRef.current = setTimeout(() => {
+        setEnableTransition(false);
+        setCurrentIndex((prev) => {
+          if (prev < lowerBound) return prev + len;
+          if (prev > upperBound) return prev - len;
+          return prev;
+        });
+        requestAnimationFrame(() => setEnableTransition(true));
+      }, SLIDE_MS);
+    }
+  }, [currentIndex]);
+
+  useEffect(() => {
     return () => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
-    };
-  }, [isPaused]);
-
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
+      if (rebaseTimeoutRef.current) {
+        clearTimeout(rebaseTimeoutRef.current);
+      }
+      if (stepTimeoutRef.current) {
+        clearTimeout(stepTimeoutRef.current);
       }
     };
   }, []);
 
   const _handleSelect = (index: number) => {
-    setCurrentIndex((testimonials.length + index) % testimonials.length);
+    remainingRef.current = DURATION;
+    setCurrentIndex(testimonials.length + (index % testimonials.length));
   };
+  // Perform a single animated step and schedule next if queued
+  const performStep = (direction: number) => {
+    const len = testimonials.length;
+    isSteppingRef.current = true;
+    setCurrentIndex((prev) => {
+      let next = prev + direction; // animate to adjacent item
+      const lower = len; // start of middle segment
+      const upper = 2 * len - 1; // end of middle segment
+      const minAllowed = lower - 1; // allow one step outside for seamless wrap
+      const maxAllowed = upper + 1; // allow one step outside for seamless wrap
+      if (next < minAllowed) {
+        const delta = Math.ceil((minAllowed - next) / len);
+        next += delta * len;
+      } else if (next > maxAllowed) {
+        const delta = Math.ceil((next - maxAllowed) / len);
+        next -= delta * len;
+      }
+      return next;
+    });
+    if (stepTimeoutRef.current) clearTimeout(stepTimeoutRef.current);
+    stepTimeoutRef.current = setTimeout(() => {
+      isSteppingRef.current = false;
+      if (pendingStepsRef.current !== 0) {
+        const dir = pendingStepsRef.current > 0 ? 1 : -1;
+        pendingStepsRef.current += dir > 0 ? -1 : 1;
+        performStep(dir);
+      }
+    }, SLIDE_MS);
+  };
+
   const _handleClick = (direction: number) => {
-    setCurrentIndex(
-      (testimonials.length + (currentIndex + direction)) % testimonials.length,
-    );
+    // Reset autoplay timer on manual navigation
+    remainingRef.current = DURATION;
+    // Queue if a step is already animating to preserve edge-to-edge animation
+    if (isSteppingRef.current) {
+      pendingStepsRef.current += direction;
+      return;
+    }
+    performStep(direction);
   };
 
   // Touch event handlers for swipe functionality
@@ -186,6 +270,18 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
   };
 
   const _handleMouseEnter = () => {
+    // Pause autoplay and capture remaining time
+    if (!isPaused) {
+      const now = performance.now();
+      if (startTimeRef.current != null) {
+        const elapsed = now - startTimeRef.current;
+        remainingRef.current = Math.max(0, remainingRef.current - elapsed);
+      }
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+    }
     setIsPaused(true);
   };
 
@@ -198,7 +294,12 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
         What our clients have to say
       </h2>
 
-      <div className="flex items-center mt-8">
+      {/*biome-ignore lint/a11y/noStaticElementInteractions: required for the autopause functionality*/}
+      <div
+        className="flex items-center mt-8"
+        onMouseEnter={_handleMouseEnter}
+        onMouseLeave={_handleMouseLeave}
+      >
         <button
           className="size-10 ml-auto hidden md:block"
           type="button"
@@ -206,22 +307,19 @@ const Testimonials: FunctionComponent<iTestimonialsProps> = () => {
         >
           <ArrowLeft />
         </button>
-        {/** biome-ignore lint/a11y/noStaticElementInteractions: <explanation> */}
         <div
           ref={containerRef}
           className="flex gap-4 items-center relative justify-center h-128 max-w-140 mx-auto w-full"
           onTouchStart={_handleTouchStart}
           onTouchMove={_handleTouchMove}
           onTouchEnd={_handleTouchEnd}
-          onMouseEnter={_handleMouseEnter}
-          onMouseLeave={_handleMouseLeave}
         >
           {longList.map((testimonial, index) => {
             const offset = index - computedCurrentIndex;
             return (
               <div
                 key={`${testimonial.brand}-${testimonial.link}-${index}`}
-                className="absolute flex flex-col w-full h-full rounded-lg overflow-hidden bg-white shadow-xl transition-all duration-320"
+                className={`absolute flex flex-col w-full h-full rounded-lg overflow-hidden bg-white shadow-xl ${enableTransition ? "transition-all duration-300" : "transition-none"}`}
                 style={{
                   transform: `scale(${1 - Math.abs(offset) * 0.2}) translateX(${
                     offset * 20
