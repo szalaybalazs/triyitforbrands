@@ -52,6 +52,35 @@ export default function Modal({
     }
   }, [standalone]);
 
+  // locks scrolling of background when a modal is open
+  useEffect(() => {
+    if (standalone) return;
+
+    const body = document.body;
+
+    // If body already locked, skip (prevents nesting issues)
+    if (body.dataset.locked) return;
+    body.dataset.locked = "true";
+
+    const scrollBarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+
+    const prevPaddingRight = body.style.paddingRight;
+    const prevOverflow = body.style.overflow;
+
+    if (scrollBarWidth > 0) {
+      body.style.paddingRight = `${scrollBarWidth}px`; // keeps layout stable
+    }
+
+    body.style.overflow = "hidden";
+
+    return () => {
+      body.style.overflow = prevOverflow;
+      body.style.paddingRight = prevPaddingRight;
+      delete body.dataset.locked;
+    };
+  }, [standalone]);
+
   if (standalone) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
