@@ -18,25 +18,27 @@ const features: Record<
         title: "Hyper-Targetting with ZERO waste",
         description:
           "AI-powered targeting matches your products with consumers most likely to convert to long-term customers",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image: "/assets/features/samplesmart/sample-smart-hyper-targeting.jpg",
       },
       {
         title: "Stackable strategic objectives for max ROI",
         description:
           "Seamlessly connect physical sampling with digital touchpoints for enhanced consumer engagement",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image:
+          "/assets/features/samplesmart/sample-smart-stackableobjectives.jpg",
       },
       {
         title: "Deeply engaging educational brand experiences",
         description:
           "Minimize waste with precise distribution and eco-friendly sampling solutions",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image:
+          "/assets/features/samplesmart/sample-smart-sections-deeplyengaging.jpg",
       },
       {
         title: "360° Reporting and guaranteed Results",
         description:
           "Ensure regulatory compliance and quality control throughout the sampling journey",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image: "/assets/features/samplesmart/sample-smart-360reporting.jpg",
       },
     ],
   },
@@ -115,25 +117,25 @@ const features: Record<
         title: "Test any product with any target audience",
         description:
           "Connect directly with millions of engaged, curious UK consumers on their product discovery journey.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image: "/assets/features/homehub/Home-Hub-sections-testanyproduct.jpg",
       },
       {
         title: "Benchmark competitors and fuel NPD success",
         description:
           "Drive conversion, lead generation, and feedback collection through integrated digital experiences.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image: "/assets/features/homehub/Home-Hub-sections-benchmark.jpg",
       },
       {
         title: "Robust data from more testers and less budget",
         description:
           "Flexible campaign formats: from instant wins and paid leads to D2C shops and rewarding UGC and reviews.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image: "/assets/features/homehub/Home-Hub-sections-robustdata.jpg",
       },
       {
         title: "Plug & Play - full service set up & execution",
         description:
           "Easily integrate your brand, products, and objectives into the Home Hub ecosystem.",
-        image: "https://placehold.co/1000x1000?text=Icon",
+        image: "/assets/features/homehub/Home-Hub-sections-plugandplay.jpg",
       },
     ],
   },
