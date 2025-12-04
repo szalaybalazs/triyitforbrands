@@ -377,7 +377,7 @@ export const Dropdown: FunctionComponent<{
     <div
       key={offsetTop}
       className={cn(
-        "fixed transition-all z-50 duration-320 bg-slate-50 overflow-hidden p-1 right-0 w-40 rounded-md shadow-xl",
+        "fixed transition-all z-[9999] duration-320 bg-slate-50 overflow-hidden p-1 right-0 w-40 rounded-md shadow-xl",
         dropdown.visible
           ? "visible opacity-100 pointer-events-auto"
           : "invisible opacity-0 pointer-events-none",

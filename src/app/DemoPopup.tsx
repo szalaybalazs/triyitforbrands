@@ -31,7 +31,7 @@ const DemoPopup: FunctionComponent<iDemoPopupProps> = ({ label }) => {
   return (
     <div
       className={cn(
-        "fixed bottom-4 right-4 left-4 flex justify-center z-20 transition-all duration-500",
+        "fixed bottom-4 right-4 left-4 flex justify-center z-[100] transition-all duration-500",
         isVisible
           ? "opacity-100 visible"
           : "opacity-0 invisible translate-y-32",
