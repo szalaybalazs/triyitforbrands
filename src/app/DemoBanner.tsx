@@ -21,7 +21,7 @@ const DemoBanner: FunctionComponent<iDemoBannerProps> = () => {
         <div className="flex p-6 md:p-10 gap-x-8 z-10 relative items-center">
           <div className="col-span-3 hidden md:block">
             <Image
-              src="/assets/alex-circle.png"
+              src="/assets/readytoengage-platformpage-circle.png"
               width={1000}
               height={1000}
               alt="Schedule a demo"
