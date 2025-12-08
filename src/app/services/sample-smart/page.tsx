@@ -26,28 +26,29 @@ type iPageProps = {};
 
 const floaterImages: FloaterImage[] = [
   {
-    asset: "/assets/samplesmart/floating/targeting-bubble.png",
-    offset: "160px",
+    asset: "/assets/samplesmart/floating/engagement-bubble.png",
+    offset: "125px",
     duration: 87,
     delay: 0.1,
   },
   {
-    asset: "/assets/samplesmart/floating/waste-bubble.png",
-    offset: "200px",
+    asset: "/assets/samplesmart/floating/results-bubble.png",
+    offset: "140px",
     duration: 78,
     delay: 0.32,
   },
   {
-    asset: "/assets/samplesmart/floating/results-bubble.png",
-    offset: "220px",
+    asset: "/assets/samplesmart/floating/waste-bubble.png",
+    offset: "160px",
     duration: 92,
     delay: 0.8,
   },
   {
-    asset: "/assets/samplesmart/floating/engagement-bubble.png",
-    offset: "210px",
+    asset: "/assets/samplesmart/floating/targeting-bubble.png",
+    offset: "190px",
     duration: 84,
     delay: 0.6,
+    isBehind: true,
   },
 ];
 
@@ -70,6 +71,7 @@ const page: FunctionComponent<iPageProps> = () => {
           <FloatingImage
             mainImage={"/assets/samplesmart/floating/thinking-negative-guy.png"}
             floaterImages={floaterImages}
+            floaterScale={1}
           />
         }
       />

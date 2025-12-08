@@ -8,15 +8,18 @@ export type FloaterImage = {
   offset: string;
   duration: number;
   delay: number;
+  isBehind?: boolean;
 };
 
 interface iFloatingImageProps {
   floaterImages: FloaterImage[];
+  floaterScale?: number;
   mainImage: string;
 }
 
 const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
   floaterImages,
+  floaterScale,
   mainImage,
 }) => {
   const floaterRefs = useRef<HTMLDivElement[]>([]);
@@ -49,6 +52,8 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
     };
   }, []);
 
+  console.log({ floaterScale });
+
   return (
     <div className="w-full h-full object-cover flex items-center justify-center">
       <Image
@@ -67,6 +72,7 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
             animationDelay: `-${floater.delay * floater.duration}s`,
             animationDuration: `${floater.duration}s`,
             animationPlayState: "paused",
+            zIndex: floater.isBehind ? -1 : 1,
           }}
           className="aspect-square object-contain size-32 absolute hero-floating"
         >
@@ -75,7 +81,7 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
             alt="hero"
             width={1000}
             height={1000}
-            style={{ scale: 1.2 }}
+            style={{ scale: floaterScale ?? 1.2 }}
           />
         </div>
       ))}
