@@ -10,16 +10,16 @@ import {
 } from "@mynaui/icons-react";
 import { atom, useAtom } from "jotai";
 import Link from "next/link";
-import React, {
-  FunctionComponent,
-  PropsWithChildren,
+import type React from "react";
+import {
+  type FunctionComponent,
+  type PropsWithChildren,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { iArticle } from ".";
 import { cn } from "../cn";
 import {
   Announcement,
@@ -35,6 +35,7 @@ import {
   ValidateNow,
 } from "../components/icons";
 import solutions from "../solutions.json";
+import type { iArticle } from ".";
 
 export const dropdownAtom = atom<{
   visible: boolean;
@@ -377,7 +378,7 @@ export const Dropdown: FunctionComponent<{
     <div
       key={offsetTop}
       className={cn(
-        "fixed transition-all z-[9999] duration-320 bg-slate-50 overflow-hidden p-1 right-0 w-40 rounded-md shadow-xl",
+        "fixed transition-all z-[999] duration-320 bg-slate-50 overflow-hidden p-1 right-0 w-40 rounded-md shadow-xl",
         dropdown.visible
           ? "visible opacity-100 pointer-events-auto"
           : "invisible opacity-0 pointer-events-none",

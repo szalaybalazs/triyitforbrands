@@ -7,15 +7,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  FunctionComponent,
+  type FunctionComponent,
   Suspense,
   useEffect,
   useMemo,
   useState,
 } from "react";
-import { iArticle } from ".";
 import { cn } from "../cn";
+import type { iArticle } from ".";
 import { DropDownAnchor, dropdownAtom } from "./Dropdown";
+
 const Dropdown = dynamic(() => import("./Dropdown"), { ssr: false });
 const Overlay = dynamic(() => import("./Overlay"), { ssr: false });
 
@@ -36,6 +37,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
     setBorder(window.scrollY > 40);
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   useEffect(() => {
     window.addEventListener("scroll", _handleScroll);
     _handleScroll();
@@ -58,7 +60,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
       </Suspense>
       <div
         className={cn(
-          "w-full bg-white/80 sticky backdrop-blur-sm border-b border-white top-0 overflow-hidden transition-all z-30 flex items-center justify-center px-6 text-navy",
+          "w-full bg-white/80 sticky backdrop-blur-sm border-b border-white top-0 overflow-hidden transition-all z-[999] flex items-center justify-center px-6 text-navy",
           special.platform && "bg-black border-b border-white/10 text-white",
           special.community && "bg-transparent",
           border && "border-b border-slate-200/40",
@@ -86,6 +88,7 @@ const Content: FunctionComponent<iContentProps> = ({ latestArticle }) => {
               <Image src="/assets/logo.png" alt="logo" width={64} height={60} />
             </Link>
           </div>
+          {/** biome-ignore lint/a11y/noStaticElementInteractions: <explanation> */}
           <div
             className="flex-1 flex items-center justify-start text-sm gap-8 font-semibold"
             onMouseLeave={_handleClose}

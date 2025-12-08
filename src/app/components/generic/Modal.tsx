@@ -95,7 +95,7 @@ export default function Modal({
       {/** biome-ignore lint/a11y/useKeyWithClickEvents: <explanation> */}
       <div
         ref={overlay}
-        className="fixed inset-0 flex items-center justify-center bg-black/50 z-50 p-4 overflow-y-auto"
+        className="fixed inset-0 flex items-center justify-center bg-black/50 z-[9999] p-4 overflow-y-auto"
         onClick={onClick}
       >
         <div className="relative w-full max-w-3xl mx-auto">
