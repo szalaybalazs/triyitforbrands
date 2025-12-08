@@ -37,21 +37,21 @@ const Solutions: FunctionComponent<iHeroProps> = () => {
           <div
             className="w-full min-h-[80vh] flex items-center justify-center "
             style={{
-              backgroundImage: `url(/assets/samplesmart/Get-More-Back-From-Sampling.png)`,
+              backgroundImage: `url(/assets/samplesmart/hero.png)`,
               backgroundSize: "contain",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
             }}
           >
-            <div className="flex flex-col gap-4">
-              <Image
-                src="/assets/samplesmart/solution.png"
-                alt="Win New Shoppers"
-                width={1000}
-                height={1000}
-                className="w-full h-full object-cover rounded-md"
-              />
-            </div>
+            {/*<div className="flex flex-col gap-4">*/}
+            {/*  <Image*/}
+            {/*    src="/assets/samplesmart/solution.png"*/}
+            {/*    alt="Win New Shoppers"*/}
+            {/*    width={1000}*/}
+            {/*    height={1000}*/}
+            {/*    className="w-full h-full object-cover rounded-md"*/}
+            {/*  />*/}
+            {/*</div>*/}
           </div>
         </div>
       </div>

@@ -1,7 +1,14 @@
 "use client";
 
+import { Check } from "@mynaui/icons-react";
 import Image from "next/image";
-import { type FunctionComponent, useEffect, useRef, useState } from "react";
+import {
+  type FunctionComponent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { cn } from "./cn";
 
 type iSegmentsProps = {};
@@ -9,28 +16,29 @@ type iSegmentsProps = {};
 const Segment: FunctionComponent<{
   title: string;
   subtitle: string;
-  description: string;
-  image: string;
+  description: string | ReactNode;
+  image?: string;
 }> = ({ title, subtitle, description, image }) => {
   return (
     <div className="flex flex-col gap-1 py-16 text-center items-center md:items-start md:text-left md:h-[85vh] justify-center">
-      <Image
-        src={image}
-        alt={title}
-        width={1000}
-        height={1000}
-        className="max-w-[calc(100vw_-_4rem)] sm:max-w-96 mx-auto md:hidden mb-12"
-      />
+      {image && (
+        <Image
+          src={image}
+          alt={title}
+          width={1000}
+          height={1000}
+          className="max-w-[calc(100vw_-_4rem)] sm:max-w-96 mx-auto md:hidden mb-12"
+        />
+      )}
       <span className="text-sm md:text-base text-amber-500 font-semibold">
         {subtitle}
       </span>
       <span className="text-2xl md:text-5xl 2xl:text-6xl md:mt-4 text-navy font-bold">
         {title}
       </span>
-      <span className="text-md md:text-lg mt-2 lg:mt-6 max-w-120 mx-auto md:mx-0 text-navy font-medium">
+      <div className="text-md md:text-lg mt-2 lg:mt-6 max-w-120 mx-auto md:mx-0 text-navy font-medium">
         {description}
-      </span>
-      {/* <DemoButton /> */}
+      </div>
     </div>
   );
 };
@@ -41,21 +49,19 @@ const segments = [
     subtitle: "Step 1",
     description:
       "Tap into our community of 1,000,000+ verified UK consumers, each with rich personal profiles. Target with precision, discover who truly matters to your brand, and unlock deep actionable insights.",
-    image: "https://placehold.co/420x360/9333EA/FFFFFF?text=Segment+1",
+    image: "/assets/segments/WomanWaving.png",
   },
   {
     title: "Select how you want to engage your audience ",
     subtitle: "Step 2",
     description:
       "With Triyit’s Consumer Engagement Platform, you decide how to connect. Whether you’re delivering real product experiences that place your samples directly into thousands of homes, or starting digital conversations that uncover what your consumers truly think, Triyit makes it effortless. Every interaction is powered by our in house technology, built to help brands create authentic, measurable engagement at scale.",
-    image: "https://placehold.co/420x360/9333EA/FFFFFF?text=Segment+2",
   },
   {
     title: "Select your campaign objectives",
     subtitle: "Step 3",
     description:
       "Your real time data hub is designed for one thing, results. The Triyit Portal transforms complex data into clear, actionable insights, helping you make faster, smarter decisions. ",
-    image: "https://placehold.co/420x360/9333EA/FFFFFF?text=Segment+3",
   },
 ];
 
@@ -94,31 +100,156 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
   return (
     <div className="">
       <div className="grid md:grid-cols-5 mx-auto gap-4 mt-24 pl-6 2xl:pl-[calc((100vw_-_var(--breakpoint-xl))_/_2)] lg:pl-[calc((100vw_-_var(--breakpoint-lg))_/_2)]">
-        <div className="flex flex-col gap-2 col-span-2">
+        <div className="flex flex-col gap-2 col-span-2 relative z-10">
           {segments.map((segment, index) => (
             <div
               key={segment.title}
               // @ts-expect-error
+              // biome-ignore lint/suspicious/noAssignInExpressions: <explanation>
               ref={(el) => (segmentRefs.current[index] = el)}
             >
               <Segment {...segment} />
             </div>
           ))}
         </div>
-        <div className="sticky col-span-3 top-12 h-fit hidden md:flex md:h-[85vh] items-center justify-center">
-          {segments.map((segment, index) => (
-            <Image
-              key={segment.title}
-              src={segment.image}
-              alt="segments"
+        <div className="sticky col-span-3 top-12 h-fit hidden md:flex md:h-[85vh] items-center justify-center overflow-hidden">
+          <div className="relative w-full h-full max-w-2xl max-h-[800px]">
+            <div
               className={cn(
-                "absolute pointer-events-none transition-all h-full w-full",
-                index <= currentSegment ? "opacity-100" : "opacity-0",
+                "absolute inset-0 transition-all duration-700 ease-in-out flex items-center justify-center",
+                currentSegment === 0
+                  ? "opacity-100 scale-100"
+                  : "opacity-0 scale-95 pointer-events-none",
               )}
-              width={1000}
-              height={1000}
-            />
-          ))}
+            >
+              <div className="relative w-3/4 h-3/4">
+                <Image
+                  src="/assets/segments/WomanWaving.png"
+                  alt="Target Audience"
+                  fill
+                  className="object-contain"
+                />
+                {/* 100% Match Badge */}
+                <div className="absolute top-[20%] right-[20%] bg-white shadow-xl rounded-full px-4 py-2 flex items-center gap-2 animate-bounce-slow">
+                  <div className="bg-emerald-500 rounded-full p-1">
+                    <Check className="size-4 text-white stroke-3" />
+                  </div>
+                  <span className="font-bold text-navy text-sm">
+                    100% Match
+                  </span>
+                </div>
+
+                {/* Demographic Checklist */}
+                <ul
+                  className={cn(
+                    "absolute top-1/2 right-0 -translate-y-1/2 flex flex-col gap-2 text-base font-semibold text-slate-700 p-4 bg-white rounded-lg shadow-xl transition-all duration-500",
+                    currentSegment === 0
+                      ? "opacity-100 translate-x-0"
+                      : "opacity-0 -translate-x-10 pointer-events-none",
+                  )}
+                >
+                  {[
+                    "Female",
+                    "Affluent ABC1",
+                    "Boots shopper",
+                    "Sensitive Skin",
+                    "High beauty spend",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <div className="bg-emerald-100 rounded-full p-0.5">
+                        <Check className="size-4 text-emerald-600 stroke-3" />
+                      </div>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div
+              className={cn(
+                "absolute transition-all duration-1000 ease-in-out z-20",
+                currentSegment === 0 &&
+                  "top-[20%] left-[50%] -translate-x-1/2 opacity-0 scale-50",
+                currentSegment === 1 &&
+                  "top-[20%] left-[50%] -translate-x-1/2 opacity-100 scale-100",
+                currentSegment === 2 &&
+                  "top-[15%] left-[50%] -translate-x-1/2 opacity-100 scale-90",
+              )}
+            >
+              <Image
+                src="/assets/segments/Woman_Circle.png"
+                alt="Profile"
+                width={160}
+                height={160}
+                className="rounded-full shadow-2xl border-4 border-white"
+              />
+            </div>
+
+            <div
+              className={cn(
+                "absolute top-[45%] left-[10%] transition-all duration-700 delay-100 ease-out",
+                currentSegment === 1
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 -translate-x-10",
+              )}
+            >
+              <Image
+                src="/assets/segments/BeautyProductHand_2.png"
+                alt="Product Experience"
+                width={200}
+                height={200}
+                className="drop-shadow-xl"
+              />
+            </div>
+            <div
+              className={cn(
+                "absolute top-[45%] right-[10%] transition-all duration-700 delay-300 ease-out",
+                currentSegment === 1
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 translate-x-10",
+              )}
+            >
+              <Image
+                src="/assets/segments/SurveyHand_3.png"
+                alt="Digital Engagement"
+                width={200}
+                height={200}
+                className="drop-shadow-xl"
+              />
+            </div>
+
+            <div
+              className={cn(
+                "absolute inset-0 top-[40%] flex items-center justify-center transition-all duration-700 ease-in-out",
+                currentSegment === 2
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-20 pointer-events-none",
+              )}
+            >
+              <div className="grid grid-cols-2 gap-6 w-3/4 mx-auto">
+                {[
+                  "/assets/segments/BuyNow.png",
+                  "/assets/segments/ProductData.png",
+                  "/assets/segments/Reviews.png",
+                  "/assets/segments/SocialPost.png",
+                ].map((src, i) => (
+                  <div
+                    key={src}
+                    className="relative aspect-video rounded-xl overflow-hidden shadow-lg bg-white transform hover:scale-105 transition-transform"
+                    style={{ transitionDelay: `${i * 100}ms` }}
+                  >
+                    <Image
+                      src={src}
+                      alt="Result"
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
