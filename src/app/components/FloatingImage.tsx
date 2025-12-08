@@ -74,13 +74,15 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
             animationPlayState: "paused",
             zIndex: floater.isBehind ? -1 : 1,
           }}
-          className="aspect-square object-contain size-32 absolute hero-floating"
+          className="absolute hero-floating h-32"
         >
           <Image
             src={floater.asset}
             alt="hero"
-            width={1000}
-            height={1000}
+            height={128}
+            width={0}
+            className="h-12 w-auto"
+            unoptimized
             style={{ scale: floaterScale ?? 1.2 }}
           />
         </div>
