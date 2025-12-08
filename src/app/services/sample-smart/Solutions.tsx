@@ -26,7 +26,7 @@ const solutions = [
 
 type iHeroProps = {};
 
-const Solutions: FunctionComponent<iHeroProps> = ({}) => {
+const Solutions: FunctionComponent<iHeroProps> = () => {
   return (
     <div className="px-6 overflow-hidden">
       <div className="w-full h-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative">
@@ -37,7 +37,7 @@ const Solutions: FunctionComponent<iHeroProps> = ({}) => {
           <div
             className="w-full min-h-[80vh] flex items-center justify-center "
             style={{
-              backgroundImage: `url(/assets/samplesmart/hero.png)`,
+              backgroundImage: `url(/assets/samplesmart/Get-More-Back-From-Sampling.png)`,
               backgroundSize: "contain",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",

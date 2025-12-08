@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import FloatingImage, {
+  type FloaterImage,
+} from "@/app/components/FloatingImage";
 import Brands from "./Brands";
 import DemoBanner from "./DemoBanner";
 import DemoPopup from "./DemoPopup";
 import Globe from "./Globe";
 import Hero from "./Hero";
-import HeroImage from "./HeroImage";
 import Resources from "./Resources";
 import Section from "./Section";
 import Segments from "./Segments";
@@ -25,6 +27,33 @@ export const metadata: Metadata = {
   },
 };
 
+const floaterImages: FloaterImage[] = [
+  {
+    asset: "/assets/hero/float-1.png",
+    offset: "160px",
+    duration: 87,
+    delay: 0.1,
+  },
+  {
+    asset: "/assets/hero/float-2.png",
+    offset: "200px",
+    duration: 78,
+    delay: 0.32,
+  },
+  {
+    asset: "/assets/hero/float-3.png",
+    offset: "220px",
+    duration: 92,
+    delay: 0.8,
+  },
+  {
+    asset: "/assets/hero/float-4.png",
+    offset: "210px",
+    duration: 84,
+    delay: 0.6,
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -38,7 +67,12 @@ export default function Home() {
         description="Our platform helps you effortlessly engage your target audience on
               a deeper level to win new shoppers, grow awareness, secure retail
               listings, gather data & insights and collect content."
-        image={<HeroImage />}
+        image={
+          <FloatingImage
+            mainImage={"/assets/hero/center.png"}
+            floaterImages={floaterImages}
+          />
+        }
       />
       <Brands />
       <Section

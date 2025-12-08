@@ -1,38 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { FunctionComponent, useEffect, useRef } from "react";
+import { type FunctionComponent, useEffect, useRef } from "react";
 
-interface iHeroImageProps {}
+export type FloaterImage = {
+  asset: string;
+  offset: string;
+  duration: number;
+  delay: number;
+};
 
-const floaters = [
-  {
-    asset: "/assets/hero/float-1.png",
-    offset: "160px",
-    duration: 87,
-    delay: 0.1,
-  },
-  {
-    asset: "/assets/hero/float-2.png",
-    offset: "200px",
-    duration: 78,
-    delay: 0.32,
-  },
-  {
-    asset: "/assets/hero/float-3.png",
-    offset: "220px",
-    duration: 92,
-    delay: 0.8,
-  },
-  {
-    asset: "/assets/hero/float-4.png",
-    offset: "210px",
-    duration: 84,
-    delay: 0.6,
-  },
-];
+interface iFloatingImageProps {
+  floaterImages: FloaterImage[];
+  mainImage: string;
+}
 
-const HeroImage: FunctionComponent<iHeroImageProps> = () => {
+const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
+  floaterImages,
+  mainImage,
+}) => {
   const floaterRefs = useRef<HTMLDivElement[]>([]);
 
   const _handleMouseMove = (e: MouseEvent) => {
@@ -66,13 +52,13 @@ const HeroImage: FunctionComponent<iHeroImageProps> = () => {
   return (
     <div className="w-full h-full object-cover flex items-center justify-center">
       <Image
-        src="/assets/hero/center.png"
+        src={mainImage}
         alt="hero"
         width={1000}
         height={1000}
         className="aspect-square object-cover size-96"
       />
-      {floaters.map((floater, index) => (
+      {floaterImages.map((floater, index) => (
         <div
           ref={(el: any) => (floaterRefs.current[index] = el)}
           key={index}
@@ -97,4 +83,4 @@ const HeroImage: FunctionComponent<iHeroImageProps> = () => {
   );
 };
 
-export default HeroImage;
+export default FloatingImage;

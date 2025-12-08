@@ -2,6 +2,9 @@ import { Check } from "@mynaui/icons-react";
 import Image from "next/image";
 import type { FunctionComponent } from "react";
 import Brands from "@/app/Brands";
+import FloatingImage, {
+  type FloaterImage,
+} from "@/app/components/FloatingImage";
 import DemoButton from "@/app/DemoButton";
 import DemoPopup from "@/app/DemoPopup";
 import Faq from "@/app/Faq";
@@ -21,6 +24,33 @@ import { Types } from "./Types";
 
 type iPageProps = {};
 
+const floaterImages: FloaterImage[] = [
+  {
+    asset: "/assets/samplesmart/floating/targeting-bubble.png",
+    offset: "160px",
+    duration: 87,
+    delay: 0.1,
+  },
+  {
+    asset: "/assets/samplesmart/floating/waste-bubble.png",
+    offset: "200px",
+    duration: 78,
+    delay: 0.32,
+  },
+  {
+    asset: "/assets/samplesmart/floating/results-bubble.png",
+    offset: "220px",
+    duration: 92,
+    delay: 0.8,
+  },
+  {
+    asset: "/assets/samplesmart/floating/engagement-bubble.png",
+    offset: "210px",
+    duration: 84,
+    delay: 0.6,
+  },
+];
+
 const page: FunctionComponent<iPageProps> = () => {
   return (
     <>
@@ -37,12 +67,9 @@ const page: FunctionComponent<iPageProps> = () => {
         }
         description="Reach-focused, volume sampling options are everywhere, and it seems like the right thing to do - until you’re asked to present results and show ROI. Measuring success on the volume of samples sent out, won’t cut it in 2025. Brands want real data, and real results!"
         image={
-          <Image
-            src="/assets/products/samplesmart.png"
-            alt="Sample Smart"
-            width={1000}
-            height={1000}
-            className="w-full h-full object-contain mr-auto md:max-w-[calc(35vw)]"
+          <FloatingImage
+            mainImage={"/assets/samplesmart/floating/thinking-negative-guy.png"}
+            floaterImages={floaterImages}
           />
         }
       />
