@@ -54,7 +54,7 @@ const Globe: FunctionComponent = () => {
           onMarkersUpdate={handleMarkersUpdate}
           visibilityThreshold={0.7}
         />
-        {markerPositions.map((marker) => (
+        {markerPositions.map((marker, index) => (
           <div
             key={marker.id}
             className={cn(
@@ -75,7 +75,7 @@ const Globe: FunctionComponent = () => {
                     <div className="size-16 rounded-full overflow-hidden flex items-center">
                       {/** biome-ignore lint/performance/noImgElement: <explanation> */}
                       <img
-                        src={`/assets/globe/user-profile-circles-for-globe-assets-1.png`}
+                        src={`/assets/globe/user-profile-circles-for-globe-assets-${(index % 4) + 1}.png`}
                         alt="profile"
                         className="w-full h-full object-cover"
                       />
