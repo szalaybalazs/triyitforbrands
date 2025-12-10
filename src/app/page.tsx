@@ -98,7 +98,7 @@ export default function Home() {
       <Snapshot />
       <div className="h-16"></div>
       <Resources />
-      <DemoBanner />
+      <DemoBanner src="/assets/home/readytoengage-circle.png" />
       <DemoPopup />
     </>
   );

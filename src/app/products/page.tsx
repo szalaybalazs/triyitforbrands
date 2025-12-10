@@ -153,7 +153,7 @@ export const page = () => {
       <div className="h-32"></div>
       <Solutions />
       <div className="h-8"></div>
-      <DemoBanner />
+      <DemoBanner src="/assets/products/readytoengage-circle.png" />
       <div className="h-32"></div>
       <Resources />
       <DemoPopup />

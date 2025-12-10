@@ -5,9 +5,11 @@ import type { FunctionComponent } from "react";
 import EmailButton from "./EmailButton";
 import { useGradient } from "./hooks/useCanvas";
 
-type iDemoBannerProps = {};
+interface iDemoBannerProps {
+  src?: string;
+}
 
-const DemoBanner: FunctionComponent<iDemoBannerProps> = () => {
+const DemoBanner: FunctionComponent<iDemoBannerProps> = ({ src }) => {
   const canvasRef = useGradient();
   return (
     <div className="px-6 mb-12 mt-12 relative">
@@ -21,7 +23,7 @@ const DemoBanner: FunctionComponent<iDemoBannerProps> = () => {
         <div className="flex p-6 md:p-10 gap-x-8 z-10 relative items-center">
           <div className="col-span-3 hidden md:block">
             <Image
-              src="/assets/readytoengage-platformpage-circle.png"
+              src={src ?? "/assets/readytoengage-platformpage-circle.png"}
               width={1000}
               height={1000}
               alt="Schedule a demo"
