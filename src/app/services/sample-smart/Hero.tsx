@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FunctionComponent } from "react";
+import type { FunctionComponent } from "react";
 import EmailButton from "../../EmailButton";
 
 const products = [
@@ -15,11 +15,12 @@ const products = [
   "/assets/samplesmart/products/product-10.png",
   "/assets/samplesmart/products/product-11.png",
   "/assets/samplesmart/products/product-12.png",
-  "/assets/samplesmart/products/product-13.png",
 ];
-interface iHeroProps {}
 
-const Hero: FunctionComponent<iHeroProps> = ({}) => {
+type iHeroProps = {};
+
+const Hero: FunctionComponent<iHeroProps> = () => {
+  const middleItemIndex = 5;
   return (
     <div className="px-6 overflow-hidden h-[85vh] relative">
       <div className="w-full h-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative">
@@ -43,8 +44,8 @@ const Hero: FunctionComponent<iHeroProps> = ({}) => {
               className="absolute bottom-0 translate-y hover:-translate-y-4 transition-transform duration-300"
               style={{
                 transformOrigin: "center min(125vw, 150vh)",
-                transform: `translate(0, 10%) rotate(${(i - 6) * 5}deg)`,
-                zIndex: 10 - Math.abs(i - 6),
+                transform: `translate(0, 10%) rotate(${(i - middleItemIndex) * 5}deg)`,
+                zIndex: 10 - Math.abs(i - middleItemIndex),
               }}
             >
               <Image
