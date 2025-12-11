@@ -122,7 +122,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                   : "opacity-0 scale-95 pointer-events-none",
               )}
             >
-              <div className="relative w-3/4 h-3/4">
+              <div className="relative w-full h-full">
                 <Image
                   src="/assets/segments/WomanWaving.png"
                   alt="Target Audience"
@@ -130,7 +130,14 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                   className="object-contain"
                 />
                 {/* 100% Match Badge */}
-                <div className="absolute top-[20%] right-[20%] bg-white shadow-xl rounded-full px-4 py-2 flex items-center gap-2 animate-bounce-slow">
+                <div
+                  className={cn(
+                    "absolute top-[20%] right-[0%] bg-white shadow-xl rounded-full px-4 py-2 flex items-center gap-2 transition-all duration-500",
+                    currentSegment === 0
+                      ? "opacity-100 translate-x-0"
+                      : "opacity-0 -translate-x-10 pointer-events-none",
+                  )}
+                >
                   <div className="bg-emerald-500 rounded-full p-1">
                     <Check className="size-4 text-white stroke-3" />
                   </div>
@@ -166,68 +173,108 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               </div>
             </div>
 
-            <div
+            <svg
               className={cn(
-                "absolute transition-all duration-1000 ease-in-out z-20",
-                currentSegment === 0 &&
-                  "top-[20%] left-[50%] -translate-x-1/2 opacity-0 scale-50",
-                currentSegment === 1 &&
-                  "top-[20%] left-[50%] -translate-x-1/2 opacity-100 scale-100",
-                currentSegment === 2 &&
-                  "top-[15%] left-[50%] -translate-x-1/2 opacity-100 scale-90",
+                "absolute inset-0 w-full h-full z-0 pointer-events-none transition-opacity duration-1000",
+                currentSegment === 1 ? "opacity-100" : "opacity-0",
               )}
+              viewBox="0 0 100 100"
+              preserveAspectRatio="xMidYMid meet"
             >
-              <Image
-                src="/assets/segments/Woman_Circle.png"
-                alt="Profile"
-                width={160}
-                height={160}
-                className="rounded-full shadow-2xl border-4 border-white"
-              />
-            </div>
+              <title>Arrows</title>
+              <defs>
+                <marker
+                  id="arrow"
+                  markerWidth="10"
+                  markerHeight="7"
+                  refX="10"
+                  refY="3.5"
+                  orient="auto"
+                >
+                  <polygon points="0 3.5, 10 0, 10 7" fill="#374151" />
+                </marker>
+              </defs>
 
+              <path
+                d="M 59 26 A 26 26 0 0 1 74 41"
+                fill="none"
+                stroke="#374151"
+                strokeWidth=".5"
+                markerStart="url(#arrow)"
+                orient="auto-start-reverse"
+              />
+
+              <path
+                d="M 41 74 A 26 26 0 0 1 26 59"
+                fill="none"
+                stroke="#374151"
+                strokeWidth=".5"
+                markerStart="url(#arrow)"
+              />
+            </svg>
+            {/* top left image */}
             <div
               className={cn(
-                "absolute top-[45%] left-[10%] transition-all duration-700 delay-100 ease-out",
+                "absolute z-10 transition-all duration-700 ease-out",
                 currentSegment === 1
-                  ? "opacity-100 translate-x-0"
-                  : "opacity-0 -translate-x-10",
+                  ? "top-[35%] left-[35%] opacity-100 -translate-x-1/2 -translate-y-1/2 scale-100"
+                  : "top-[25%] left-[15%] opacity-0 -translate-x-1/2 -translate-y-1/2 scale-90",
               )}
             >
               <Image
                 src="/assets/segments/BeautyProductHand_2.png"
                 alt="Product Experience"
-                width={200}
-                height={200}
+                width={180}
+                height={180}
                 className="drop-shadow-xl"
               />
             </div>
+
+            {/* centre image */}
             <div
               className={cn(
-                "absolute top-[45%] right-[10%] transition-all duration-700 delay-300 ease-out",
+                "absolute z-30 transition-all duration-1000 ease-in-out",
+                "top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2",
+                currentSegment === 0 && "opacity-0 scale-50",
+                currentSegment === 1 && "opacity-100 scale-100",
+                currentSegment === 2 && "opacity-100 scale-90",
+              )}
+            >
+              <Image
+                src="/assets/segments/Woman_Circle.png"
+                alt="Profile"
+                width={250}
+                height={250}
+                className="rounded-full"
+              />
+            </div>
+
+            {/* bottom right image */}
+            <div
+              className={cn(
+                "absolute z-10 transition-all duration-700 delay-200 ease-out",
                 currentSegment === 1
-                  ? "opacity-100 translate-x-0"
-                  : "opacity-0 translate-x-10",
+                  ? "top-[65%] left-[65%] opacity-100 -translate-x-1/2 -translate-y-1/2 scale-100"
+                  : "top-[75%] left-[85%] opacity-0 -translate-x-1/2 -translate-y-1/2 scale-90",
               )}
             >
               <Image
                 src="/assets/segments/SurveyHand_3.png"
                 alt="Digital Engagement"
-                width={200}
-                height={200}
+                width={180}
+                height={180}
                 className="drop-shadow-xl"
               />
             </div>
-
             <div
               className={cn(
-                "absolute inset-0 top-[40%] flex items-center justify-center transition-all duration-700 ease-in-out",
+                "absolute inset-0 top-0 flex items-center justify-center transition-all duration-700 ease-in-out",
                 currentSegment === 2
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-20 pointer-events-none",
               )}
             >
-              <div className="grid grid-cols-2 gap-6 w-3/4 mx-auto">
+              <div className="grid grid-cols-2 gap-12 w-full mx-auto">
                 {[
                   "/assets/segments/BuyNow.png",
                   "/assets/segments/ProductData.png",
