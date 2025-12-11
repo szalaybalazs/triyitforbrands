@@ -122,7 +122,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                   : "opacity-0 scale-95 pointer-events-none",
               )}
             >
-              <div className="relative w-full h-full">
+              <div className="relative w-3/4 h-3/4">
                 <Image
                   src="/assets/segments/WomanWaving.png"
                   alt="Target Audience"
@@ -187,11 +187,11 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                   id="arrow"
                   markerWidth="10"
                   markerHeight="7"
-                  refX="10"
-                  refY="3.5"
+                  refX="8"
+                  refY="2.8"
                   orient="auto"
                 >
-                  <polygon points="0 3.5, 10 0, 10 7" fill="#374151" />
+                  <polygon points="0 2.8, 8 0, 8 5.6" fill="#374151" />
                 </marker>
               </defs>
 
@@ -283,14 +283,23 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                 ].map((src, i) => (
                   <div
                     key={src}
-                    className="relative aspect-video rounded-xl overflow-hidden shadow-lg bg-white transform hover:scale-105 transition-transform"
+                    className={cn(
+                      "relative aspect-video rounded-xl overflow-hidden transform hover:scale-105 transition-transform",
+                      // i % 2 === 0 ? "justify-self-end" : "justify-self-start",
+                    )}
                     style={{ transitionDelay: `${i * 100}ms` }}
                   >
                     <Image
                       src={src}
                       alt="Result"
                       fill
-                      className="object-contain"
+                      className={cn(
+                        "object-contain",
+                        i === 0 && "object-right-bottom",
+                        i === 1 && "object-left-bottom",
+                        i === 2 && "object-right-top",
+                        i === 3 && "object-left-top",
+                      )}
                     />
                   </div>
                 ))}
