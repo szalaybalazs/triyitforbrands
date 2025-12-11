@@ -129,47 +129,44 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                   fill
                   className="object-contain"
                 />
-                {/* 100% Match Badge */}
-                <div
-                  className={cn(
-                    "absolute top-[20%] right-[0%] bg-white shadow-xl rounded-full px-4 py-2 flex items-center gap-2 transition-all duration-500",
-                    currentSegment === 0
-                      ? "opacity-100 translate-x-0"
-                      : "opacity-0 -translate-x-10 pointer-events-none",
-                  )}
-                >
-                  <div className="bg-emerald-500 rounded-full p-1">
-                    <Check className="size-4 text-white stroke-3" />
-                  </div>
-                  <span className="font-bold text-navy text-sm">
-                    100% Match
-                  </span>
-                </div>
-
-                {/* Demographic Checklist */}
-                <ul
-                  className={cn(
-                    "absolute top-1/2 right-0 -translate-y-1/2 flex flex-col gap-2 text-base font-semibold text-slate-700 p-4 bg-white rounded-lg shadow-xl transition-all duration-500",
-                    currentSegment === 0
-                      ? "opacity-100 translate-x-0"
-                      : "opacity-0 -translate-x-10 pointer-events-none",
-                  )}
-                >
-                  {[
-                    "Female",
-                    "Affluent ABC1",
-                    "Boots shopper",
-                    "Sensitive Skin",
-                    "High beauty spend",
-                  ].map((item) => (
-                    <li key={item} className="flex items-center gap-2">
-                      <div className="bg-emerald-100 rounded-full p-0.5">
-                        <Check className="size-4 text-emerald-600 stroke-3" />
+                <div className="absolute top-[10%] right-[-5%]">
+                  <div
+                    className={cn(
+                      "absolute top-[0%] right-[0%] flex flex-col items-start gap-4 transition-all duration-500",
+                      currentSegment === 0
+                        ? "opacity-100 translate-x-0"
+                        : "opacity-0 -translate-x-10 pointer-events-none",
+                    )}
+                  >
+                    {/* 100% Match badge */}
+                    <div className="bg-white shadow-xl rounded-lg px-4 py-2 flex items-center gap-2">
+                      <div className="bg-emerald-500 rounded-full p-1">
+                        <Check className="size-4 text-white stroke-3" />
                       </div>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                      <span className="font-bold text-navy text-sm">
+                        100% Match
+                      </span>
+                    </div>
+
+                    {/* checklist */}
+                    <ul className="flex flex-col gap-2 text-base font-semibold text-slate-700 p-4 bg-white rounded-lg shadow-xl">
+                      {[
+                        "Female",
+                        "Affluent ABC1",
+                        "Boots shopper",
+                        "Sensitive Skin",
+                        "High beauty spend",
+                      ].map((item) => (
+                        <li key={item} className="flex items-center gap-2">
+                          <div className="bg-emerald-100 rounded-full p-0.5">
+                            <Check className="size-4 text-emerald-600 stroke-3" />
+                          </div>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>{" "}
+                </div>
               </div>
             </div>
 
@@ -283,11 +280,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                 ].map((src, i) => (
                   <div
                     key={src}
-                    className={cn(
-                      "relative aspect-video rounded-xl overflow-hidden transform hover:scale-105 transition-transform",
-                      // i % 2 === 0 ? "justify-self-end" : "justify-self-start",
-                    )}
-                    style={{ transitionDelay: `${i * 100}ms` }}
+                    className="relative aspect-video rounded-xl overflow-hidden"
                   >
                     <Image
                       src={src}
