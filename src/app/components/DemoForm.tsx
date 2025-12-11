@@ -155,7 +155,7 @@ export default function DemoForm({ inModal = false }: DemoFormProps) {
                   </label>
                 </div>
               </div>
-            </div>{" "}
+            </div>
           </div>
           <div className="flex justify-center md:col-span-2 text-center mt-4 mb-2">
             <Button appearance="primary" type="button">

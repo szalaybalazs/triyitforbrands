@@ -165,7 +165,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                         </li>
                       ))}
                     </ul>
-                  </div>{" "}
+                  </div>
                 </div>
               </div>
             </div>
