@@ -49,14 +49,14 @@ type iHeroProps = {};
 const Hero: FunctionComponent<iHeroProps> = () => {
   const middleItemIndex = 5;
   return (
-    <div className="px-6 overflow-hidden h-[85vh] relative">
+    <div className="px-6 overflow-hidden h-[90vh] relative bg-[linear-gradient(to_bottom,#1f1a3d,#5ebfc4)]">
       <div className="w-full h-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative">
         <div className="flex flex-col items-center gap-2 w-full flex-1 text-center h-full justify-center">
           <div className="flex-1"></div>
-          <h1 className="text-3xl md:text-6xl 2xl:text-7xl font-bold text-navy mt-2">
+          <h1 className="text-3xl md:text-6xl 2xl:text-7xl font-bold text-white mt-2">
             Performance sampling for results driven brands
           </h1>
-          <p className="text-navy font-medium mt-4 max-w-screen-sm mx-auto md:mx-0">
+          <p className="text-white font-medium mt-4 max-w-screen-sm mx-auto md:mx-0">
             Strategically crafted, hyper-targeted campaigns that fuel growth
           </p>
           <EmailButton className="mt-8" />
@@ -86,8 +86,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
                   width={0}
                   height={0}
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="w-auto h-48 md:h-72 2xl:h-96 pointer-events-auto"
-                  style={{ width: "auto", height: "100%" }}
+                  className="w-auto pointer-events-auto"
                 />
               </div>
             );

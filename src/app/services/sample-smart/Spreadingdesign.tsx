@@ -81,7 +81,7 @@ const SpreadingDesign = () => {
         {/*cards*/}
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-0 md:gap-y-0 items-center justify-items-center mt-4">
           {/* Top Left Card */}
-          <div className="w-full md:col-start-1 md:row-start-2">
+          <div className="w-full md:col-start-1 md:row-start-1">
             <Image
               src="/assets/samplesmart/getmoreback/Win-New-Shoppers.png"
               alt="Win New Shoppers"
@@ -92,7 +92,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Top Right Card */}
-          <div className="w-full md:col-start-3 md:row-start-2">
+          <div className="w-full md:col-start-3 md:row-start-1">
             <Image
               src="/assets/samplesmart/getmoreback/Grow-Awareness.png"
               alt="Grow Awareness"
@@ -103,7 +103,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Centre card */}
-          <div className="col-start-1 row-start-1 md:col-start-2 md:row-start-2">
+          <div className="col-start-1 row-start-1 md:col-start-2 md:row-start-1">
             <Image
               src="/assets/samplesmart/getmoreback/woman-circle.png"
               alt="Woman"
@@ -114,7 +114,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Bottom Left Card */}
-          <div className="w-full md:mb-20 md:col-start-1 md:row-start-3">
+          <div className="w-full md:mb-20 md:col-start-1 md:row-start-2">
             <Image
               src="/assets/samplesmart/getmoreback/GatherDataInsights.png"
               alt="Gather Data Insights"
@@ -125,7 +125,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/*  Bottom Center Card */}
-          <div className="w-full md:col-start-2 md:row-start-3">
+          <div className="w-full md:col-start-2 md:row-start-2">
             <Image
               src="/assets/samplesmart/getmoreback/Secure-Retail-Listings.png"
               alt="Secure Retail Listings"
@@ -136,7 +136,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Bottom Right Card */}
-          <div className="w-full md:mb-20 md:col-start-3 md:row-start-3">
+          <div className="w-full md:mb-20 md:col-start-3 md:row-start-2">
             <Image
               src="/assets/samplesmart/getmoreback/Collect-Content.png"
               alt="Collect Content"
