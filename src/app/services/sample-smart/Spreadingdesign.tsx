@@ -1,10 +1,9 @@
 import Image from "next/image";
-import React from "react";
 
 const SpreadingDesign = () => {
   return (
     <div className="min-h-screen bg-slate-100 rounded-md flex flex-col items-center pt-12 px-4 mb-24">
-      <h2 className="text-2xl md:text-4xl 2xl:text-5xl font-bold text-navy text-center">
+      <h2 className="text-3xl md:text-4xl 2xl:text-5xl font-bold text-navy text-center">
         Get more back from sampling
       </h2>
 
@@ -26,23 +25,23 @@ const SpreadingDesign = () => {
               <polygon points="0 0, 10 3.5, 0 7" fill="#cbd5e1" />
             </marker>
           </defs>
-          {/* Center to Top Left */}
+          {/* Center to Centre Left */}
           <title>Arrows</title>
           <line
             x1="42%"
-            y1="42%"
-            x2="30%"
-            y2="30%"
+            y1="50%"
+            x2="32%"
+            y2="50%"
             stroke="#cbd5e1"
             strokeWidth="2"
             markerEnd="url(#arrowhead)"
           />
-          {/* Center to Top Right */}
+          {/* Center to Centre Right */}
           <line
             x1="58%"
-            y1="42%"
-            x2="70%"
-            y2="30%"
+            y1="50%"
+            x2="68%"
+            y2="50%"
             stroke="#cbd5e1"
             strokeWidth="2"
             markerEnd="url(#arrowhead)"
@@ -80,9 +79,9 @@ const SpreadingDesign = () => {
         </svg>
 
         {/*cards*/}
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 md:grid-rows-3 gap-0 md:gap-y-0 items-center justify-items-center">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-0 md:gap-y-0 items-center justify-items-center mt-4">
           {/* Top Left Card */}
-          <div className="w-full md:col-start-1 md:row-start-1 md:ml-20">
+          <div className="w-full md:col-start-1 md:row-start-2">
             <Image
               src="/assets/samplesmart/getmoreback/Win-New-Shoppers.png"
               alt="Win New Shoppers"
@@ -93,7 +92,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Top Right Card */}
-          <div className="w-full md:col-start-3 md:row-start-1 md:mr-20">
+          <div className="w-full md:col-start-3 md:row-start-2">
             <Image
               src="/assets/samplesmart/getmoreback/Grow-Awareness.png"
               alt="Grow Awareness"
