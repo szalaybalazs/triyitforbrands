@@ -15,6 +15,10 @@ const profiles = [
       "Cat owner",
       "Loves to cook",
     ],
+    chart: {
+      percent: 100,
+      color: "#34C759",
+    },
   },
   {
     name: "Sophie Kim",
@@ -23,6 +27,10 @@ const profiles = [
     city: "Manchester",
     country: "UK",
     features: ["C2DE", "Gen X", "Female", "Dog owner", "Fitness enthusiast"],
+    chart: {
+      percent: 90,
+      color: "#A7E45A",
+    },
   },
   {
     name: "Amarjit Singh",
@@ -38,6 +46,10 @@ const profiles = [
       "Parent",
       "Enjoys gardening",
     ],
+    chart: {
+      percent: 80,
+      color: "#FFD60A",
+    },
   },
   {
     name: "Charlotte Evans",
@@ -53,6 +65,10 @@ const profiles = [
       "Vegan",
       "Cycling fan",
     ],
+    chart: {
+      percent: 70,
+      color: "#FF9F0A",
+    },
   },
   {
     name: "James O'Connor",
@@ -68,6 +84,10 @@ const profiles = [
       "Parent",
       "Golf lover",
     ],
+    chart: {
+      percent: 60,
+      color: "#FF9500",
+    },
   },
 ];
 
@@ -75,51 +95,93 @@ export const ProfileList = () => {
   return (
     <div className="w-full h-full pr-6">
       <div className="flex-col">
-        {profiles.map((profile, i) => (
-          <div
-            key={profile.name}
-            className="bg-white border border-slate-200/40 shadow-lg/5 rounded-xl p-4 max-w-160 relative"
-            style={{
-              zIndex: 10 - Math.abs(i - 2),
-              transform: `translateY(${(i - 2) * -16}px) scale(${
-                1 - Math.abs(i - 2) * 0.05
-              })`,
-            }}
-          >
-            <div className="flex items-center gap-2">
-              <Image
-                src={profile.avatar}
-                alt={profile.name}
-                width={100}
-                height={100}
-                className="size-12 rounded-full object-cover"
-              />
-              <span className="text-navy font-medium">
-                {profile.name} <span className="opacity-40">{profile.age}</span>
-              </span>
-              <img
-                src={
-                  "https://www.svgrepo.com/show/401788/flag-for-united-kingdom.svg"
-                }
-                alt={profile.country}
-                width={100}
-                height={100}
-                className="size-4 rounded-full object-cover"
-              />
-              <span className="text-navy/70 font-medium">{profile.city}</span>
+        {profiles.map((profile, i) => {
+          const r = 14;
+          const circumference = 2 * Math.PI * r;
+          const percent = profile.chart?.percent || 0;
+          const dash = (percent / 100) * circumference;
+
+          return (
+            <div
+              key={profile.name}
+              className="bg-white border border-slate-200/40 shadow-lg/5 rounded-xl p-4 max-w-160 relative flex items-center justify-between gap-4"
+              style={{
+                zIndex: 10 - Math.abs(i - 2),
+                transform: `translateY(${(i - 2) * -16}px) scale(${1 - Math.abs(i - 2) * 0.05})`,
+              }}
+            >
+              <div>
+                <div className="flex items-center gap-2">
+                  <Image
+                    src={profile.avatar}
+                    alt={profile.name}
+                    width={100}
+                    height={100}
+                    className="size-12 rounded-full object-cover"
+                  />
+                  <span className="text-navy font-medium">
+                    {profile.name}{" "}
+                    <span className="opacity-40">{profile.age}</span>
+                  </span>
+                  <img
+                    src="https://www.svgrepo.com/show/401788/flag-for-united-kingdom.svg"
+                    alt={profile.country}
+                    width={100}
+                    height={100}
+                    className="size-4 rounded-full object-cover"
+                  />
+                  <span className="text-navy/70 font-medium">
+                    {profile.city}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 mt-2 flex-wrap">
+                  {profile.features.map((feature) => (
+                    <span
+                      key={feature}
+                      className="text-navy text-sm font-medium bg-slate-100 rounded-full px-2.5 py-0.75"
+                    >
+                      {feature}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <svg className="size-24" viewBox="0 0 36 36">
+                  <title>
+                    {profile.name} - {profile.chart?.percent || 0}%
+                  </title>
+                  <circle
+                    cx="50%"
+                    cy="50%"
+                    r={r}
+                    fill="none"
+                    stroke="#eee"
+                    strokeWidth="3"
+                  />
+                  <circle
+                    cx="50%"
+                    cy="50%"
+                    r={r}
+                    fill="none"
+                    stroke={profile.chart?.color || "#007AFF"}
+                    strokeWidth="6"
+                    strokeDasharray={`${dash} ${circumference}`}
+                    transform="rotate(-90 18 18)"
+                  />{" "}
+                  <text
+                    x="18"
+                    y="20.35"
+                    className="percentage"
+                    textAnchor="middle"
+                    fontSize="6"
+                  >
+                    {profile.chart?.percent || 0}%
+                  </text>
+                </svg>
+              </div>
             </div>
-            <div className="flex items-center gap-2 mt-2 flex-wrap">
-              {profile.features.map((feature) => (
-                <span
-                  key={feature}
-                  className="text-navy text-sm font-medium bg-slate-100 rounded-full px-2.5 py-0.75"
-                >
-                  {feature}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

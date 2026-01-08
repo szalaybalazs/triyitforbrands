@@ -64,7 +64,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
         </div>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-96">
-        <div className="flex items-center justify-center max-w-screen-lg 2xl:max-w-screen-2xl mx-auto h-full relative">
+        <div className="flex items-center justify-center max-w-screen-lg 2xl:max-w-scrfeen-2xl mx-auto h-full relative">
           {products.map((product, i) => {
             const rotation = product.rotate ?? (i - middleItemIndex) * 5;
             const tx = product.translateX ?? "0";
