@@ -124,9 +124,6 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               )}
             >
               <div className="relative w-[80%] h-[80%] flex items-center justify-center">
-                {/* Teal Circle Background */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] aspect-square rounded-full bg-[#65Dba8]/30" />
-
                 <Image
                   src="/assets/segments/WomanWaving.png"
                   alt="Target Audience"
@@ -135,7 +132,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                 />
 
                 {/* Overlays */}
-                <div className="absolute top-[15%] right-[-5%] z-20 flex flex-col gap-4">
+                <div className="absolute top-1/2 left-1/2 translate-x-[120px] -translate-y-[160px] z-20 flex flex-col gap-4">
                   <div
                     className={cn(
                       "flex flex-col items-start gap-3 transition-all duration-500 delay-100",
@@ -145,18 +142,16 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                     )}
                   >
                     {/* Joanna Card */}
-                    <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-2xl p-4 flex flex-col gap-1 min-w-[200px]">
+                    <div className="bg-white rounded-4xl p-4 flex flex-col gap-[-1] min-w-[200px]">
                       <div className="flex items-center gap-2">
-                        <span className="text-emerald-500 font-bold text-lg">
+                        <span className="text-[#53DEAB] font-bold text-3xl">
                           100%
                         </span>
-                        <span className="text-slate-300">•</span>
-                        <span className="text-navy font-semibold text-lg">
-                          Match
-                        </span>
+                        <span className="text-navy">•</span>
+                        <span className="text-navy italic text-lg">Match</span>
                       </div>
                       <div className="flex items-center gap-2 text-slate-600 font-medium">
-                        <span>Joanna</span>
+                        <span className="text-bold text-navy">Joanna</span>
                         <span className="text-lg">🇬🇧</span>
                         <span>London</span>
                       </div>
@@ -176,8 +171,8 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                           className="bg-white/90 backdrop-blur-sm border border-slate-100 shadow-sm rounded-full px-4 py-1.5 flex items-center gap-2 text-slate-700 font-medium text-sm transition-all duration-300"
                           style={{ transitionDelay: `${200 + i * 100}ms` }}
                         >
-                          <div className="bg-emerald-100 rounded-full p-0.5">
-                            <Check className="size-3 text-emerald-600 stroke-3" />
+                          <div className="bg-[#4ED09F] rounded-full p-0.5">
+                            <Check className="size-3 text-white stroke-3" />
                           </div>
                           {item}
                         </div>
@@ -191,7 +186,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
             {/* Step 2 & 3: Central Woman Circle */}
             <div
               className={cn(
-                "absolute z-30 transition-all duration-1000 ease-in-out bg-[#65Dba8]/30 rounded-full",
+                "absolute z-30 transition-all duration-1000 ease-in-out rounded-full",
                 "top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2",
                 currentSegment === 0 && "opacity-0 scale-50 w-0 h-0",
                 currentSegment === 1 &&
@@ -204,43 +199,49 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                 src="/assets/segments/Woman_Circle.png"
                 alt="Profile"
                 fill
-                className="rounded-full object-cover p-4" // Added padding to show circle border/bg
+                className="rounded-full object-cover"
               />
             </div>
 
             {/* Step 2: Floating Hands */}
-            <div
-              className={cn(
-                "absolute z-20 transition-all duration-700 ease-out",
-                currentSegment === 1
-                  ? "top-[30%] left-[20%] opacity-100 scale-100"
-                  : "top-[40%] left-[20%] opacity-0 scale-90",
-              )}
-            >
-              <Image
-                src="/assets/segments/BeautyProductHand_2.png"
-                alt="Product Experience"
-                width={200}
-                height={200}
-                className="drop-shadow-2xl"
-              />
+            {/* Physical engagement: Top Left */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-[220px] -translate-y-[200px] z-20">
+              <div
+                className={cn(
+                  "transition-all duration-700 ease-out origin-center",
+                  currentSegment === 1
+                    ? "opacity-100 scale-100"
+                    : "opacity-0 scale-90",
+                )}
+              >
+                <Image
+                  src="/assets/segments/BeautyProductHand_2.png"
+                  alt="Product Experience"
+                  width={200}
+                  height={200}
+                  className="drop-shadow-2xl"
+                />
+              </div>
             </div>
 
-            <div
-              className={cn(
-                "absolute z-20 transition-all duration-700 delay-100 ease-out",
-                currentSegment === 1
-                  ? "top-[60%] right-[15%] opacity-100 scale-100"
-                  : "top-[70%] right-[15%] opacity-0 scale-90",
-              )}
-            >
-              <Image
-                src="/assets/segments/SurveyHand_3.png"
-                alt="Digital Engagement"
-                width={200}
-                height={200}
-                className="drop-shadow-2xl"
-              />
+            {/* Digital engagement: Bottom Right */}
+            <div className="absolute top-1/2 left-1/2 translate-x-[20px] translate-y-[10px] z-20">
+              <div
+                className={cn(
+                  "transition-all duration-700 delay-100 ease-out origin-center",
+                  currentSegment === 1
+                    ? "opacity-100 scale-100"
+                    : "opacity-0 scale-90",
+                )}
+              >
+                <Image
+                  src="/assets/segments/SurveyHand_3.png"
+                  alt="Digital Engagement"
+                  width={200}
+                  height={200}
+                  className="drop-shadow-2xl"
+                />
+              </div>
             </div>
 
             {/* Step 3: Result Cards */}
@@ -253,82 +254,90 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               )}
             >
               {/* Social Post (Top Left) */}
-              <div
-                className={cn(
-                  "absolute transition-all duration-700 delay-100",
-                  currentSegment === 2
-                    ? "top-[5%] left-[5%] translate-y-0"
-                    : "top-[15%] left-[5%] translate-y-10 opacity-0",
-                )}
-              >
-                <div className="bg-white p-2 rounded-xl shadow-xl rotate-[-6deg] w-[180px]">
-                  <Image
-                    src="/assets/segments/SocialPost.png"
-                    alt="Social"
-                    width={180}
-                    height={180}
-                    className="w-full rounded-lg"
-                  />
+              <div className="absolute top-1/2 left-1/2 -translate-x-[260px] -translate-y-[280px]">
+                <div
+                  className={cn(
+                    "transition-all duration-700 delay-100",
+                    currentSegment === 2
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-10 opacity-0",
+                  )}
+                >
+                  <div className="p-2 w-[180px]">
+                    <Image
+                      src="/assets/segments/SocialPost.png"
+                      alt="Social"
+                      width={180}
+                      height={180}
+                      className="w-full rounded-lg"
+                    />
+                  </div>
                 </div>
               </div>
 
               {/* Reviews (Top Right) */}
-              <div
-                className={cn(
-                  "absolute transition-all duration-700 delay-200",
-                  currentSegment === 2
-                    ? "top-[10%] right-[5%] translate-y-0"
-                    : "top-[20%] right-[5%] translate-y-10 opacity-0",
-                )}
-              >
-                <div className="bg-white p-3 rounded-xl shadow-xl rotate-[4deg] w-[200px]">
-                  <Image
-                    src="/assets/segments/Reviews.png"
-                    alt="Reviews"
-                    width={200}
-                    height={100}
-                    className="w-full rounded-lg"
-                  />
+              <div className="absolute top-1/2 left-1/2 translate-x-[220px] -translate-y-[240px]">
+                <div
+                  className={cn(
+                    "transition-all duration-700 delay-200",
+                    currentSegment === 2
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-10 opacity-0",
+                  )}
+                >
+                  <div className="p-3 rounded-xl w-[200px]">
+                    <Image
+                      src="/assets/segments/Reviews.png"
+                      alt="Reviews"
+                      width={200}
+                      height={100}
+                      className="w-full rounded-lg"
+                    />
+                  </div>
                 </div>
               </div>
 
               {/* Data (Bottom Left) */}
-              <div
-                className={cn(
-                  "absolute transition-all duration-700 delay-300",
-                  currentSegment === 2
-                    ? "bottom-[15%] left-[2%] translate-y-0"
-                    : "bottom-[5%] left-[2%] translate-y-10 opacity-0",
-                )}
-              >
-                <div className="bg-white p-2 rounded-xl shadow-xl rotate-[3deg] w-[220px]">
-                  <Image
-                    src="/assets/segments/ProductData.png"
-                    alt="Data"
-                    width={220}
-                    height={140}
-                    className="w-full rounded-lg"
-                  />
+              <div className="absolute top-1/2 left-1/2 -translate-x-[280px] translate-y-[160px]">
+                <div
+                  className={cn(
+                    "transition-all duration-700 delay-300",
+                    currentSegment === 2
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-10 opacity-0",
+                  )}
+                >
+                  <div className="p-2 rounded-xl w-[220px]">
+                    <Image
+                      src="/assets/segments/ProductData.png"
+                      alt="Data"
+                      width={220}
+                      height={140}
+                      className="w-full rounded-lg"
+                    />
+                  </div>
                 </div>
               </div>
 
               {/* Buy Now (Bottom Right) */}
-              <div
-                className={cn(
-                  "absolute transition-all duration-700 delay-400",
-                  currentSegment === 2
-                    ? "bottom-[10%] right-[5%] translate-y-0"
-                    : "bottom-[0%] right-[5%] translate-y-10 opacity-0",
-                )}
-              >
-                <div className="bg-emerald-600 p-1 rounded-xl shadow-xl -rotate-[3deg] w-[160px] hover:scale-105 transition-transform cursor-pointer">
-                  <Image
-                    src="/assets/segments/BuyNow.png"
-                    alt="Buy Now"
-                    width={160}
-                    height={60}
-                    className="w-full rounded-lg"
-                  />
+              <div className="absolute top-1/2 left-1/2 translate-x-[200px] translate-y-[220px]">
+                <div
+                  className={cn(
+                    "transition-all duration-700 delay-400",
+                    currentSegment === 2
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-10 opacity-0",
+                  )}
+                >
+                  <div className="p-1 rounded-xl w-[160px] hover:scale-105 transition-transform cursor-pointer">
+                    <Image
+                      src="/assets/segments/BuyNow.png"
+                      alt="Buy Now"
+                      width={160}
+                      height={60}
+                      className="w-full rounded-lg"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
