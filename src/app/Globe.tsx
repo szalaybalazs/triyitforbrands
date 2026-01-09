@@ -13,7 +13,16 @@ const Globe: FunctionComponent = () => {
     MarkerScreenPosition[]
   >([]);
 
-  // Memoize markers array to prevent recreation on every render
+  const userIcons = useMemo(
+    () => [
+      ["female", "location", "dogowner", "book"],
+      ["male", "location", "likes", "catowner"],
+      ["female", "location", "book", "money2"],
+      ["male", "location", "gym", "money"],
+    ],
+    [],
+  );
+
   const markers = useMemo(
     () => [
       {
@@ -33,6 +42,12 @@ const Globe: FunctionComponent = () => {
         ...latLngToAngles(35.6762, 139.6503),
         color: "#0000ff",
         label: "Tokyo",
+      },
+      {
+        id: "reykjavik",
+        ...latLngToAngles(64.1466, -21.9426),
+        color: "#ffff00",
+        label: "Reykjavík",
       },
     ],
     [],
@@ -88,7 +103,7 @@ const Globe: FunctionComponent = () => {
 
                 {/* 2x2 icons layout*/}
                 <div className="flex flex-wrap w-[160px] ">
-                  {["female", "location", "catowner", "book"].map((icon) => (
+                  {userIcons[index % 4].map((icon) => (
                     <div
                       key={icon}
                       className="w-1/2 flex items-center justify-center scale-130"
