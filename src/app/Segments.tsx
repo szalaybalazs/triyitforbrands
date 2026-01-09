@@ -254,7 +254,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               )}
             >
               {/* Social Post (Top Left) */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-[260px] -translate-y-[280px]">
+              <div className="absolute top-1/2 left-1/2 -translate-x-[200px] -translate-y-[200px]">
                 <div
                   className={cn(
                     "transition-all duration-700 delay-100",
@@ -276,7 +276,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               </div>
 
               {/* Reviews (Top Right) */}
-              <div className="absolute top-1/2 left-1/2 translate-x-[220px] -translate-y-[240px]">
+              <div className="absolute top-1/2 left-1/2 translate-x-[50px] -translate-y-[150px] z-50">
                 <div
                   className={cn(
                     "transition-all duration-700 delay-200",
@@ -298,7 +298,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               </div>
 
               {/* Data (Bottom Left) */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-[280px] translate-y-[160px]">
+              <div className="absolute top-1/2 left-1/2 -translate-x-[260px] translate-y-[25px]">
                 <div
                   className={cn(
                     "transition-all duration-700 delay-300",
@@ -320,7 +320,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               </div>
 
               {/* Buy Now (Bottom Right) */}
-              <div className="absolute top-1/2 left-1/2 translate-x-[200px] translate-y-[220px]">
+              <div className="absolute top-1/2 left-1/2 translate-x-[50px] translate-y-[40px]">
                 <div
                   className={cn(
                     "transition-all duration-700 delay-400",
@@ -329,7 +329,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                       : "translate-y-10 opacity-0",
                   )}
                 >
-                  <div className="p-1 rounded-xl w-[160px] hover:scale-105 transition-transform cursor-pointer">
+                  <div className="p-1 rounded-xl w-[200px] hover:scale-105 transition-transform cursor-pointer">
                     <Image
                       src="/assets/segments/BuyNow.png"
                       alt="Buy Now"
