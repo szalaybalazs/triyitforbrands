@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const features: Record<
   string,
@@ -154,7 +154,7 @@ export const Features = () => {
 
   const feature = features[currentProduct];
 
-  const _handleNextProduct = () => {
+  const _handleNextProduct = useCallback(() => {
     clearTimeout(timeout.current!);
     setCurrentProduct((prev) => {
       const productIndex = PRODUCTS.indexOf(prev);
@@ -166,18 +166,18 @@ export const Features = () => {
     timeout.current = setTimeout(() => {
       _handleNextProduct();
     }, TOTAL_DURATION / PRODUCTS.length);
-  };
+  }, []);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   useEffect(() => {
     _handleNextProduct();
 
     return () => {
       if (timeout.current) clearTimeout(timeout.current);
     };
-  }, []);
+  }, [_handleNextProduct]);
 
   const _handleProductClick = (product: string) => {
+    if (timeout.current) clearTimeout(timeout.current);
     setCurrentProduct(product);
     lastChangeRef.current = Date.now();
     timeout.current = setTimeout(() => {
