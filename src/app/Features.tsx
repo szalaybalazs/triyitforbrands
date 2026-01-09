@@ -201,7 +201,7 @@ export const Features = () => {
                 style={{
                   opacity: 0,
                   transform: "translateY(40%)",
-                  animation: `slide-up 700ms ease-out forwards ${
+                  animation: `slide-up 1000ms ease-out forwards ${
                     index * 320
                   }ms`,
                 }}
