@@ -10,6 +10,7 @@ export type FloaterImage = {
   duration: number;
   delay: number;
   isBehind?: boolean;
+  scale?: number;
 };
 
 interface iFloatingImageProps {
@@ -17,6 +18,7 @@ interface iFloatingImageProps {
   floaterScale?: number;
   mainImage: string;
   imageClassName?: string;
+  floaterClassName?: string;
 }
 
 const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
@@ -24,6 +26,7 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
   floaterScale,
   mainImage,
   imageClassName,
+  floaterClassName,
 }) => {
   const floaterRefs = useRef<HTMLDivElement[]>([]);
 
@@ -55,8 +58,6 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
     };
   }, [_handleMouseMove]);
 
-  console.log({ floaterScale });
-
   return (
     <div className="w-full h-full object-cover flex items-center justify-center">
       <Image
@@ -84,9 +85,9 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
             alt="hero"
             height={128}
             width={0}
-            className="h-12 w-auto"
+            className={cn("h-12 w-auto", floaterClassName)}
             unoptimized
-            style={{ scale: floaterScale ?? 1.2 }}
+            style={{ scale: (floaterScale ?? 1.2) * (floater.scale ?? 1) }}
           />
         </div>
       ))}

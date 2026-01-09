@@ -14,7 +14,6 @@ import Section from "../Section";
 import Segments from "../Segments";
 import Solutions from "../Solutions";
 import Testimonials from "../Testimonials";
-import { HeroImage } from "./HeroImage";
 
 export const metadata: Metadata = {
   title: "Our Platform - Triyit for Brands",
@@ -33,7 +32,17 @@ export const page = () => {
       <Hero
         title="Powerful Technology built on a global community of real humans"
         description="Effortlessly engage any target audience and XXX brand growth at speed, scale, and a fraction of the cost"
-        image={<HeroImage />}
+        image={
+          <div className="w-full h-full flex items-center justify-center">
+            <Image
+              src="/assets/products/hero.png"
+              alt="Products page hero image"
+              width={1335}
+              height={1341}
+              className="size-96 lg:size-112 object-contain"
+            />
+          </div>
+        }
       />
       <Segments />
       <Section

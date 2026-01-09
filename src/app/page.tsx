@@ -29,28 +29,32 @@ export const metadata: Metadata = {
 
 const floaterImages: FloaterImage[] = [
   {
-    asset: "/assets/hero/float-1.png",
-    offset: "160px",
+    asset: "/assets/hero/float-purchaseintent.png",
+    offset: "190px",
     duration: 87,
-    delay: 0.1,
+    delay: 0.65,
+    scale: 1.2,
   },
   {
-    asset: "/assets/hero/float-2.png",
-    offset: "200px",
+    asset: "/assets/hero/float-graph.png",
+    offset: "230px",
     duration: 78,
-    delay: 0.32,
+    delay: 0.85,
+    isBehind: true,
   },
   {
-    asset: "/assets/hero/float-3.png",
+    asset: "/assets/hero/float-xxx.png",
     offset: "220px",
     duration: 92,
-    delay: 0.8,
+    delay: 0.35,
+    scale: 1.2,
   },
   {
-    asset: "/assets/hero/float-4.png",
-    offset: "210px",
+    asset: "/assets/hero/float-lovedit.png",
+    offset: "180px",
     duration: 84,
-    delay: 0.6,
+    delay: 0.15,
+    scale: 1.2,
   },
 ];
 
@@ -72,6 +76,8 @@ export default function Home() {
             mainImage={"/assets/hero/center.png"}
             floaterImages={floaterImages}
             imageClassName="lg:size-112"
+            floaterClassName="h-auto w-32"
+            floaterScale={1}
           />
         }
       />
