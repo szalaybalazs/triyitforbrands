@@ -71,6 +71,7 @@ export default function Home() {
           <FloatingImage
             mainImage={"/assets/hero/center.png"}
             floaterImages={floaterImages}
+            imageClassName="lg:size-112"
           />
         }
       />

@@ -33,17 +33,17 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Centre card */}
-          <div className="relative col-start-1 row-start-1 md:col-start-2 md:row-start-1">
+          <div className="relative col-start-1 row-start-1 md:col-start-2 md:row-start-1 z-20">
             <Image
               src="/assets/samplesmart/getmoreback/woman-circle.png"
               alt="Woman"
               width={1000}
               height={1000}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover hidden"
             />
             {/*Arrows*/}
             <svg
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-[300%] h-[200%] pointer-events-none hidden md:block"
+              className="absolute bg-red-400 top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none hidden md:block"
               style={{ zIndex: -1 }}
             >
               <defs>
@@ -61,30 +61,30 @@ const SpreadingDesign = () => {
               {/* Center to Centre Left */}
               <title>Arrows</title>
               <line
-                x1="42%"
-                y1="50%"
+                x1="43%"
+                y1="25%"
                 x2="32%"
-                y2="50%"
+                y2="25%"
                 stroke="#cbd5e1"
                 strokeWidth="2"
                 markerEnd="url(#arrowhead)"
               />
               {/* Center to Centre Right */}
               <line
-                x1="58%"
-                y1="50%"
+                x1="57%"
+                y1="25%"
                 x2="68%"
-                y2="50%"
+                y2="25%"
                 stroke="#cbd5e1"
                 strokeWidth="2"
                 markerEnd="url(#arrowhead)"
               />
               {/* Center to Bottom Left */}
               <line
-                x1="42%"
-                y1="58%"
-                x2="30%"
-                y2="70%"
+                x1="45%"
+                y1="35%"
+                x2="32%"
+                y2="65%"
                 stroke="#cbd5e1"
                 strokeWidth="2"
                 markerEnd="url(#arrowhead)"
@@ -92,19 +92,19 @@ const SpreadingDesign = () => {
               {/* Center to Bottom Center */}
               <line
                 x1="50%"
-                y1="62%"
+                y1="40%"
                 x2="50%"
-                y2="71%"
+                y2="60%"
                 stroke="#cbd5e1"
                 strokeWidth="2"
                 markerEnd="url(#arrowhead)"
               />
               {/* Center to Bottom Right */}
               <line
-                x1="58%"
-                y1="58%"
-                x2="70%"
-                y2="70%"
+                x1="55%"
+                y1="35%"
+                x2="68%"
+                y2="65%"
                 stroke="#cbd5e1"
                 strokeWidth="2"
                 markerEnd="url(#arrowhead)"

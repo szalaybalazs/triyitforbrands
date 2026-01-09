@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { type FunctionComponent, useEffect, useRef } from "react";
+import { type FunctionComponent, useCallback, useEffect, useRef } from "react";
+import { cn } from "@/app/cn";
 
 export type FloaterImage = {
   asset: string;
@@ -15,16 +16,18 @@ interface iFloatingImageProps {
   floaterImages: FloaterImage[];
   floaterScale?: number;
   mainImage: string;
+  imageClassName?: string;
 }
 
 const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
   floaterImages,
   floaterScale,
   mainImage,
+  imageClassName,
 }) => {
   const floaterRefs = useRef<HTMLDivElement[]>([]);
 
-  const _handleMouseMove = (e: MouseEvent) => {
+  const _handleMouseMove = useCallback((e: MouseEvent) => {
     const x = e.clientX;
     const y = e.clientY;
 
@@ -43,14 +46,14 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
         `${((distanceY / 120) * (index + 2)) / 2}px`,
       );
     });
-  };
+  }, []);
 
   useEffect(() => {
     window.addEventListener("mousemove", _handleMouseMove);
     return () => {
       window.removeEventListener("mousemove", _handleMouseMove);
     };
-  }, []);
+  }, [_handleMouseMove]);
 
   console.log({ floaterScale });
 
@@ -61,7 +64,7 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
         alt="hero"
         width={1000}
         height={1000}
-        className="aspect-square object-cover size-96"
+        className={cn("aspect-square object-cover size-96", imageClassName)}
       />
       {floaterImages.map((floater, index) => (
         <div
