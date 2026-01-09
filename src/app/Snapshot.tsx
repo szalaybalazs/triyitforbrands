@@ -7,6 +7,7 @@ import SampleSmart from "@/app/logos/SampleSmart";
 import { cn } from "./cn";
 
 interface iSnapshot {
+  brand: string;
   brandLogo: string;
   productLogo: string;
   title: string;
@@ -20,6 +21,7 @@ interface iSnapshot {
 
 const snapshots: iSnapshot[] = [
   {
+    brand: "Sapling",
     brandLogo: "/assets/casestudy/sapling.png",
     productLogo: "/assets/casestudy/Sapling_Product.png",
     title: "Performance Sampling",
@@ -49,6 +51,7 @@ const snapshots: iSnapshot[] = [
     ],
   },
   {
+    brand: "Vital",
     brandLogo: "/assets/casestudy/vital.png",
     productLogo: "/assets/casestudy/Vital_Product.png",
     title: "Performance Sampling",

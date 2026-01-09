@@ -114,6 +114,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
         </div>
         <div className="sticky col-span-3 top-12 h-fit hidden md:flex md:h-[85vh] items-center justify-center overflow-hidden">
           <div className="relative w-full h-full max-w-2xl max-h-[800px]">
+            {/* Step 1: Target Audience */}
             <div
               className={cn(
                 "absolute inset-0 transition-all duration-700 ease-in-out flex items-center justify-center",
@@ -122,180 +123,213 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                   : "opacity-0 scale-95 pointer-events-none",
               )}
             >
-              <div className="relative w-3/4 h-3/4">
+              <div className="relative w-[80%] h-[80%] flex items-center justify-center">
+                {/* Teal Circle Background */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] aspect-square rounded-full bg-[#65Dba8]/30" />
+
                 <Image
                   src="/assets/segments/WomanWaving.png"
                   alt="Target Audience"
                   fill
-                  className="object-contain"
+                  className="object-contain z-10"
                 />
-                <div className="absolute top-[10%] right-[-5%]">
+
+                {/* Overlays */}
+                <div className="absolute top-[15%] right-[-5%] z-20 flex flex-col gap-4">
                   <div
                     className={cn(
-                      "absolute top-[0%] right-[0%] flex flex-col items-start gap-4 transition-all duration-500",
+                      "flex flex-col items-start gap-3 transition-all duration-500 delay-100",
                       currentSegment === 0
                         ? "opacity-100 translate-x-0"
-                        : "opacity-0 -translate-x-10 pointer-events-none",
+                        : "opacity-0 -translate-x-10",
                     )}
                   >
-                    {/* 100% Match badge */}
-                    <div className="bg-white shadow-xl rounded-lg px-4 py-2 flex items-center gap-2">
-                      <div className="bg-emerald-500 rounded-full p-1">
-                        <Check className="size-4 text-white stroke-3" />
+                    {/* Joanna Card */}
+                    <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-2xl p-4 flex flex-col gap-1 min-w-[200px]">
+                      <div className="flex items-center gap-2">
+                        <span className="text-emerald-500 font-bold text-lg">
+                          100%
+                        </span>
+                        <span className="text-slate-300">•</span>
+                        <span className="text-navy font-semibold text-lg">
+                          Match
+                        </span>
                       </div>
-                      <span className="font-bold text-navy text-sm">
-                        100% Match
-                      </span>
+                      <div className="flex items-center gap-2 text-slate-600 font-medium">
+                        <span>Joanna</span>
+                        <span className="text-lg">🇬🇧</span>
+                        <span>London</span>
+                      </div>
                     </div>
 
-                    {/* checklist */}
-                    <ul className="flex flex-col gap-2 text-base font-semibold text-slate-700 p-4 bg-white rounded-lg shadow-xl">
+                    {/* Pill List */}
+                    <div className="flex flex-col gap-2 items-start">
                       {[
-                        "Female",
-                        "Affluent ABC1",
-                        "Boots shopper",
-                        "Sensitive Skin",
-                        "High beauty spend",
-                      ].map((item) => (
-                        <li key={item} className="flex items-center gap-2">
+                        "Healthy Diet",
+                        "Cat owner",
+                        "ABC1",
+                        "Parent",
+                        "Millenial",
+                      ].map((item, i) => (
+                        <div
+                          key={item}
+                          className="bg-white/90 backdrop-blur-sm border border-slate-100 shadow-sm rounded-full px-4 py-1.5 flex items-center gap-2 text-slate-700 font-medium text-sm transition-all duration-300"
+                          style={{ transitionDelay: `${200 + i * 100}ms` }}
+                        >
                           <div className="bg-emerald-100 rounded-full p-0.5">
-                            <Check className="size-4 text-emerald-600 stroke-3" />
+                            <Check className="size-3 text-emerald-600 stroke-3" />
                           </div>
                           {item}
-                        </li>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <svg
-              className={cn(
-                "absolute inset-0 w-full h-full z-0 pointer-events-none transition-opacity duration-1000",
-                currentSegment === 1 ? "opacity-100" : "opacity-0",
-              )}
-              viewBox="0 0 100 100"
-              preserveAspectRatio="xMidYMid meet"
-            >
-              <title>Arrows</title>
-              <defs>
-                <marker
-                  id="arrow"
-                  markerWidth="10"
-                  markerHeight="7"
-                  refX="8"
-                  refY="2.8"
-                  orient="auto"
-                >
-                  <polygon points="0 2.8, 8 0, 8 5.6" fill="#374151" />
-                </marker>
-              </defs>
-
-              <path
-                d="M 59 26 A 26 26 0 0 1 74 41"
-                fill="none"
-                stroke="#374151"
-                strokeWidth=".5"
-                markerStart="url(#arrow)"
-                orient="auto-start-reverse"
-              />
-
-              <path
-                d="M 41 74 A 26 26 0 0 1 26 59"
-                fill="none"
-                stroke="#374151"
-                strokeWidth=".5"
-                markerStart="url(#arrow)"
-              />
-            </svg>
-            {/* top left image */}
+            {/* Step 2 & 3: Central Woman Circle */}
             <div
               className={cn(
-                "absolute z-10 transition-all duration-700 ease-out",
-                currentSegment === 1
-                  ? "top-[35%] left-[35%] opacity-100 -translate-x-1/2 -translate-y-1/2 scale-100"
-                  : "top-[25%] left-[15%] opacity-0 -translate-x-1/2 -translate-y-1/2 scale-90",
-              )}
-            >
-              <Image
-                src="/assets/segments/BeautyProductHand_2.png"
-                alt="Product Experience"
-                width={180}
-                height={180}
-                className="drop-shadow-xl"
-              />
-            </div>
-
-            {/* centre image */}
-            <div
-              className={cn(
-                "absolute z-30 transition-all duration-1000 ease-in-out",
+                "absolute z-30 transition-all duration-1000 ease-in-out bg-[#65Dba8]/30 rounded-full",
                 "top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2",
-                currentSegment === 0 && "opacity-0 scale-50",
-                currentSegment === 1 && "opacity-100 scale-100",
-                currentSegment === 2 && "opacity-100 scale-90",
+                currentSegment === 0 && "opacity-0 scale-50 w-0 h-0",
+                currentSegment === 1 &&
+                  "opacity-100 scale-100 w-[280px] h-[280px]",
+                currentSegment === 2 &&
+                  "opacity-100 scale-90 w-[280px] h-[280px]",
               )}
             >
               <Image
                 src="/assets/segments/Woman_Circle.png"
                 alt="Profile"
-                width={250}
-                height={250}
-                className="rounded-full"
+                fill
+                className="rounded-full object-cover p-4" // Added padding to show circle border/bg
               />
             </div>
 
-            {/* bottom right image */}
+            {/* Step 2: Floating Hands */}
             <div
               className={cn(
-                "absolute z-10 transition-all duration-700 delay-200 ease-out",
+                "absolute z-20 transition-all duration-700 ease-out",
                 currentSegment === 1
-                  ? "top-[65%] left-[65%] opacity-100 -translate-x-1/2 -translate-y-1/2 scale-100"
-                  : "top-[75%] left-[85%] opacity-0 -translate-x-1/2 -translate-y-1/2 scale-90",
+                  ? "top-[30%] left-[20%] opacity-100 scale-100"
+                  : "top-[40%] left-[20%] opacity-0 scale-90",
+              )}
+            >
+              <Image
+                src="/assets/segments/BeautyProductHand_2.png"
+                alt="Product Experience"
+                width={200}
+                height={200}
+                className="drop-shadow-2xl"
+              />
+            </div>
+
+            <div
+              className={cn(
+                "absolute z-20 transition-all duration-700 delay-100 ease-out",
+                currentSegment === 1
+                  ? "top-[60%] right-[15%] opacity-100 scale-100"
+                  : "top-[70%] right-[15%] opacity-0 scale-90",
               )}
             >
               <Image
                 src="/assets/segments/SurveyHand_3.png"
                 alt="Digital Engagement"
-                width={180}
-                height={180}
-                className="drop-shadow-xl"
+                width={200}
+                height={200}
+                className="drop-shadow-2xl"
               />
             </div>
+
+            {/* Step 3: Result Cards */}
             <div
               className={cn(
-                "absolute inset-0 top-0 flex items-center justify-center transition-all duration-700 ease-in-out",
+                "absolute inset-0 transition-all duration-700 ease-in-out",
                 currentSegment === 2
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-20 pointer-events-none",
+                  ? "opacity-100 visible"
+                  : "opacity-0 invisible pointer-events-none",
               )}
             >
-              <div className="grid grid-cols-2 gap-12 w-full mx-auto">
-                {[
-                  "/assets/segments/BuyNow.png",
-                  "/assets/segments/ProductData.png",
-                  "/assets/segments/Reviews.png",
-                  "/assets/segments/SocialPost.png",
-                ].map((src, i) => (
-                  <div
-                    key={src}
-                    className="relative aspect-video rounded-xl overflow-hidden"
-                  >
-                    <Image
-                      src={src}
-                      alt="Result"
-                      fill
-                      className={cn(
-                        "object-contain",
-                        i === 0 && "object-right-bottom",
-                        i === 1 && "object-left-bottom",
-                        i === 2 && "object-right-top",
-                        i === 3 && "object-left-top",
-                      )}
-                    />
-                  </div>
-                ))}
+              {/* Social Post (Top Left) */}
+              <div
+                className={cn(
+                  "absolute transition-all duration-700 delay-100",
+                  currentSegment === 2
+                    ? "top-[5%] left-[5%] translate-y-0"
+                    : "top-[15%] left-[5%] translate-y-10 opacity-0",
+                )}
+              >
+                <div className="bg-white p-2 rounded-xl shadow-xl rotate-[-6deg] w-[180px]">
+                  <Image
+                    src="/assets/segments/SocialPost.png"
+                    alt="Social"
+                    width={180}
+                    height={180}
+                    className="w-full rounded-lg"
+                  />
+                </div>
+              </div>
+
+              {/* Reviews (Top Right) */}
+              <div
+                className={cn(
+                  "absolute transition-all duration-700 delay-200",
+                  currentSegment === 2
+                    ? "top-[10%] right-[5%] translate-y-0"
+                    : "top-[20%] right-[5%] translate-y-10 opacity-0",
+                )}
+              >
+                <div className="bg-white p-3 rounded-xl shadow-xl rotate-[4deg] w-[200px]">
+                  <Image
+                    src="/assets/segments/Reviews.png"
+                    alt="Reviews"
+                    width={200}
+                    height={100}
+                    className="w-full rounded-lg"
+                  />
+                </div>
+              </div>
+
+              {/* Data (Bottom Left) */}
+              <div
+                className={cn(
+                  "absolute transition-all duration-700 delay-300",
+                  currentSegment === 2
+                    ? "bottom-[15%] left-[2%] translate-y-0"
+                    : "bottom-[5%] left-[2%] translate-y-10 opacity-0",
+                )}
+              >
+                <div className="bg-white p-2 rounded-xl shadow-xl rotate-[3deg] w-[220px]">
+                  <Image
+                    src="/assets/segments/ProductData.png"
+                    alt="Data"
+                    width={220}
+                    height={140}
+                    className="w-full rounded-lg"
+                  />
+                </div>
+              </div>
+
+              {/* Buy Now (Bottom Right) */}
+              <div
+                className={cn(
+                  "absolute transition-all duration-700 delay-400",
+                  currentSegment === 2
+                    ? "bottom-[10%] right-[5%] translate-y-0"
+                    : "bottom-[0%] right-[5%] translate-y-10 opacity-0",
+                )}
+              >
+                <div className="bg-emerald-600 p-1 rounded-xl shadow-xl -rotate-[3deg] w-[160px] hover:scale-105 transition-transform cursor-pointer">
+                  <Image
+                    src="/assets/segments/BuyNow.png"
+                    alt="Buy Now"
+                    width={160}
+                    height={60}
+                    className="w-full rounded-lg"
+                  />
+                </div>
               </div>
             </div>
           </div>
