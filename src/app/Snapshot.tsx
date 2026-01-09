@@ -7,7 +7,6 @@ import SampleSmart from "@/app/logos/SampleSmart";
 import { cn } from "./cn";
 
 interface iSnapshot {
-  brand: string;
   brandLogo: string;
   productLogo: string;
   title: string;
@@ -21,7 +20,6 @@ interface iSnapshot {
 
 const snapshots: iSnapshot[] = [
   {
-    brand: "Sapling",
     brandLogo: "/assets/casestudy/sapling.png",
     productLogo: "/assets/casestudy/Sapling_Product.png",
     title: "Performance Sampling",
@@ -51,7 +49,6 @@ const snapshots: iSnapshot[] = [
     ],
   },
   {
-    brand: "VITAL",
     brandLogo: "/assets/casestudy/vital.png",
     productLogo: "/assets/casestudy/Vital_Product.png",
     title: "Performance Sampling",
@@ -116,11 +113,8 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
           </div>
 
           <div className="flex flex-col gap-2 flex-[3]">
-            <span className="flex items-center justify-center md:justify-start h-20">
-              <SampleSmart />
-            </span>
-            <span className="text-sm font-semibold text-brand">
-              {snapshot.brand}
+            <span className="flex items-center justify-center md:justify-start">
+              <SampleSmart className="h-12" />
             </span>
             <h2 className="text-lg md:text-1xl lg:text-2xl font-bold text-navy">
               {snapshot.title}
@@ -159,6 +153,7 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
         <footer className="mt-16 mb-8 flex flex-col items-center gap-8">
           <div className="flex items-center gap-2 justify-center">
             <button
+              type="button"
               onClick={_handlePrevious}
               className="size-8 rounded-full flex items-center justify-center hover:bg-slate-200/50 active:scale-95 transition-all duration-300 cursor-pointer"
             >
@@ -166,6 +161,8 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
             </button>
             {snapshots.map((_, i) => {
               return (
+                // biome-ignore lint/a11y/noStaticElementInteractions: <explanation>
+                // biome-ignore lint/a11y/useKeyWithClickEvents: <explanation>
                 <div
                   onClick={() => setIndex(i)}
                   key={i}
@@ -183,6 +180,7 @@ const Snapshot: FunctionComponent<iSnapshotProps> = () => {
               );
             })}
             <button
+              type="button"
               className="size-8 rounded-full flex items-center justify-center hover:bg-slate-200/50 active:scale-95 transition-all duration-300 cursor-pointer"
               onClick={_handleNext}
             >
