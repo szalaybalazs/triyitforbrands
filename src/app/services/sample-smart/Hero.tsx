@@ -59,8 +59,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
           <p className="text-white md:text-xl font-medium mt-4 max-w-screen-sm mx-auto md:mx-0">
             Strategically crafted, hyper-targeted campaigns that fuel growth
           </p>
-          <EmailButton className="mt-8" />
-          <div className="flex-2"></div>
+          <div className="flex-2 mt-8"></div>
         </div>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-96">
