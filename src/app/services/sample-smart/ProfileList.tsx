@@ -105,11 +105,13 @@ export const ProfileList = () => {
             <div
               key={profile.name}
               className="bg-white border border-slate-200/40 shadow-lg/5 rounded-xl p-4 max-w-160 relative flex items-center justify-between gap-4 mb-4 md:mb-0 md:[transform:translateY(var(--ty))_scale(var(--s))]"
-              style={{
-                zIndex: 10 - Math.abs(i - 2),
-                "--ty": `${(i - 2) * -16}px`,
-                "--s": `${1 - Math.abs(i - 2) * 0.05}`,
-              } as any}
+              style={
+                {
+                  zIndex: 10 - Math.abs(i - 2),
+                  "--ty": `${(i - 2) * -16}px`,
+                  "--s": `${1 - Math.abs(i - 2) * 0.05}`,
+                } as any
+              }
             >
               <div>
                 <div className="flex items-center gap-2">
@@ -124,6 +126,7 @@ export const ProfileList = () => {
                     {profile.name}{" "}
                     <span className="opacity-40">{profile.age}</span>
                   </span>
+                  {/** biome-ignore lint/performance/noImgElement: <explanation> */}
                   <img
                     src="https://www.svgrepo.com/show/401788/flag-for-united-kingdom.svg"
                     alt={profile.country}

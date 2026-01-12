@@ -142,7 +142,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                     )}
                   >
                     {/* Joanna Card */}
-                    <div className="bg-white rounded-4xl p-4 flex flex-col gap-[-1] min-w-[200px]">
+                    <div className="bg-white shadow-md rounded-4xl py-4 px-8 flex flex-col gap-[-1] min-w-[200px]">
                       <div className="flex items-center gap-2">
                         <span className="text-[#53DEAB] font-bold text-3xl">
                           100%
@@ -158,7 +158,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                     </div>
 
                     {/* Pill List */}
-                    <div className="flex flex-col gap-2 items-start">
+                    <div className="flex flex-col gap-2 pl-12 items-start">
                       {[
                         "Healthy Diet",
                         "Cat owner",
@@ -168,7 +168,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                       ].map((item, i) => (
                         <div
                           key={item}
-                          className="bg-white/90 backdrop-blur-sm border border-slate-100 shadow-sm rounded-full px-4 py-1.5 flex items-center gap-2 text-slate-700 font-medium text-sm transition-all duration-300"
+                          className="bg-white/90 backdrop-blur-sm border border-slate-100 shadow-md rounded-full px-4 py-1.5 flex items-center gap-2 text-slate-700 font-medium text-sm transition-all duration-300"
                           style={{ transitionDelay: `${200 + i * 100}ms` }}
                         >
                           <div className="bg-[#4ED09F] rounded-full p-0.5">
@@ -276,7 +276,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               </div>
 
               {/* Reviews (Top Right) */}
-              <div className="absolute top-1/2 left-1/2 translate-x-[50px] -translate-y-[150px] z-50">
+              <div className="absolute top-1/2 left-1/2 translate-x-[40px] -translate-y-[150px] z-50">
                 <div
                   className={cn(
                     "transition-all duration-700 delay-200",
@@ -320,7 +320,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
               </div>
 
               {/* Buy Now (Bottom Right) */}
-              <div className="absolute top-1/2 left-1/2 translate-x-[50px] translate-y-[40px]">
+              <div className="absolute top-1/2 left-1/2 translate-x-[35px] translate-y-[40px]">
                 <div
                   className={cn(
                     "transition-all duration-700 delay-400",
