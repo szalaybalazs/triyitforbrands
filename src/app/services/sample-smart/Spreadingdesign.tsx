@@ -113,7 +113,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Bottom Left Card - Grow Awareness */}
-          <div className="w-full md:mb-20 md:col-start-1 md:row-start-2 scale-90">
+          <div className="w-full md:mb-20 md:col-start-1 md:row-start-2 scale-90 md:translate-x-8">
             <Image
               src="/assets/samplesmart/getmoreback/Grow-Awareness.png"
               alt="Grow Awareness"
@@ -135,7 +135,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Bottom Right Card - Gather Data & Insights */}
-          <div className="w-full md:mb-20 md:col-start-3 md:row-start-2 scale-90">
+          <div className="w-full md:mb-20 md:col-start-3 md:row-start-2 scale-90 md:-translate-x-8">
             <Image
               src="/assets/samplesmart/getmoreback/GatherDataInsights.png"
               alt="Gather Data Insights"
