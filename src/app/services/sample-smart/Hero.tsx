@@ -53,10 +53,10 @@ const Hero: FunctionComponent<iHeroProps> = () => {
       <div className="w-full h-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative">
         <div className="flex flex-col items-center gap-2 w-full flex-1 text-center h-full justify-center">
           <div className="flex-1"></div>
-          <h1 className="text-3xl md:text-6xl 2xl:text-7xl font-bold text-white mt-2">
+          <h1 className="text-3xl md:text-5xl 2xl:text-7xl text-white mt-2">
             Performance sampling for results driven&nbsp;brands
           </h1>
-          <p className="text-white font-medium mt-4 max-w-screen-sm mx-auto md:mx-0">
+          <p className="text-white md:text-xl font-medium mt-4 max-w-screen-sm mx-auto md:mx-0">
             Strategically crafted, hyper-targeted campaigns that fuel growth
           </p>
           <EmailButton className="mt-8" />
@@ -64,7 +64,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
         </div>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-96">
-        <div className="flex items-center justify-center max-w-screen-lg 2xl:max-w-scrfeen-2xl mx-auto h-full relative">
+        <div className="flex items-center justify-center max-w-screen-lg 2xl:max-w-screen-2xl mx-auto h-full relative">
           {products.map((product, i) => {
             const rotation = product.rotate ?? (i - middleItemIndex) * 5;
             const tx = product.translateX ?? "0";
