@@ -93,8 +93,8 @@ const profiles = [
 
 export const ProfileList = () => {
   return (
-    <div className="w-full h-full pr-6">
-      <div className="flex-col">
+    <div className="w-full h-full md:pr-6">
+      <div className="flex flex-col">
         {profiles.map((profile, i) => {
           const r = 14;
           const circumference = 2 * Math.PI * r;
@@ -104,11 +104,12 @@ export const ProfileList = () => {
           return (
             <div
               key={profile.name}
-              className="bg-white border border-slate-200/40 shadow-lg/5 rounded-xl p-4 max-w-160 relative flex items-center justify-between gap-4"
+              className="bg-white border border-slate-200/40 shadow-lg/5 rounded-xl p-4 max-w-160 relative flex items-center justify-between gap-4 mb-4 md:mb-0 md:[transform:translateY(var(--ty))_scale(var(--s))]"
               style={{
                 zIndex: 10 - Math.abs(i - 2),
-                transform: `translateY(${(i - 2) * -16}px) scale(${1 - Math.abs(i - 2) * 0.05})`,
-              }}
+                "--ty": `${(i - 2) * -16}px`,
+                "--s": `${1 - Math.abs(i - 2) * 0.05}`,
+              } as any}
             >
               <div>
                 <div className="flex items-center gap-2">

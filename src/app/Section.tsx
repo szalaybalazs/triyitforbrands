@@ -24,7 +24,7 @@ const Section: FunctionComponent<iSectionProps> = ({
   cta,
 }) => {
   return (
-    <div className="relative w-full">
+    <div className="relative w-full px-6 md:px-0">
       {/* <div className="grid grid-cols-2 mx-auto px-6 mt-16 mb-8"> */}
       <div
         className={cn(
