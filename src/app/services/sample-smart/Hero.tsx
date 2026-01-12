@@ -54,7 +54,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
         <div className="flex flex-col items-center gap-2 w-full flex-1 text-center h-full justify-center">
           <div className="flex-1"></div>
           <h1 className="text-3xl md:text-6xl 2xl:text-7xl font-bold text-white mt-2">
-            Performance sampling for results driven brands
+            Performance sampling for results driven&nbsp;brands
           </h1>
           <p className="text-white font-medium mt-4 max-w-screen-sm mx-auto md:mx-0">
             Strategically crafted, hyper-targeted campaigns that fuel growth

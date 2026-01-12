@@ -164,7 +164,7 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                         "Cat owner",
                         "ABC1",
                         "Parent",
-                        "Millenial",
+                        "Millennial",
                       ].map((item, i) => (
                         <div
                           key={item}
