@@ -8,76 +8,6 @@ const SpreadingDesign = () => {
       </h2>
 
       <div className="relative w-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto">
-        {/*Arrows*/}
-        <svg
-          className="absolute inset-0 w-full h-full pointer-events-none hidden md:block"
-          style={{ zIndex: 0 }}
-        >
-          <defs>
-            <marker
-              id="arrowhead"
-              markerWidth="10"
-              markerHeight="7"
-              refX="10"
-              refY="3.5"
-              orient="auto"
-            >
-              <polygon points="0 0, 10 3.5, 0 7" fill="#cbd5e1" />
-            </marker>
-          </defs>
-          {/* Center to Centre Left */}
-          <title>Arrows</title>
-          <line
-            x1="42%"
-            y1="50%"
-            x2="32%"
-            y2="50%"
-            stroke="#cbd5e1"
-            strokeWidth="2"
-            markerEnd="url(#arrowhead)"
-          />
-          {/* Center to Centre Right */}
-          <line
-            x1="58%"
-            y1="50%"
-            x2="68%"
-            y2="50%"
-            stroke="#cbd5e1"
-            strokeWidth="2"
-            markerEnd="url(#arrowhead)"
-          />
-          {/* Center to Bottom Left */}
-          <line
-            x1="42%"
-            y1="58%"
-            x2="30%"
-            y2="70%"
-            stroke="#cbd5e1"
-            strokeWidth="2"
-            markerEnd="url(#arrowhead)"
-          />
-          {/* Center to Bottom Center */}
-          <line
-            x1="50%"
-            y1="62%"
-            x2="50%"
-            y2="71%"
-            stroke="#cbd5e1"
-            strokeWidth="2"
-            markerEnd="url(#arrowhead)"
-          />
-          {/* Center to Bottom Right */}
-          <line
-            x1="58%"
-            y1="58%"
-            x2="70%"
-            y2="70%"
-            stroke="#cbd5e1"
-            strokeWidth="2"
-            markerEnd="url(#arrowhead)"
-          />
-        </svg>
-
         {/*cards*/}
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-0 md:gap-y-0 items-center justify-items-center mt-4">
           {/* Top Left Card */}
@@ -103,7 +33,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Centre card */}
-          <div className="col-start-1 row-start-1 md:col-start-2 md:row-start-1">
+          <div className="relative col-start-1 row-start-1 md:col-start-2 md:row-start-1">
             <Image
               src="/assets/samplesmart/getmoreback/woman-circle.png"
               alt="Woman"
@@ -111,6 +41,75 @@ const SpreadingDesign = () => {
               height={1000}
               className="w-full h-full object-cover"
             />
+            {/*Arrows*/}
+            <svg
+              className="absolute top-0 left-1/2 -translate-x-1/2 w-[300%] h-[200%] pointer-events-none hidden md:block"
+              style={{ zIndex: -1 }}
+            >
+              <defs>
+                <marker
+                  id="arrowhead"
+                  markerWidth="10"
+                  markerHeight="7"
+                  refX="10"
+                  refY="3.5"
+                  orient="auto"
+                >
+                  <polygon points="0 0, 10 3.5, 0 7" fill="#cbd5e1" />
+                </marker>
+              </defs>
+              {/* Center to Centre Left */}
+              <title>Arrows</title>
+              <line
+                x1="42%"
+                y1="50%"
+                x2="32%"
+                y2="50%"
+                stroke="#cbd5e1"
+                strokeWidth="2"
+                markerEnd="url(#arrowhead)"
+              />
+              {/* Center to Centre Right */}
+              <line
+                x1="58%"
+                y1="50%"
+                x2="68%"
+                y2="50%"
+                stroke="#cbd5e1"
+                strokeWidth="2"
+                markerEnd="url(#arrowhead)"
+              />
+              {/* Center to Bottom Left */}
+              <line
+                x1="42%"
+                y1="58%"
+                x2="30%"
+                y2="70%"
+                stroke="#cbd5e1"
+                strokeWidth="2"
+                markerEnd="url(#arrowhead)"
+              />
+              {/* Center to Bottom Center */}
+              <line
+                x1="50%"
+                y1="62%"
+                x2="50%"
+                y2="71%"
+                stroke="#cbd5e1"
+                strokeWidth="2"
+                markerEnd="url(#arrowhead)"
+              />
+              {/* Center to Bottom Right */}
+              <line
+                x1="58%"
+                y1="58%"
+                x2="70%"
+                y2="70%"
+                stroke="#cbd5e1"
+                strokeWidth="2"
+                markerEnd="url(#arrowhead)"
+              />
+            </svg>
           </div>
 
           {/* Bottom Left Card */}
