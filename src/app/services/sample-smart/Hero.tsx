@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { FunctionComponent } from "react";
-import EmailButton from "../../EmailButton";
 
 type ProductType = {
   src: string;
@@ -72,7 +71,7 @@ const Hero: FunctionComponent<iHeroProps> = () => {
             return (
               <div
                 key={product.src}
-                className="absolute bottom-0 translate-y hover:-translate-y-4 transition-transform duration-300 flex justify-center pointer-events-none"
+                className="absolute scale-150 bottom-0 translate-y-120 hover:-translate-y-4 transition-transform duration-300 flex justify-center pointer-events-none"
                 style={{
                   transformOrigin: "center min(125vw, 150vh)",
                   transform: `translate(${tx}, ${ty}) rotate(${rotation}deg)`,
