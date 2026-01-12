@@ -46,10 +46,10 @@ const SpreadingDesign = () => {
             />
             {/* Center to Bottom Left (Grow Awareness) */}
             <line
-              x1="45%"
-              y1="35%"
-              x2="32%"
-              y2="60%"
+              x1="41.8%"
+              y1="44.8%"
+              x2="36%"
+              y2="55%"
               stroke="#cbd5e1"
               strokeWidth="2"
               markerEnd="url(#arrowhead)"
@@ -57,19 +57,19 @@ const SpreadingDesign = () => {
             {/* Center to Bottom Center (Secure Retail Listings) */}
             <line
               x1="50%"
-              y1="42%"
+              y1="49%"
               x2="50%"
-              y2="62%"
+              y2="59%"
               stroke="#cbd5e1"
               strokeWidth="2"
               markerEnd="url(#arrowhead)"
             />
             {/* Center to Bottom Right (Gather Data & Insights) */}
             <line
-              x1="55%"
-              y1="35%"
-              x2="68%"
-              y2="60%"
+              x1="59.2%"
+              y1="44.8%"
+              x2="64%"
+              y2="55%"
               stroke="#cbd5e1"
               strokeWidth="2"
               markerEnd="url(#arrowhead)"
