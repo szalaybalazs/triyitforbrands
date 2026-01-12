@@ -1,6 +1,6 @@
 export const Bars = () => {
   return (
-    <div className="px-6 overflow-hidden">
+    <div className="px-6 md:px-12 overflow-hidden">
       <div className="w-full h-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative">
         <div className="flex flex-col items-center gap-2 w-full flex-1 text-center h-full justify-center">
           <h2 className="text-2xl md:text-4xl 2xl:text-5xl font-bold text-navy mt-2 text-center">
@@ -18,19 +18,19 @@ export const Bars = () => {
             </div>
           </div>
 
-          <div className="w-full relative flex mt-8">
+          <div className="w-full relative flex mt-8 pl-16 pr-6 md:pl-24 md:pr-12">
             {/*horizontal lines */}
-            <span className="absolute left-[-40] top-[-10] text-navy text-xs sm:text-sm font-semibold">
+            <span className="absolute left-2 md:left-8 top-[-10] text-navy text-xs sm:text-sm font-semibold">
               High
             </span>
-            <span className="absolute left-[-40] bottom-7 text-navy text-xs sm:text-sm font-semibold">
+            <span className="absolute left-2 md:left-8 top-77 md:top-117 text-navy text-xs sm:text-sm font-semibold">
               Low
             </span>
-            <div className="top-0 md:top-0 left-0 right-0 absolute z-[-10] flex items-center justify-center bg-slate-200 -translate-y-0.5 h-0.5" />
-            <div className="top-20 md:top-30 left-0 right-0 absolute z-[-10] flex items-center justify-center bg-slate-200 -translate-y-0.5 h-0.5" />
-            <div className="top-40 md:top-60 left-0 right-0 absolute z-10 flex items-center justify-center bg-slate-200 -translate-y-0.5 h-1" />
-            <div className="top-60 md:top-90 left-0 right-0 absolute z-[-10] flex items-center justify-center bg-slate-200 -translate-y-0.5 h-0.5" />
-            <div className="top-80 md:top-120 left-0 right-0 absolute z-[-10] flex items-center justify-center bg-slate-200 -translate-y-0.5 h-0.5" />
+            <div className="top-0 md:top-0 left-14 md:left-22 right-0 absolute z-[-10] flex items-center justify-center bg-slate-200 -translate-y-0.5 h-0.5" />
+            <div className="top-20 md:top-30 left-14 md:left-22 right-0 absolute z-[-10] flex items-center justify-center bg-slate-200 -translate-y-0.5 h-0.5" />
+            <div className="top-40 md:top-60 left-14 md:left-22 right-0 absolute z-10 flex items-center justify-center bg-slate-200 -translate-y-0.5 h-1" />
+            <div className="top-60 md:top-90 left-14 md:left-22 right-0 absolute z-[-10] flex items-center justify-center bg-slate-200 -translate-y-0.5 h-0.5" />
+            <div className="top-80 md:top-120 left-14 md:left-22 right-0 absolute z-[-10] flex items-center justify-center bg-slate-200 -translate-y-0.5 h-0.5" />
 
             <div className="flex-col flex items-center flex-1">
               <div className="w-full h-80 md:h-120 flex flex-col items-center">

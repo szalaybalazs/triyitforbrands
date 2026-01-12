@@ -9,6 +9,7 @@ const SampleSmart = (props: SVGProps<SVGSVGElement>) => (
     height={64}
     {...props}
   >
+    <title>SampleSmart logo</title>
     <defs>
       <style>{".cls-11{fill:#f19220}.cls-22{fill:#1b1e3a}"}</style>
     </defs>
