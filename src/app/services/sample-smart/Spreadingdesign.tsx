@@ -28,7 +28,7 @@ const SpreadingDesign = () => {
             <line
               x1="36%"
               y1="27%"
-              x2="33%"
+              x2="32%"
               y2="27%"
               stroke="#cbd5e1"
               strokeWidth="2"
@@ -38,7 +38,7 @@ const SpreadingDesign = () => {
             <line
               x1="64%"
               y1="27%"
-              x2="67%"
+              x2="68%"
               y2="27%"
               stroke="#cbd5e1"
               strokeWidth="2"
@@ -80,7 +80,7 @@ const SpreadingDesign = () => {
         {/*cards*/}
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-0 md:gap-y-0 items-center justify-items-center mt-4">
           {/* Top Left Card - Win New Shoppers */}
-          <div className="w-full md:col-start-1 md:row-start-1">
+          <div className="w-full md:col-start-1 md:row-start-1 scale-90">
             <Image
               src="/assets/samplesmart/getmoreback/Win-New-Shoppers.png"
               alt="Win New Shoppers"
@@ -91,7 +91,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Top Right Card - Collect Content */}
-          <div className="w-full md:col-start-3 md:row-start-1">
+          <div className="w-full md:col-start-3 md:row-start-1 scale-90">
             <Image
               src="/assets/samplesmart/getmoreback/Collect-Content.png"
               alt="Collect Content"
@@ -113,7 +113,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Bottom Left Card - Grow Awareness */}
-          <div className="w-full md:mb-20 md:col-start-1 md:row-start-2">
+          <div className="w-full md:mb-20 md:col-start-1 md:row-start-2 scale-90">
             <Image
               src="/assets/samplesmart/getmoreback/Grow-Awareness.png"
               alt="Grow Awareness"
@@ -124,7 +124,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/*  Bottom Center Card - Secure Retail Listings */}
-          <div className="w-full md:col-start-2 md:row-start-2">
+          <div className="w-full md:col-start-2 md:row-start-2 scale-90">
             <Image
               src="/assets/samplesmart/getmoreback/Secure-Retail-Listings.png"
               alt="Secure Retail Listings"
@@ -135,7 +135,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Bottom Right Card - Gather Data & Insights */}
-          <div className="w-full md:mb-20 md:col-start-3 md:row-start-2">
+          <div className="w-full md:mb-20 md:col-start-3 md:row-start-2 scale-90">
             <Image
               src="/assets/samplesmart/getmoreback/GatherDataInsights.png"
               alt="Gather Data Insights"
