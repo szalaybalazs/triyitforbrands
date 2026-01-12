@@ -152,7 +152,16 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                       </div>
                       <div className="flex items-center gap-2 text-slate-600 font-medium">
                         <span className="text-bold text-navy">Joanna</span>
-                        <span className="text-lg">🇬🇧</span>
+                        <span className="text-lg">
+                          {/** biome-ignore lint/performance/noImgElement: <explanation> */}
+                          <img
+                            src="https://www.svgrepo.com/show/401788/flag-for-united-kingdom.svg"
+                            alt={"United Kingdom"}
+                            width={100}
+                            height={100}
+                            className="size-4 rounded-full object-cover"
+                          />
+                        </span>
                         <span>London</span>
                       </div>
                     </div>
