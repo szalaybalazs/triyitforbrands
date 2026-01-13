@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const SpreadingDesign = () => {
   return (
-    <div className="min-h-screen bg-slate-100 rounded-md flex flex-col items-center pt-12 px-4 mb-24">
+    <div className="min-h-screen bg-white rounded-md flex flex-col items-center pt-12 px-4 mb-24">
       <h2 className="text-3xl md:text-4xl 2xl:text-5xl font-bold text-navy text-center">
         Get more back from sampling
       </h2>
@@ -55,15 +55,15 @@ const SpreadingDesign = () => {
               markerEnd="url(#arrowhead)"
             />
             {/* Center to Bottom Center (Secure Retail Listings) */}
-            <line
-              x1="50%"
-              y1="49%"
-              x2="50%"
-              y2="59%"
-              stroke="#cbd5e1"
-              strokeWidth="2"
-              markerEnd="url(#arrowhead)"
-            />
+            {/*<line*/}
+            {/*  x1="50%"*/}
+            {/*  y1="49%"*/}
+            {/*  x2="50%"*/}
+            {/*  y2="59%"*/}
+            {/*  stroke="#cbd5e1"*/}
+            {/*  strokeWidth="2"*/}
+            {/*  markerEnd="url(#arrowhead)"*/}
+            {/*/>*/}
             {/* Center to Bottom Right (Gather Data & Insights) */}
             <line
               x1="59.2%"
@@ -102,7 +102,7 @@ const SpreadingDesign = () => {
           </div>
 
           {/* Centre card - Woman */}
-          <div className="relative col-start-1 row-start-1 md:col-start-2 md:row-start-1 z-20">
+          <div className="relative col-start-1 row-start-1 md:col-start-2 md:row-start-1 z-20 flex flex-col items-center">
             <Image
               src="/assets/samplesmart/getmoreback/woman-circle.png"
               alt="Woman"
@@ -110,6 +110,11 @@ const SpreadingDesign = () => {
               height={1000}
               className="w-full h-full object-cover"
             />
+            <div className="bg-white md:px-4 md:pb-2">
+              <p className="text-navy font-bold text-center">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </p>
+            </div>
           </div>
 
           {/* Bottom Left Card - Grow Awareness */}
