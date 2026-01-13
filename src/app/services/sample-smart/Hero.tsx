@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { FunctionComponent } from "react";
+import EmailButton from "@/app/EmailButton";
 
 type ProductType = {
   src: string;
@@ -58,7 +58,8 @@ const Hero: FunctionComponent<iHeroProps> = () => {
           <p className="text-white md:text-xl font-medium mt-4 max-w-screen-sm mx-auto md:mx-0">
             Strategically crafted, hyper-targeted campaigns that fuel growth
           </p>
-          <div className="flex-2 mt-8"></div>
+          <EmailButton className="mt-8" />
+          <div className="flex-2"></div>
         </div>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-96">
@@ -78,13 +79,12 @@ const Hero: FunctionComponent<iHeroProps> = () => {
                   zIndex: 10 - Math.abs(i - middleItemIndex),
                 }}
               >
-                <Image
+                {/** biome-ignore lint/performance/noImgElement: Image messes up resizing */}
+                <img
                   src={product.src}
                   alt="Product"
-                  width={0}
-                  height={0}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="w-auto pointer-events-auto"
+                  loading="lazy"
+                  className="h-[20vh] min-h-[120px] max-h-[280px] w-auto pointer-events-auto select-none cursor-pointer"
                 />
               </div>
             );
