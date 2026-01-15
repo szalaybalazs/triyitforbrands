@@ -11,6 +11,10 @@ export type FloaterImage = {
   delay: number;
   isBehind?: boolean;
   scale?: number;
+  top?: string;
+  left?: string;
+  right?: string;
+  bottom?: string;
 };
 
 interface iFloatingImageProps {
@@ -40,6 +44,7 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
     const distanceX = x - centerX;
     const distanceY = y - centerY;
     floaterRefs.current.forEach((floater, index) => {
+      if (!floater) return;
       floater.style.setProperty(
         "--offset-x",
         `${((distanceX / 120) * (index + 2)) / 2}px`,
@@ -59,26 +64,45 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
   }, [_handleMouseMove]);
 
   return (
-    <div className="w-full h-full object-cover flex items-center justify-center">
+    <div className="w-fit mx-auto h-full object-cover flex items-center justify-center relative">
       <Image
         src={mainImage}
         alt="hero"
         width={1000}
         height={1000}
-        className={cn("aspect-square object-cover size-96", imageClassName)}
+        className={cn(
+          "aspect-square object-contain size-96 relative z-10",
+          imageClassName,
+        )}
       />
       {floaterImages.map((floater, index) => (
         <div
-          ref={(el: any) => (floaterRefs.current[index] = el)}
+          ref={(el) => {
+            if (el) {
+              floaterRefs.current[index] = el;
+            }
+          }}
           key={index}
           style={{
             ["--distance" as string]: floater.offset,
             animationDelay: `-${floater.delay * floater.duration}s`,
             animationDuration: `${floater.duration}s`,
             animationPlayState: "paused",
-            zIndex: floater.isBehind ? -1 : 1,
+            zIndex: floater.isBehind ? 0 : 20,
+            top: floater.top,
+            left: floater.left,
+            right: floater.right,
+            bottom: floater.bottom,
+            transform: `translate(var(--offset-x, 0), var(--offset-y, 0))`,
           }}
-          className="absolute hero-floating h-32"
+          className={cn(
+            "absolute h-32 transition-transform duration-100 ease-out",
+            !floater.top &&
+              !floater.bottom &&
+              !floater.left &&
+              !floater.right &&
+              "hero-floating",
+          )}
         >
           <Image
             src={floater.asset}
