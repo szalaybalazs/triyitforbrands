@@ -64,15 +64,18 @@ const Perks: FunctionComponent<iHeroProps> = () => {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 gap-y-8 w-full mt-8">
             {perks.map((perk) => (
-              <div key={perk.title} className="flex flex-col items-center">
+              <div
+                key={perk.title}
+                className="flex flex-col items-center justify-center"
+              >
                 <Image
                   src={perk.image}
                   alt={perk.title}
                   width={1000}
                   height={1000}
-                  className="w-full h-full scale-80 object-cover rounded-md"
+                  className="w-full h-full px-15 py-8 object-cover rounded-md"
                 />
-                <h3 className="text-lg font-semibold text-navy mt-2">
+                <h3 className="text-lg font-semibold text-navy">
                   {perk.title}
                 </h3>
                 <p className="text-xs text-navy/70 font-medium mt-2">

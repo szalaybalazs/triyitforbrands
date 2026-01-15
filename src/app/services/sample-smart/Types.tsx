@@ -49,12 +49,13 @@ export const Types = () => {
             <div className="h-16 md:h-24 w-1 bg-white -translate-y-1" />
             <div className="size-3 md:size-4 bg-white rounded-full -translate-y-1/2" />
           </div>
-          {/*<div className="flex flex-col items-center justify-end flex-1 pb-6">*/}
-          {/*  <h3 className="text-lg font-semibold text-white">{type.title}</h3>*/}
-          {/*  <p className="text-sm text-white/70 font-medium">*/}
-          {/*    {type.description}*/}
-          {/*  </p>*/}
-          {/*</div>*/}
+          <div className="flex-1"></div>
+          <div className="flex flex-col items-center justify-end mb-6 p-4 bg-white/80 rounded-md">
+            <h3 className="text-lg font-semibold text-black">{type.title}</h3>
+            <p className="text-sm text-black/70 font-medium">
+              {type.description}
+            </p>
+          </div>
         </div>
       ))}
     </div>

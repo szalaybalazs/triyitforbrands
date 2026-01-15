@@ -25,7 +25,11 @@ const Footer: FunctionComponent<iFooterProps> = () => {
           </div>
           <div className="gap-4 grid grid-cols-2 md:grid-cols-3 gap-y-8 lg:flex mt-8">
             <div className="flex-1 text-sm">
-              <strong className="font-semibold">Platform</strong>
+              <Link href="/products">
+                <strong className="font-semibold hover:underline">
+                  Platform
+                </strong>
+              </Link>
               <ul className="flex flex-col gap-1 mt-4">
                 <li>
                   <Link

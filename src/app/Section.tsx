@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type React from "react";
 import type { FunctionComponent } from "react";
 import { cn } from "./cn";
 
@@ -11,6 +12,7 @@ interface iSectionProps {
   image: React.ReactNode | string;
   reverse?: boolean;
   cta?: React.ReactNode;
+  className?: string;
 }
 
 const Section: FunctionComponent<iSectionProps> = ({
@@ -22,10 +24,10 @@ const Section: FunctionComponent<iSectionProps> = ({
   image,
   reverse,
   cta,
+  className,
 }) => {
   return (
-    <div className="relative w-full px-6 md:px-0">
-      {/* <div className="grid grid-cols-2 mx-auto px-6 mt-16 mb-8"> */}
+    <div className={cn("relative w-full px-6 md:px-0", className)}>
       <div
         className={cn(
           "w-full h-full flex flex-col-reverse md:grid md:grid-cols-2 min-h-[50vh] gap-8",
@@ -97,7 +99,6 @@ const Section: FunctionComponent<iSectionProps> = ({
             image
           )}
         </div>
-        {/* </div> */}
       </div>
     </div>
   );

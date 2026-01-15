@@ -42,7 +42,7 @@ const Timeline: FunctionComponent<iHeroProps> = () => {
                     alt={step.title}
                     width={1000}
                     height={1000}
-                    className="object-cover rounded-md size-32"
+                    className="object-cover rounded-md size-32 scale-90"
                   />
                   <h3 className="font-semibold text-sm md:text-base text-navy mt-2 text-left md:text-center">
                     {step.title}

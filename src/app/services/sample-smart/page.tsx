@@ -230,18 +230,11 @@ const page: FunctionComponent<iPageProps> = () => {
         image={
           <div className="relative w-full h-full flex items-center justify-center mr-auto md:max-w-[calc(35vw)]">
             <Image
-              src="/assets/samplesmart/performance/performance-2.png"
-              alt="Performance Reporting Main"
+              src="/assets/samplesmart/performance.png"
+              alt="Performance Reporting"
               width={1000}
               height={1000}
               className="w-full h-full object-contain"
-            />
-            <Image
-              src="/assets/samplesmart/performance/performance-1.png"
-              alt="Performance Reporting Detail"
-              width={1000}
-              height={1000}
-              className="absolute -top-4 -right-4 scale-50 md:scale-40 w-full h-full object-contain z-10 drop-shadow-2xl"
             />
           </div>
         }

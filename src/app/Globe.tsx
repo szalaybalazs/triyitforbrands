@@ -62,7 +62,7 @@ const Globe: FunctionComponent = () => {
   );
 
   return (
-    <div className="max-w-screen-2xl lg:max-w-unset mx-auto px-6 mt-16 pb-6">
+    <div className="max-w-screen-2xl lg:max-w-unset mx-auto px-6 pb-6">
       <div className="w-full h-full relative overflow-hidden">
         <Globe2
           markers={markers}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Button from "@/app/components/generic/Button";
 import Input from "@/app/components/generic/Input";
 import BrandTracker from "@/app/logos/BrandTracker";
@@ -88,72 +89,79 @@ export default function DemoForm({ inModal = false }: DemoFormProps) {
                 <span className="text-red-500">*</span>
               </h6>
 
-              <div>
-                <div className="flex justify-center">
-                  <h5 className="font-medium mb-3 text-navy">
-                    Physical engagement
-                  </h5>
-                </div>
-                <div className="flex justify-center gap-4">
-                  <label className="relative cursor-pointer">
-                    <input
-                      type="checkbox"
-                      name="productInterest"
-                      value="Performance Sampling"
-                      className="peer sr-only"
+              <div className="flex justify-center gap-4">
+                <label className="relative cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="productInterest"
+                    value="Performance Sampling"
+                    className="peer sr-only"
+                  />
+                  <div className="p-4 rounded-lg text-center text-navy hover:border-brand-300 border-1 border-transparent   peer-checked:bg-brand/20  flex flex-col items-center">
+                    <Image
+                      src="/assets/form/Sampling.svg"
+                      alt="Performance Sampling"
+                      width={120}
+                      height={120}
+                      className="size-32 object-contain"
                     />
-                    <div className="p-4 rounded-lg text-center text-navy hover:border-brand-300 border-1 border-transparent   peer-checked:bg-brand/20  flex flex-col items-center">
-                      <SampleSmart className="size-56 mb-2" />
-                      <span className="text-sm">Performance Sampling</span>
-                    </div>
-                  </label>
-                  <label className="relative cursor-pointer">
-                    <input
-                      type="checkbox"
-                      name="productInterest"
-                      value="IHUT / Product Testing"
-                      className="peer sr-only"
+                    <span className="text-sm">Performance Sampling</span>
+                  </div>
+                </label>
+                <label className="relative cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="productInterest"
+                    value="IHUT / Product Testing"
+                    className="peer sr-only"
+                  />
+                  <div className="p-4 rounded-lg text-center text-navy hover:border-brand-300 border-1 border-transparent   peer-checked:bg-brand/20  flex flex-col items-center">
+                    <Image
+                      src="/assets/form/ValidateNow.png"
+                      alt="IHUT / Product Testing"
+                      width={120}
+                      height={120}
+                      className="size-32 object-contain"
                     />
-                    <div className="p-4 rounded-lg text-center text-navy hover:border-brand-300 border-1 border-transparent   peer-checked:bg-brand/20  flex flex-col items-center">
-                      <Ihut className="size-56 mb-2" />
-                      <span className="text-sm">IHUT / Product Testing</span>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <div className="flex justify-center">
-                  <h5 className="font-medium mb-3 text-navy">
-                    Digital engagement
-                  </h5>
-                </div>
-                <div className="flex justify-center gap-4">
-                  <label className="relative cursor-pointer">
-                    <input
-                      type="checkbox"
-                      name="productInterest"
-                      value="Brand Health Reporting"
-                      className="peer sr-only"
+                    <span className="text-sm">IHUT / Product Testing</span>
+                  </div>
+                </label>
+                <label className="relative cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="productInterest"
+                    value="Brand Health Reporting"
+                    className="peer sr-only"
+                  />
+                  <div className="p-4 rounded-lg text-center text-navy hover:border-brand-300 border-1 border-transparent   peer-checked:bg-brand/20  flex flex-col items-center">
+                    <Image
+                      src="/assets/form/BrandTracker.png"
+                      alt="Brand Health Reporting"
+                      width={120}
+                      height={120}
+                      className="size-32 object-contain"
                     />
-                    <div className="p-4 rounded-lg text-center text-navy hover:border-brand-300 border-1 border-transparent   peer-checked:bg-brand/20  flex flex-col items-center">
-                      <BrandTracker className="size-56 mb-2" />
-                      <span className="text-sm">Brand Health Reporting</span>
-                    </div>
-                  </label>
-                  <label className="relative cursor-pointer">
-                    <input
-                      type="checkbox"
-                      name="productInterest"
-                      value="Bespoke Research"
-                      className="peer sr-only"
+                    <span className="text-sm">Brand Health Reporting</span>
+                  </div>
+                </label>
+                <label className="relative cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="productInterest"
+                    value="Bespoke Research"
+                    className="peer sr-only"
+                  />
+                  <div className="p-4 rounded-lg text-center text-navy hover:border-brand-300 border-1 border-transparent   peer-checked:bg-brand/20  flex flex-col items-center">
+                    <Image
+                      src="/assets/form/Bespoke.svg"
+                      alt="Bespoke Research"
+                      width={120}
+                      height={120}
+                      className="size-32 object-contain"
                     />
-                    <div className="p-4 rounded-lg text-center text-navy hover:border-brand-300 border-1 border-transparent   peer-checked:bg-brand/20  flex flex-col items-center">
-                      <ValidateNow className="size-56 mb-2" />
-                      <span className="text-sm">Bespoke Research</span>
-                    </div>
-                  </label>
-                </div>
+                    <span className="text-sm">Bespoke Research</span>
+                  </div>
+                </label>
               </div>
             </div>
           </div>

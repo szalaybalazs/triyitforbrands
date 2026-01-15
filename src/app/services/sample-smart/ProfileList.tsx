@@ -39,8 +39,8 @@ const profiles = [
       "Enjoys Cooking",
     ],
     chart: {
-      percent: 94,
-      color: "#34C759",
+      percent: 90,
+      color: "#A7E45A",
     },
   },
   {
@@ -58,8 +58,8 @@ const profiles = [
       "Foodie",
     ],
     chart: {
-      percent: 92,
-      color: "#A7E45A",
+      percent: 80,
+      color: "#FFD60A",
     },
   },
   {
@@ -77,8 +77,8 @@ const profiles = [
       "Dairy Intolerant",
     ],
     chart: {
-      percent: 88,
-      color: "#A7E45A",
+      percent: 100,
+      color: "#34C759",
     },
   },
   {
@@ -96,8 +96,8 @@ const profiles = [
       "Health conscious",
     ],
     chart: {
-      percent: 86,
-      color: "#FFD60A",
+      percent: 90,
+      color: "#A7E45A",
     },
   },
   {
@@ -134,8 +134,8 @@ const profiles = [
       "Gardener",
     ],
     chart: {
-      percent: 74,
-      color: "#FF9F0A",
+      percent: 100,
+      color: "#34C759",
     },
   },
   {
@@ -146,8 +146,8 @@ const profiles = [
     country: "UK",
     features: ["C2DE", "Female", "Gen Z", "Student", "Vegan", "Loves reading"],
     chart: {
-      percent: 65,
-      color: "#FF9500",
+      percent: 90,
+      color: "#A7E45A",
     },
   },
 ];
@@ -166,28 +166,16 @@ export const ProfileList = () => {
     <div className="w-full h-full md:pr-6 overflow-hidden flex flex-col justify-center relative min-h-[400px]">
       <div className="relative w-full h-[400px] flex items-center justify-center">
         {profiles.map((profile, i) => {
-          // Determine position relative to current index
-          // We need to handle the cyclic nature to find the shortest distance
           let diff = i - index;
           if (diff > profiles.length / 2) diff -= profiles.length;
           if (diff < -profiles.length / 2) diff += profiles.length;
 
-          // Only render if within the visible range (or slightly outside for smooth exit animations if we were doing css transitions on all, but strict filtering is easier for now)
-          // To keep it simple and allow smooth CSS transitions, we'll render all but style them based on distance.
-          // For a true "rolling" effect with 8 items, rendering all absolute is fine.
-
           const isActive = i === index;
           const isVisible = Math.abs(diff) <= 1; // Show current, prev, next
 
-          // Calculate styles based on 'diff'
-          // 0 -> center, scale 1, opacity 1, z-index 10
-          // -1 -> top, scale 0.9, opacity 0.5, z-index 5
-          // +1 -> bottom, scale 0.9, opacity 0.5, z-index 5
-          // others -> hidden/far away
-
           const yOffset = diff * 120; // 120px spacing
           const scale = 1 - Math.abs(diff) * 0.1;
-          const opacity = 1 - Math.abs(diff) * 0.5;
+          const opacity = 1 - (Math.abs(diff) - 1) * 0.5;
           const zIndex = 10 - Math.abs(diff);
 
           if (!isVisible) return null;
@@ -208,8 +196,6 @@ export const ProfileList = () => {
                 transform: `translateY(${yOffset}px) scale(${scale})`,
                 opacity: opacity,
                 zIndex: zIndex,
-                // Hide items that are transitioning out of the "visible" window if needed,
-                // but relying on opacity handles the look well.
                 pointerEvents: isActive ? "auto" : "none",
               }}
             >
@@ -281,7 +267,7 @@ export const ProfileList = () => {
                   <text
                     x="18"
                     y="20.35"
-                    className="fill-navy text-[8px] font-bold"
+                    className="fill-navy text-[7px] font-bold"
                     textAnchor="middle"
                   >
                     {profile.chart?.percent || 0}%

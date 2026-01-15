@@ -13,7 +13,7 @@ export const TestimonialBlock = () => {
                 alt="Amelia"
                 width={1000}
                 height={1000}
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain scale-110"
               />
             </div>
             <div className="flex flex-col items-center py-24">
