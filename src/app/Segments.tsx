@@ -177,7 +177,12 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                       ].map((item, i) => (
                         <div
                           key={item}
-                          className="bg-white/90 backdrop-blur-sm border border-slate-100 shadow-md rounded-full px-4 py-1.5 flex items-center gap-2 text-slate-700 font-medium text-sm transition-all duration-300"
+                          className={cn(
+                            "bg-white/90 backdrop-blur-sm border border-slate-100 shadow-md rounded-full px-4 py-1.5 flex items-center gap-2 text-slate-700 font-medium text-sm transition-all duration-300",
+                            currentSegment === 0
+                              ? "opacity-100 translate-x-0"
+                              : "opacity-0 -translate-x-10",
+                          )}
                           style={{ transitionDelay: `${200 + i * 100}ms` }}
                         >
                           <div className="bg-[#4ED09F] rounded-full p-0.5">
@@ -217,10 +222,10 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
             <div className="absolute top-1/2 left-1/2 -translate-x-[220px] -translate-y-[200px] z-20">
               <div
                 className={cn(
-                  "transition-all duration-700 ease-out origin-center",
+                  "transition-all duration-700 ease-out origin-center delay-1000",
                   currentSegment === 1
                     ? "opacity-100 scale-100"
-                    : "opacity-0 scale-90",
+                    : "opacity-0 scale-90 delay-0",
                 )}
               >
                 <Image
@@ -237,10 +242,10 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
             <div className="absolute top-1/2 left-1/2 translate-x-[20px] translate-y-[10px] z-20">
               <div
                 className={cn(
-                  "transition-all duration-700 delay-100 ease-out origin-center",
+                  "transition-all duration-700 delay-1000 ease-out origin-center",
                   currentSegment === 1
                     ? "opacity-100 scale-100"
-                    : "opacity-0 scale-90",
+                    : "opacity-0 scale-90 delay-0",
                 )}
               >
                 <Image
