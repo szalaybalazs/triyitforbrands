@@ -24,6 +24,63 @@ import { Types } from "./Types";
 
 type iPageProps = {};
 
+//todo
+
+// use the pictures from /asset/samplesmart/community
+//Have only 3 profiles show at a time. Go 100% match, 90% match, 80%match for now (alex may change, these are my thoughts)
+//
+// I have numbered the headshot image 1-8. I have detailed the names and labels to use below:
+//
+//
+//
+// consumer profile headshot 1:
+// Gavin Pearce, 61
+// Southhampton
+// ABC1, 50+ y/o, Male, Waitrose Shopper, Likes Cycling, Drinks Alcohol,
+//
+//
+// consumer profile headshot 2:
+// Caroline Donald, 65
+// Stirling
+// ABC1, 50+ y/o, Female, Sainsbury’s Shopper, Cat Owner, Enjoys Cooking
+//
+//
+// consumer profile headshot 3:
+// Matt Kincaid, 47
+// Belfast
+// ABC1, Gen X, Male, Booths Shopper, Vegetarian, Foodie
+//
+//
+// consumer profile headshot 4:
+// Stuart Davies, 39
+// Cardiff
+// C2DE, Male, Tesco Shopper, Dog Owner, Cinema Lover, Dairy Intolerant
+//
+//
+// consumer profile headshot 5:
+// Samantha Riley, 27
+// Hull
+// C2DE, Female, Aldi Shopper, Gluten-free, Cat Owner, Health conscious
+//
+//
+// consumer profile headshot 6:
+// Max Walker, 21
+// London
+// C2DE, Male, Lidl Shopper, Gym lover, Student, Alcohol-free
+//
+//
+//
+//
+// consumer profile headshot 7:
+// Susan Hall, 44
+// Manchester
+// C2DE, Female, Asda Shopper, Stay at home mum, Dog Owner, Gardener
+//
+//
+// consumer profile headshot 8:
+// Danielle Mackenzie, 22
+// Glasgow
+// C2DE, Female, Gen Z, Student, Vegan, Loves reading
 const floaterImages: FloaterImage[] = [
   {
     asset: "/assets/samplesmart/floating/engagement-bubble.png",
@@ -110,8 +167,8 @@ const page: FunctionComponent<iPageProps> = () => {
       <Timeline />
       <div className="h-32"></div>
       <Section
-        title="Community"
-        description="Powered by a community of over 1,000,000 UK consumers 1,000,000 UK consumers each with a detailed personal profile to enable hyper-targeting"
+        title="Hyper-target your ideal audience"
+        description="Powered by a community of over 1,000,000 UK consumers each with a detailed personal profile to enable hyper-targeting"
         image={<ProfileList />}
       />
       <div className="h-32"></div>

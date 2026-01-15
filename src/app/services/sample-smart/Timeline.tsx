@@ -4,25 +4,25 @@ import type { FunctionComponent } from "react";
 const steps = [
   {
     title: "Choose your ideal target audience",
-    image: "/assets/samplesmart/timeline/step-1.png",
+    image: "/assets/samplesmart/timeline/step-1.svg",
   },
   {
     title: "Align objectives to maximise returns",
-    image: "/assets/samplesmart/timeline/step-2.png",
+    image: "/assets/samplesmart/timeline/step-2.svg",
   },
   {
     title: "Send us your stock + share brand assets",
-    image: "/assets/samplesmart/timeline/step-3.png",
+    image: "/assets/samplesmart/timeline/step-3.svg",
   },
   {
     title: "Measure success with performance reporting",
-    image: "/assets/samplesmart/timeline/step-4.png",
+    image: "/assets/samplesmart/timeline/step-4.svg",
   },
 ];
 
 type iHeroProps = {};
 
-const Timeline: FunctionComponent<iHeroProps> = ({}) => {
+const Timeline: FunctionComponent<iHeroProps> = () => {
   return (
     <div className="px-6 overflow-hidden">
       <div className="w-full h-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative">
