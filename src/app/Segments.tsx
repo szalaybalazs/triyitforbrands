@@ -66,7 +66,7 @@ const segments = [
 ];
 
 const Segments: FunctionComponent<iSegmentsProps> = () => {
-  const [currentSegment, setCurrentSegment] = useState(0);
+  const [currentSegment, setCurrentSegment] = useState(-1);
   const segmentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -178,12 +178,12 @@ const Segments: FunctionComponent<iSegmentsProps> = () => {
                         <div
                           key={item}
                           className={cn(
-                            "bg-white/90 backdrop-blur-sm border border-slate-100 shadow-md rounded-full px-4 py-1.5 flex items-center gap-2 text-slate-700 font-medium text-sm transition-all duration-300",
+                            "bg-white/90 backdrop-blur-sm border border-slate-100 shadow-md rounded-full px-4 py-1.5 flex items-center gap-2 text-slate-700 font-medium text-sm transition-all duration-500",
                             currentSegment === 0
-                              ? "opacity-100 translate-x-0"
-                              : "opacity-0 -translate-x-10",
+                              ? "opacity-100 translate-y-0"
+                              : "opacity-0 translate-y-4",
                           )}
-                          style={{ transitionDelay: `${200 + i * 100}ms` }}
+                          style={{ transitionDelay: `${400 + i * 150}ms` }}
                         >
                           <div className="bg-[#4ED09F] rounded-full p-0.5">
                             <Check className="size-3 text-white stroke-3" />
