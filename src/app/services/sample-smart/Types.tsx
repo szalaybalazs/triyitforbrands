@@ -38,16 +38,16 @@ export const Types = () => {
             backgroundRepeat: "no-repeat",
           }}
         >
-          <div className="flex flex-col items-center justify-start flex-1 min-h-[40vh] pt-14">
+          <div className="flex flex-col sm:flex-row sm:w-full sm:min-w-[40vh] md:flex-col items-center justify-start flex-1 min-h-[40vh] pt-4 md:pt-14">
             <Image
               src={type.logo}
               alt={type.title}
-              width={100}
-              height={100}
-              className="rounded-full size-32 border-4 border-white"
+              width={128}
+              height={128}
+              className="rounded-full size-16 md:size-32 border-4 border-white"
             />
-            <div className="h-24 w-1 bg-white -translate-y-1" />
-            <div className="size-4 bg-white rounded-full -translate-y-1/2" />
+            <div className="h-16 md:h-24 w-1 bg-white -translate-y-1" />
+            <div className="size-3 md:size-4 bg-white rounded-full -translate-y-1/2" />
           </div>
           {/*<div className="flex flex-col items-center justify-end flex-1 pb-6">*/}
           {/*  <h3 className="text-lg font-semibold text-white">{type.title}</h3>*/}
