@@ -7,18 +7,18 @@ export const TestimonialBlock = () => {
       <div className="w-full h-full max-w-screen-lg 2xl:max-w-screen-2xl mx-auto z-0 relative">
         <div className="flex flex-col items-center gap-2 w-full flex-1 text-center h-full justify-center">
           <div className="grid md:grid-cols-2">
-            <div className="hidden md:block">
+            <div className="">
               <Image
-                src="https://placehold.co/1000x1000?text=Image"
+                src="/assets/samplesmart/testimonials/divinechoc/Testimonial.png"
                 alt="Amelia"
                 width={1000}
                 height={1000}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="flex flex-col items-center py-24">
               <Image
-                src="/assets/testimonials/profiles/amelia.jpeg"
+                src="/assets/samplesmart/testimonials/divinechoc/profile.png"
                 alt="Amelia"
                 width={1000}
                 height={1000}

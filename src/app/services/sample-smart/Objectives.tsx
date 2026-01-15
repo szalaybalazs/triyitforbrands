@@ -4,32 +4,32 @@ const objectives = [
   {
     title: "Customer Acquisition",
     subtitle: "56% conversion to purchase",
-    image: "https://placehold.co/100x100/818cf8/FFFFFF?text=Icon",
+    image: "/assets/samplesmart/objectives/Acquisition-Objective.jpg",
   },
   {
     title: "Consumer Insights",
     subtitle: "319,017 custom questions answered",
-    image: "https://placehold.co/100x100/fb7185/FFFFFF?text=Icon",
+    image: "/assets/samplesmart/objectives/Insights-Objective.jpg",
   },
   {
     title: "Social Posting",
     subtitle: "9,618 authentic social posts",
-    image: "https://placehold.co/100x100/34d399/FFFFFF?text=Icon",
+    image: "/assets/samplesmart/objectives/Social-Posting-Objective.jpg",
   },
   {
     title: "Retail Sell-in Data",
     subtitle: "7,472 Tesco shoppers proving demand",
-    image: "https://placehold.co/100x100/fbbf24/FFFFFF?text=Icon",
+    image: "/assets/samplesmart/objectives/Retail-Objective.jpg",
   },
   {
     title: "Mailing List",
     subtitle: "42% opt-in to the brand mailing list",
-    image: "https://placehold.co/100x100/fb7185/FFFFFF?text=Icon",
+    image: "/assets/samplesmart/objectives/MailingList-Objective.jpg",
   },
   {
     title: "Ratings & Reviews",
     subtitle: "447 genuine reviews on retailer sites",
-    image: "https://placehold.co/100x100/22d3ee/FFFFFF?text=Icon",
+    image: "/assets/samplesmart/objectives/Reviews-Objective.jpg",
   },
 ];
 
@@ -41,7 +41,7 @@ export const Objectives = () => {
           <h2 className="text-2xl md:text-4xl 2xl:text-5xl font-bold text-navy mt-2 text-center">
             Align objectives to maximise returns
           </h2>
-          <div className="w-full relative flex mt-12 grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="w-full relative mt-12 grid sm:grid-cols-2 md:grid-cols-3 gap-6">
             {objectives.map((objective) => (
               <div
                 key={objective.title}
@@ -64,19 +64,19 @@ export const Objectives = () => {
             ))}
           </div>
           <div className="flex items-center justify-center flex-wrap gap-3 mt-6">
-            <div className="text-sm font-semibold text-white bg-indigo-500 border border-indigo-600/40 rounded-full px-4 py-1.5">
+            <div className="text-sm font-semibold text-slate-700 bg-[#b5bce8] rounded-full px-4 py-1.5">
               Win new shoppers
             </div>
-            <div className="text-sm font-semibold text-white bg-rose-500 border border-rose-600/30 rounded-full px-4 py-1.5">
-              Gather Data & Insights
-            </div>
-            <div className="text-sm font-semibold text-white bg-emerald-500 border border-emerald-600/30 rounded-full px-4 py-1.5">
-              Grow Awareness
-            </div>
-            <div className="text-sm font-semibold text-white bg-amber-500 border border-amber-600/30 rounded-full px-4 py-1.5">
+            <div className="text-sm font-semibold text-slate-700 bg-[#f4ad6b] rounded-full px-4 py-1.5">
               Secure Retail Listings
             </div>
-            <div className="text-sm font-semibold text-white bg-sky-500 border border-sky-600/30 rounded-full px-4 py-1.5">
+            <div className="text-sm font-semibold text-slate-700 bg-[#f490a2] rounded-full px-4 py-1.5">
+              Gather Data & Insights
+            </div>
+            <div className="text-sm font-semibold text-slate-700 bg-[#9dd981] rounded-full px-4 py-1.5">
+              Grow Awareness
+            </div>
+            <div className="text-sm font-semibold text-slate-700 bg-[#92d3e2] rounded-full px-4 py-1.5">
               Collect Content
             </div>
           </div>

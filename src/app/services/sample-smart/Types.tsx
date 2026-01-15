@@ -1,22 +1,22 @@
-import { cn } from "@/app/cn";
 import Image from "next/image";
+import { cn } from "@/app/cn";
 
 const types = [
   {
-    logo: "https://placehold.co/100x100/818cf8/FFFFFF?text=Icon",
-    background: "https://placehold.co/100x100/64748b/FFFFFF",
+    logo: "/assets/samplesmart/types/product-shot-for-circles-shared.jpg",
+    background: "/assets/samplesmart/types/Shared-Campaign-Box.jpg",
     title: "Shared",
     description: "Fixed schedule - limited capacity",
   },
   {
-    logo: "https://placehold.co/100x100/818cf8/FFFFFF?text=Icon",
-    background: "https://placehold.co/100x100/64748b/FFFFFF",
+    logo: "/assets/samplesmart/types/product-shot-for-circles-letterbox.jpg",
+    background: "/assets/samplesmart/types/letterbox-Campaign-Bag.jpg",
     title: "Letterbox",
     description: "Your schedule - unlimited capacity ",
   },
   {
-    logo: "https://placehold.co/100x100/818cf8/FFFFFF?text=Icon",
-    background: "https://placehold.co/100x100/64748b/FFFFFF",
+    logo: "/assets/samplesmart/types/product-shot-for-circles-bespoke.jpg",
+    background: "/assets/samplesmart/types/Bespoke-Campaign-Box.jpg",
     title: "Bespoke",
     description: "Your schedule - unlimited capacity",
   },
@@ -38,7 +38,7 @@ export const Types = () => {
             backgroundRepeat: "no-repeat",
           }}
         >
-          <div className="flex flex-col items-center justify-center flex-1 min-h-[40vh]">
+          <div className="flex flex-col items-center justify-start flex-1 min-h-[40vh] pt-14">
             <Image
               src={type.logo}
               alt={type.title}
@@ -49,12 +49,12 @@ export const Types = () => {
             <div className="h-24 w-1 bg-white -translate-y-1" />
             <div className="size-4 bg-white rounded-full -translate-y-1/2" />
           </div>
-          <div className="flex flex-col items-center justify-end flex-1 pb-6">
-            <h3 className="text-lg font-semibold text-white">{type.title}</h3>
-            <p className="text-sm text-white/70 font-medium">
-              {type.description}
-            </p>
-          </div>
+          {/*<div className="flex flex-col items-center justify-end flex-1 pb-6">*/}
+          {/*  <h3 className="text-lg font-semibold text-white">{type.title}</h3>*/}
+          {/*  <p className="text-sm text-white/70 font-medium">*/}
+          {/*    {type.description}*/}
+          {/*  </p>*/}
+          {/*</div>*/}
         </div>
       ))}
     </div>
