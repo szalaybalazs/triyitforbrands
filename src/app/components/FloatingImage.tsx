@@ -15,6 +15,7 @@ export type FloaterImage = {
   left?: string;
   right?: string;
   bottom?: string;
+  className?: string;
 };
 
 interface iFloatingImageProps {
@@ -102,6 +103,7 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
               !floater.left &&
               !floater.right &&
               "hero-floating",
+            floater.className,
           )}
         >
           <Image
