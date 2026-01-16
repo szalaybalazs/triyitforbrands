@@ -29,32 +29,41 @@ export const metadata: Metadata = {
 
 const floaterImages: FloaterImage[] = [
   {
-    asset: "/assets/hero/float-purchaseintent.png",
+    asset: "/assets/hero/Review_Image.png",
     offset: "190px",
     duration: 87,
     delay: 0.65,
     scale: 1.2,
+    className: "top-[31%] left-[5%]",
   },
   {
-    asset: "/assets/hero/float-graph.png",
+    asset: "/assets/hero/PurchaseIntent.png",
     offset: "230px",
     duration: 78,
     delay: 0.85,
-    isBehind: true,
+    className: "bottom-[20%] left-[15%]",
   },
   {
-    asset: "/assets/hero/float-xxx.png",
-    offset: "220px",
-    duration: 92,
-    delay: 0.35,
-    scale: 1.2,
+    asset: "/assets/hero/BasketAsset.png",
+    offset: "230px",
+    duration: 78,
+    delay: 0.85,
+    className: "bottom-[7%] left-[10%]",
   },
   {
-    asset: "/assets/hero/float-lovedit.png",
+    asset: "/assets/hero/ProductImage.png",
+    offset: "230px",
+    duration: 78,
+    delay: 0.85,
+    className: "bottom-[7%] left-[10%]",
+  },
+  {
+    asset: "/assets/hero/SocialPostImage.png",
     offset: "180px",
     duration: 84,
     delay: 0.15,
     scale: 1.2,
+    className: "bottom-[40%] right-[0%]",
   },
 ];
 
