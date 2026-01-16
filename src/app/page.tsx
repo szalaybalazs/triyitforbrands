@@ -34,8 +34,8 @@ const floaterImages: FloaterImage[] = [
     duration: 87,
     delay: 0.65,
     scale: 1.2,
-    top: "31%",
-    left: "5%",
+    top: "35%",
+    left: "0%",
   },
   {
     asset: "/assets/hero/PurchaseIntent.png",
@@ -43,7 +43,7 @@ const floaterImages: FloaterImage[] = [
     duration: 78,
     delay: 0.85,
     bottom: "22%",
-    left: "19%",
+    left: "16%",
   },
   {
     asset: "/assets/hero/ProductImage.png",
@@ -51,7 +51,7 @@ const floaterImages: FloaterImage[] = [
     duration: 78,
     delay: 0.85,
     bottom: "25%",
-    left: "8%",
+    left: "3%",
     className: "scale-30 -rotate-20",
   },
   {
@@ -60,7 +60,7 @@ const floaterImages: FloaterImage[] = [
     duration: 78,
     delay: 0.85,
     bottom: "7%",
-    left: "10%",
+    left: "5%",
   },
   {
     asset: "/assets/hero/SocialPostImage.png",
