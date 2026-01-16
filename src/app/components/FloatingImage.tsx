@@ -72,7 +72,7 @@ const FloatingImage: FunctionComponent<iFloatingImageProps> = ({
         width={1000}
         height={1000}
         className={cn(
-          "aspect-square object-contain size-96 relative z-10",
+          "aspect-square object-contain w-full max-w-96 relative z-10",
           imageClassName,
         )}
       />

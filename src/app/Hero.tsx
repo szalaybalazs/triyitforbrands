@@ -34,7 +34,7 @@ const Hero: FunctionComponent<iHeroProps> = ({
           </div>
         </div>
         <div className="col-span-5 relative">
-          <div className="md:w-[50vw] h-70 max-h-[100vw]  md:h-full md:absolute top-0 -left-20 pointer-events-none">
+          <div className="md:w-[50vw] h-[450px] max-h-[100vw]  md:h-full md:absolute top-0 -left-20 pointer-events-none">
             {image}
           </div>
         </div>

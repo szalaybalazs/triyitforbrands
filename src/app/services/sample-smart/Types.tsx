@@ -38,7 +38,7 @@ export const Types = () => {
             backgroundRepeat: "no-repeat",
           }}
         >
-          <div className="flex flex-col sm:flex-row sm:w-full sm:min-w-[40vh] md:flex-col items-center justify-start flex-1 min-h-[40vh] pt-4 md:pt-14">
+          <div className="flex flex-col sm:w-full sm:min-w-[40vh] md:flex-col items-center justify-start flex-1 min-h-[40vh] pt-4 md:pt-14">
             <Image
               src={type.logo}
               alt={type.title}
@@ -50,7 +50,7 @@ export const Types = () => {
             <div className="size-3 md:size-4 bg-white rounded-full -translate-y-1/2" />
           </div>
           <div className="flex-1"></div>
-          <div className="flex flex-col items-center justify-end mb-6 p-4 bg-white/80 rounded-md">
+          <div className="flex flex-col items-center justify-end mb-6 p-4 mx-4 bg-white/80 rounded-md">
             <h3 className="text-lg font-semibold text-black">{type.title}</h3>
             <p className="text-sm text-black/70 font-medium">
               {type.description}

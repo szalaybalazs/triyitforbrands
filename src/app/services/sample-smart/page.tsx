@@ -30,21 +30,24 @@ const floaterImages: FloaterImage[] = [
     offset: "170px",
     duration: 87,
     delay: 0.15,
-    className: "bottom-[13%] right-[2%]",
+    bottom: "13%",
+    right: "2%",
   },
   {
     asset: "/assets/samplesmart/floating/results-bubble.png",
     offset: "140px",
     duration: 78,
     delay: 0.55,
-    className: "top-[44%] left-[10%]",
+    top: "44%",
+    left: "10%",
   },
   {
     asset: "/assets/samplesmart/floating/waste-bubble.png",
     offset: "190px",
     duration: 92,
     delay: 0.85,
-    className: "top-[20%] right-[5%]",
+    top: "20%",
+    right: "5%",
   },
   {
     asset: "/assets/samplesmart/floating/targeting-bubble.png",
@@ -52,7 +55,8 @@ const floaterImages: FloaterImage[] = [
     duration: 84,
     delay: 0.65,
     isBehind: true,
-    className: "top-[0%] left-[0%]",
+    top: "0%",
+    left: "0%",
   },
 ];
 
