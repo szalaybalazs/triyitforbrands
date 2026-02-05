@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "build": "next build --turbopack",
-    "dev": "npx stt dev",
-    "deploy:production": "npx stt deploy --stage production",
-    "deploy:staging": "npx stt deploy --stage staging",
+    "dev": "stt dev",
+    "deploy:production": "stt deploy --stage production",
+    "deploy:staging": "stt deploy --stage staging",
     "format": "biome format --write",
     "lint": "biome check",
     "start": "next start"
