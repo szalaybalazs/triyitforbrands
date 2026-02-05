@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
     "build": "next build --turbopack",
-    "start": "next start",
+    "dev": "npx stt dev",
+    "deploy:production": "npx stt deploy --stage production",
+    "deploy:staging": "npx stt deploy --stage staging",
+    "format": "biome format --write",
     "lint": "biome check",
-    "format": "biome format --write"
+    "start": "next start"
   },
   "dependencies": {
     "@mynaui/icons-react": "^0.3.9",
@@ -22,6 +24,7 @@
     "react-dom": "19.1.0",
     "react-globe.gl": "^2.36.0",
     "react-slider": "^2.0.6",
+    "sst": "3.17.38",
     "tailwind-merge": "^3.3.1",
     "tailwind-variants": "^3.2.2",
     "three": "0.129.0"
